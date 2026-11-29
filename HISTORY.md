@@ -1,5 +1,15 @@
 # History
 
+## 2026-11-29: Empirical targets 1 to 5 removed from the candidate list
+
+At the owner's request, the candidate list now holds only targets that can be
+stated in Lean 4. The five empirical targets were removed: 1, Rall's 3/2 power
+rule at dendritic branch points; 2, the power-law eigenspectrum of visual
+cortex responses; 3, the grid cell module scale ratio; 4, universal scaling of
+cortical folding; 5, the neuronal avalanche size exponent of 3/2. Their full
+text stays in this repository's history (commit b75b254, docs/candidates.md).
+The remaining targets keep their numbers 6 to 124. No result folder changed.
+
 ## 2026-11-29: 119 open Lean-statable conjectures, and Lean verification marks
 
 [docs/candidates.md](docs/candidates.md) gains targets 6 to 124: open

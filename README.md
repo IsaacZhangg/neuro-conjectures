@@ -57,7 +57,7 @@ carry no mark.
 results/<slug>/      one folder per claim (see templates/result/)
 templates/result/    the files every result starts from
 docs/verification.md what each kind of check must contain
-docs/candidates.md   screened targets not yet attempted (5 empirical, 119 open conjectures)
+docs/candidates.md   screened targets not yet attempted (119 open conjectures)
 scripts/             repository checks (catalogue consistency)
 ```
 
