@@ -14,7 +14,11 @@ These rules apply to any AI agent working in this repository.
 - Record what you could not check. "Not verified" is an acceptable line;
   an unsupported "verified" is not.
 - Do not commit raw data, credentials, or anything that could identify a person.
-- An agent review is labelled as such in REVIEW.md and cannot by itself earn ✅.
+- An agent review is labelled as such in REVIEW.md and cannot by itself earn ★ (outside confirmation).
+- Verification marks (✅, 🟢, 🟡, ⬜, ★) are defined in README.md. Give ✅, 🟢
+  or 🟡 only for Lean files in the result's `lean/` folder that build, and ★
+  only for an outside review recorded in REVIEW.md on a line starting
+  `Outside review:`. `scripts/check_catalogue.py` checks this.
 - Before a pull request: run every touched check in quick mode
   (`scripts/quick_checks.sh` runs them the way CI does, one uv environment per
   result built from its own requirements.txt) and

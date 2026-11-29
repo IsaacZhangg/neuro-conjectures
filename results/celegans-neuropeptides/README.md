@@ -6,7 +6,7 @@ atlas, above all for pairs with no wired path.
 
 Status: Partial
 Kind: Empirical claim
-Reproducibility: 🟡 runnable check with recorded output; agent review only
+Verification: ⬜ No Lean verification. Runnable check with recorded output; agent review only; no outside review.
 
 ## Result
 

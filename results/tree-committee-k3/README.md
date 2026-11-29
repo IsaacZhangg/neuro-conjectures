@@ -9,7 +9,7 @@ patterns.
 
 Status: Partial
 Kind: Theorem
-Reproducibility: 🟡 written proof and certified check with recorded output; not yet independently reviewed
+Verification: ⬜ No Lean verification. Computer-assisted part: check.py certifies the constants with Arb. Written proof and certified check with recorded output; not yet independently reviewed.
 
 ## Result
 

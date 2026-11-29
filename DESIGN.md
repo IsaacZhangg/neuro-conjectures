@@ -95,7 +95,8 @@ A result moves from draft to the Results table only after:
 - the README's scope statement matches what the check actually tested.
 
 AI agents may draft, run and review. A review written by an agent says so, and
-an agent review alone cannot earn ✅.
+an agent review alone cannot earn ★ (outside confirmation). Verification
+marks are defined in the README; ✅, 🟢 and 🟡 need Lean files that build.
 
 ## Branches
 

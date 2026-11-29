@@ -7,7 +7,7 @@ spectral-norm contraction argument gives. The conjectured range is g < 1.
 
 Status: Partial
 Kind: Theorem
-Reproducibility: 🟡 written proof with runnable numerical spot checks; independent agent review, no human review (REVIEW.md)
+Verification: ⬜ No Lean verification. Written proof with runnable numerical spot checks (the proof does not depend on them); independent agent review, no human review (REVIEW.md).
 
 ## Result
 

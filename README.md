@@ -27,21 +27,29 @@ medical advice.
 
 ## Results
 
-| # | Claim | Kind | Status | Reproducibility |
+| # | Claim | Kind | Status | Verification |
 | :-- | :-- | :-- | :-- | :-: |
-| 1 | [Hopfield network storage capacity, α_c ≈ 0.138](results/hopfield-capacity/) | Model claim (replication) | Supported, finite-size simulation | 🟡 |
-| 2 | [Neuropeptide links and C. elegans signal propagation](results/celegans-neuropeptides/) | Empirical claim | Partial: helps only for pairs with no wired path, one peptide model | 🟡 |
-| 3 | [All-pattern capacity of dense associative memory, Gaussian patterns](results/dense-am-capacity/) | Theorem | Proved (static retrieval criterion): α_c = union bound for all λ, (log 2)/4 for λ ≥ 0.70092 | 🟡 |
-| 4 | [SCS random network: silent state globally stable for g < 1/√2](results/scs-global-stability/) | Theorem | Partial: proved for g < 1/√2 (method known from random Lotka–Volterra), open for 1/√2 ≤ g < 1; proved that diagonal Lyapunov weights cannot pass 1/√2 | 🟡 |
-| 5 | [Rigorous Hopfield energy-barrier bound, α ≥ 0.1295 for ±1 patterns](results/hopfield-rigorous-bound/) | Theorem | Partial: ±1 barrier proof written, passed independent agent review (previous rigorous barrier bound 0.08). The barrier is a different, stronger notion than the AGS capacity 0.1382 claimed by Zhou (2026); Gaussian cases proved; 0.1347 fixed point superseded if Zhou (2026, unrefereed) holds | 🟡 |
-| 6 | [Tree committee machine, K = 3: capacity at least 1.55 (new proved lower bound)](results/tree-committee-k3/) | Theorem | Partial, lower bound only, Gaussian patterns | 🟡 |
+| 1 | [Hopfield network storage capacity, α_c ≈ 0.138](results/hopfield-capacity/) | Model claim (replication) | Supported, finite-size simulation | ⬜ |
+| 2 | [Neuropeptide links and C. elegans signal propagation](results/celegans-neuropeptides/) | Empirical claim | Partial: helps only for pairs with no wired path, one peptide model | ⬜ |
+| 3 | [All-pattern capacity of dense associative memory, Gaussian patterns](results/dense-am-capacity/) | Theorem | Proved (static retrieval criterion): α_c = union bound for all λ, (log 2)/4 for λ ≥ 0.70092 | ⬜ |
+| 4 | [SCS random network: silent state globally stable for g < 1/√2](results/scs-global-stability/) | Theorem | Partial: proved for g < 1/√2 (method known from random Lotka–Volterra), open for 1/√2 ≤ g < 1; proved that diagonal Lyapunov weights cannot pass 1/√2 | ⬜ |
+| 5 | [Rigorous Hopfield energy-barrier bound, α ≥ 0.1295 for ±1 patterns](results/hopfield-rigorous-bound/) | Theorem | Partial: ±1 barrier proof written, passed independent agent review (previous rigorous barrier bound 0.08). The barrier is a different, stronger notion than the AGS capacity 0.1382 claimed by Zhou (2026); Gaussian cases proved; 0.1347 fixed point superseded if Zhou (2026, unrefereed) holds | ⬜ |
+| 6 | [Tree committee machine, K = 3: capacity at least 1.55 (new proved lower bound)](results/tree-committee-k3/) | Theorem | Partial, lower bound only, Gaussian patterns | ⬜ |
 
-Status words are defined in [DESIGN.md](DESIGN.md#status). Reproducibility marks:
+Status words are defined in [DESIGN.md](DESIGN.md#status). Verification marks:
 
-- ✅ rerun by CI from a clean environment **and** independently reviewed
-- 🟢 rerun by CI from a clean environment
-- 🟡 runnable check with recorded output, not yet in CI or not yet reviewed
-- ⬜ written argument or analysis plan only
+- ✅ Fully Lean-verified.
+- 🟢 Partially Lean-verified, with a computer-assisted proof.
+- 🟡 Partially Lean-verified.
+- ⬜ No Lean verification. Any essential computer-assisted proof is identified in the catalogue and result package.
+- ★ Outside confirmation: an independent external review is documented at the result level. This is separate from Lean verification and is not journal peer review.
+
+No result has Lean files yet, so every result is ⬜, and none has a documented
+outside review, so none has ★. The computer-assisted parts of results 3, 5 and
+6 (certified constants) are named in each result's README and in
+[CONTENTS.md](CONTENTS.md). Open targets in
+[docs/candidates.md](docs/candidates.md) are conjectures, not results, and
+carry no mark.
 
 ## Layout
 
@@ -49,7 +57,7 @@ Status words are defined in [DESIGN.md](DESIGN.md#status). Reproducibility marks
 results/<slug>/      one folder per claim (see templates/result/)
 templates/result/    the files every result starts from
 docs/verification.md what each kind of check must contain
-docs/candidates.md   screened targets not yet attempted
+docs/candidates.md   screened targets not yet attempted (5 empirical, 119 open conjectures)
 scripts/             repository checks (catalogue consistency)
 ```
 

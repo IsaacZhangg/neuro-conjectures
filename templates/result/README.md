@@ -4,7 +4,7 @@
 
 Status: Open
 Kind: <Theorem | Model claim | Empirical claim> <(replication) if it retests an established result>
-Reproducibility: ⬜ analysis plan only
+Verification: ⬜ No Lean verification.
 
 ## Result
 

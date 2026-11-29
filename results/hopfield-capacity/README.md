@@ -5,7 +5,7 @@ number of patterns stays below about 0.138 times the number of neurons.
 
 Status: Supported
 Kind: Model claim (replication)
-Reproducibility: 🟡 runnable check with recorded output; not yet independently reviewed
+Verification: ⬜ No Lean verification. Runnable simulation with recorded output; not yet independently reviewed.
 
 ## Result
 

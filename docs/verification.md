@@ -29,6 +29,10 @@ runs; only the full run sets the status.
 - A complete written proof in `PROOF.md`, stating every assumption.
 - Optional `lean/` formalization. Mark clearly what the Lean code proves, what
   it assumes as an axiom, and where it differs from the paper's statement.
+  The README's verification mark depends on it: ✅ only when `lean/` builds
+  and proves the full claim, 🟢 or 🟡 when it proves part of it (🟢 if the
+  rest rests on a computer-assisted proof), and ⬜ otherwise. Name any
+  essential computer-assisted step on the result's `Verification:` line.
 - Numerical spot checks are welcome but never replace the proof.
 
 ## Model claims (simulation)

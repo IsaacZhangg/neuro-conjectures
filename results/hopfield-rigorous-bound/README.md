@@ -5,7 +5,7 @@ a stored pattern for loads above 0.113, the best rigorous bound on record?
 
 Status: Partial (fixed-point goal superseded by Zhou 2026 if correct; energy-barrier result still new)
 Kind: Theorem
-Reproducibility: 🟡 written proofs and certified checks with recorded output; ±1 proof passed an independent agent review, not yet checked by a person
+Verification: ⬜ No Lean verification. Computer-assisted part: the constants are certified by check.py with exact rational arithmetic, cross-checked with Arb. Written proofs and certified checks with recorded output; ±1 proof passed an independent agent review, not yet checked by a person; no outside review.
 
 ## Result
 
@@ -70,7 +70,7 @@ weaker fixed-point notion, which Zhou's claimed 0.1382 covers.
   the predicted NLT capacity of about 0.1298, hence Partial.
 - The proofs are agent-drafted. The ±1 proof passed an independent agent
   review; no person has checked any of them. Per DESIGN.md, "Proved" needs
-  internal review, and this collection keeps results at 🟡 until a person
+  internal review, and this collection keeps results from Proved until a person
   checks, so even Theorem 1 is not labelled Proved yet.
 - The energy-barrier notion is stronger than the AGS basin notion behind
   0.138; the first-level NLT value 0.1295 is not expected to reach 0.138.

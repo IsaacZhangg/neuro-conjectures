@@ -6,7 +6,7 @@ of Lucibello and Mézard, which is (log 2)/4 at large λ?
 
 Status: Proved
 Kind: Theorem
-Reproducibility: 🟡 runnable check with recorded output, agent-reviewed, not yet run by CI
+Verification: ⬜ No Lean verification. Computer-assisted part: check.py certifies the constants (λ_x and h(1/2)) with interval arithmetic (python-flint / Arb). Runnable check with recorded output, agent-reviewed, not yet run by CI; no outside review.
 
 ## Result
 

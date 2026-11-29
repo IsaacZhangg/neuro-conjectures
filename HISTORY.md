@@ -1,5 +1,34 @@
 # History
 
+## 2026-11-29: 119 open Lean-statable conjectures, and Lean verification marks
+
+[docs/candidates.md](docs/candidates.md) gains targets 6 to 124: open
+mathematical conjectures from theoretical and computational neuroscience, each
+precise enough to state in Lean 4, with its source identifiers, the open check
+made at the time, what counts as solving it, and a note on how hard it is to
+state in Lean. They are open conjectures, not results, and carry no mark.
+Statements are copied as found, not reworded. The 5 existing empirical targets
+are unchanged.
+
+The README's Reproducibility column is replaced by a Verification column with
+Lean-based marks (✅ fully Lean-verified, 🟢 partially, with a computer-assisted
+proof, 🟡 partially, ⬜ no Lean verification, ★ outside confirmation). No result
+has Lean files and none has a documented outside review, so the marks change
+as follows:
+
+- Hopfield network storage capacity: 🟡 → ⬜
+- Neuropeptide links and C. elegans signal propagation: 🟡 → ⬜
+- All-pattern capacity of dense associative memory: 🟡 → ⬜ (computer-assisted part: interval-arithmetic constants)
+- SCS random network global stability: 🟡 → ⬜
+- Rigorous Hopfield energy-barrier bound: 🟡 → ⬜ (computer-assisted part: certified constants)
+- Tree committee machine, K = 3: 🟡 → ⬜ (computer-assisted part: Arb-certified constants)
+
+No status word changed. `scripts/check_catalogue.py` now checks that each
+result has one `Verification:` line matching the README table, that ✅, 🟢 and
+🟡 come with Lean files, and that ★ comes with an outside review in REVIEW.md.
+AGENTS.md, DESIGN.md, docs/verification.md and the result template use the new
+marks.
+
 ## 2026-11-27: Dense associative memory capacity, second agent review
 
 A second AI agent, independent of the drafting, read every step of [PROOF.md](results/dense-am-capacity/PROOF.md), recomputed the constants and ran its own simulations at λ = ∞ and λ = 0.3. It found no gap that affects the theorem. Six minor points were fixed: a wrong remark about the witness, a misquoted rate function, a missing line in Lemma 1, the order of constants in Section 1, the definition of λ_x, and integer rounding. A remark was added that a margin in the retrieval criterion does not move the threshold; it is a sketch and has not been independently reviewed. A second novelty check, with Exa and the list of citing papers, found no earlier proof. The status stays Proved, agent-reviewed only, until a person checks the proof.
