@@ -8,6 +8,134 @@ Lean 4. Targets 1 to 5, which were empirical data reanalyses, were removed on
 2026-11-29 because they cannot be stated in Lean (see HISTORY.md); the
 numbering starts at 6 so that existing references stay valid.
 
+## Index
+
+<!-- target-index:start -->
+
+| # | Target |
+| --: | :-- |
+| 6 | [Ising perceptron capacity with a margin](#6-ising-perceptron-capacity-with-a-margin) |
+| 7 | [Pinwheel density equals π](#7-pinwheel-density-equals-π) |
+| 8 | [Rigorous tempotron capacity](#8-rigorous-tempotron-capacity) |
+| 9 | [The memory frontier for complex synapses](#9-the-memory-frontier-for-complex-synapses) |
+| 10 | [Feedback alignment converges in deep nonlinear networks](#10-feedback-alignment-converges-in-deep-nonlinear-networks) |
+| 11 | [Rigorous existence of the balanced state](#11-rigorous-existence-of-the-balanced-state) |
+| 12 | [Only strict saddles in the predictive coding energy](#12-only-strict-saddles-in-the-predictive-coding-energy) |
+| 13 | [Mean-field limit of random networks with heavy-tailed synapses](#13-mean-field-limit-of-random-networks-with-heavy-tailed-synapses) |
+| 14 | [Convexity of neural codes with four maximal codewords](#14-convexity-of-neural-codes-with-four-maximal-codewords) |
+| 15 | [Phase transition and metastability of Galves-Löcherbach spiking systems on lattices](#15-phase-transition-and-metastability-of-galves-löcherbach-spiking-systems-on-lattices) |
+| 16 | [Two-cycles dominate, and the critical symmetry, in asymmetric networks](#16-two-cycles-dominate-and-the-critical-symmetry-in-asymmetric-networks) |
+| 17 | [Does the cap process of the assembly calculus converge in two or more dimensions?](#17-does-the-cap-process-of-the-assembly-calculus-converge-in-two-or-more-dimensions) |
+| 18 | [Exact critical connectivity for global synchrony of Kuramoto oscillators](#18-exact-critical-connectivity-for-global-synchrony-of-kuramoto-oscillators) |
+| 19 | [Analytic capacity of Hebbian unlearning ("dreaming")](#19-analytic-capacity-of-hebbian-unlearning-dreaming) |
+| 20 | [Proper sources always die in threshold-linear networks](#20-proper-sources-always-die-in-threshold-linear-networks) |
+| 21 | [Prove that the "baby chaos" network is chaotic](#21-prove-that-the-baby-chaos-network-is-chaotic) |
+| 22 | [Low tensor rank learning in nonlinear RNNs](#22-low-tensor-rank-learning-in-nonlinear-rnns) |
+| 23 | [How feedforward is the fly brain? A certified bound](#23-how-feedforward-is-the-fly-brain-a-certified-bound) |
+| 24 | [Self-sustained oscillations in the voltage–conductance population equation](#24-self-sustained-oscillations-in-the-voltageconductance-population-equation) |
+| 25 | [Projection-rule Hopfield false-memory rate (Kalai–Linial–Odlyzko conjecture)](#25-projection-rule-hopfield-false-memory-rate-kalailinialodlyzko-conjecture) |
+| 26 | [Can local fixed-point supports always be combined around a directional cycle?](#26-can-local-fixed-point-supports-always-be-combined-around-a-directional-cycle) |
+| 27 | [Four-state inhibitory pulse coupling on every finite square grid](#27-four-state-inhibitory-pulse-coupling-on-every-finite-square-grid) |
+| 28 | [Is the six-neuron receptive-field code FiveFac127 open convex?](#28-is-the-six-neuron-receptive-field-code-fivefac127-open-convex) |
+| 29 | [Does an ordinary cross-entropy actor reach the optimal policy value with an exact critic?](#29-does-an-ordinary-cross-entropy-actor-reach-the-optimal-policy-value-with-an-exact-critic) |
+| 30 | [A forbidden interval for optimal Poisson input levels](#30-a-forbidden-interval-for-optimal-poisson-input-levels) |
+| 31 | [Polynomial sequence memory: the converse for exact recall of an entire cycle](#31-polynomial-sequence-memory-the-converse-for-exact-recall-of-an-entire-cycle) |
+| 32 | [Fixed-activity Willshaw memory: sharp one-step erasure threshold](#32-fixed-activity-willshaw-memory-sharp-one-step-erasure-threshold) |
+| 33 | [Spherical exponential memory: is the one-step angle the eventual basin boundary?](#33-spherical-exponential-memory-is-the-one-step-angle-the-eventual-basin-boundary) |
+| 34 | [Diluted one-pattern Hopfield memory: near-retrieval at every diverging mean degree](#34-diluted-one-pattern-hopfield-memory-near-retrieval-at-every-diverging-mean-degree) |
+| 35 | [Asynchronous symmetric Hopfield networks: quasi-linear smoothed convergence](#35-asynchronous-symmetric-hopfield-networks-quasi-linear-smoothed-convergence) |
+| 36 | [Uniqueness of the unstable fixed point near a separated pattern polytope](#36-uniqueness-of-the-unstable-fixed-point-near-a-separated-pattern-polytope) |
+| 37 | [Does total Hurwitzness force global exponential stability?](#37-does-total-hurwitzness-force-global-exponential-stability) |
+| 38 | [Diagonal Lyapunov stability with unequal leak rates](#38-diagonal-lyapunov-stability-with-unequal-leak-rates) |
+| 39 | [Sharp number of stable memories in a symmetric threshold-linear network](#39-sharp-number-of-stable-memories-in-a-symmetric-threshold-linear-network) |
+| 40 | [A localized disk-and-ring equilibrium in a planar neural field](#40-a-localized-disk-and-ring-equilibrium-in-a-planar-neural-field) |
+| 41 | [Stable and unstable N-bump profiles for every N in one fixed field](#41-stable-and-unstable-n-bump-profiles-for-every-n-in-one-fixed-field) |
+| 42 | [Spectral stability of the fast traveling pulse with slow adaptation](#42-spectral-stability-of-the-fast-traveling-pulse-with-slow-adaptation) |
+| 43 | [Do cortical stripe boundaries persist up to the contraction threshold?](#43-do-cortical-stripe-boundaries-persist-up-to-the-contraction-threshold) |
+| 44 | [Count the even equilibria of a multimode ring field](#44-count-the-even-equilibria-of-a-multimode-ring-field) |
+| 45 | [Is the average fixed-point count exponentially larger than the typical count?](#45-is-the-average-fixed-point-count-exponentially-larger-than-the-typical-count) |
+| 46 | [Can width and vanishing regularization be interchanged in a recurrent-network Lyapunov spectrum?](#46-can-width-and-vanishing-regularization-be-interchanged-in-a-recurrent-network-lyapunov-spectrum) |
+| 47 | [Square-root law for real eigenvalues in a two-population Rajan–Abbott matrix](#47-square-root-law-for-real-eigenvalues-in-a-two-population-rajanabbott-matrix) |
+| 48 | [Do two low-rank outliers still predict two nonlinear fixed-point branches with binary disorder?](#48-do-two-low-rank-outliers-still-predict-two-nonlinear-fixed-point-branches-with-binary-disorder) |
+| 49 | [Uniqueness of stationary firing rates in the pair-replica mean-field model](#49-uniqueness-of-stationary-firing-rates-in-the-pair-replica-mean-field-model) |
+| 50 | [Does electrical coupling preserve convergence to the active spiking equilibrium?](#50-does-electrical-coupling-preserve-convergence-to-the-active-spiking-equilibrium) |
+| 51 | [Exponential duration of irregular transients in a strictly inhibitory pulse network](#51-exponential-duration-of-irregular-transients-in-a-strictly-inhibitory-pulse-network) |
+| 52 | [How many dichotomies can a quadratic threshold neuron realize?](#52-how-many-dichotomies-can-a-quadratic-threshold-neuron-realize) |
+| 53 | [How much integer synaptic precision do typical threshold functions need?](#53-how-much-integer-synaptic-precision-do-typical-threshold-functions-need) |
+| 54 | [Storage threshold of a single neuron with excitatory synapses and saturating dendrites](#54-storage-threshold-of-a-single-neuron-with-excitatory-synapses-and-saturating-dendrites) |
+| 55 | [Free-label storage capacity for correlated pairs of patterns](#55-free-label-storage-capacity-for-correlated-pairs-of-patterns) |
+| 56 | [Can efficient learning close the logarithmic gap for the negative spherical perceptron?](#56-can-efficient-learning-close-the-logarithmic-gap-for-the-negative-spherical-perceptron) |
+| 57 | [Does the multi-overlap gap locate the efficient-search threshold of the symmetric binary perceptron?](#57-does-the-multi-overlap-gap-locate-the-efficient-search-threshold-of-the-symmetric-binary-perceptron) |
+| 58 | [Can any noise-stable learning rule find an isolated binary solution with nonvanishing probability?](#58-can-any-noise-stable-learning-rule-find-an-isolated-binary-solution-with-nonvanishing-probability) |
+| 59 | [Random-start message passing for a two-hidden-unit parity teacher](#59-random-start-message-passing-for-a-two-hidden-unit-parity-teacher) |
+| 60 | [Exponential concentration of the number of nearby binary weight configurations](#60-exponential-concentration-of-the-number-of-nearby-binary-weight-configurations) |
+| 61 | [Winfree oscillators: does existence of an equilibrium force oscillator death?](#61-winfree-oscillators-does-existence-of-an-equilibrium-force-oscillator-death) |
+| 62 | [Heterogeneous Kuramoto oscillators: a sharp, dimension-independent locking bound](#62-heterogeneous-kuramoto-oscillators-a-sharp-dimension-independent-locking-bound) |
+| 63 | [Radius-two Kuramoto ring: a Gaussian law for twisted-state basin sizes](#63-radius-two-kuramoto-ring-a-gaussian-law-for-twisted-state-basin-sizes) |
+| 64 | [Bimodal Ott–Antonsen reduction: transverse stability of the standing wave](#64-bimodal-ottantonsen-reduction-transverse-stability-of-the-standing-wave) |
+| 65 | [Pulse-coupled oscillators on the square lattice: is four the critical number of phases?](#65-pulse-coupled-oscillators-on-the-square-lattice-is-four-the-critical-number-of-phases) |
+| 66 | [Central-pattern-generator networks: generic hyperbolicity under shared cell rules](#66-central-pattern-generator-networks-generic-hyperbolicity-under-shared-cell-rules) |
+| 67 | [Gaussian-kernel spiral chimera: existence and core-radius asymptotics](#67-gaussian-kernel-spiral-chimera-existence-and-core-radius-asymptotics) |
+| 68 | [Local stability of the phase-locked firing order in a finite quadratic IF network](#68-local-stability-of-the-phase-locked-firing-order-in-a-finite-quadratic-if-network) |
+| 69 | [Recurrence at the double-root critical point of a discrete Hawkes spike-count process](#69-recurrence-at-the-double-root-critical-point-of-a-discrete-hawkes-spike-count-process) |
+| 70 | [All rational spike-count plateaux for a periodically forced LIF neuron with a dynamic threshold](#70-all-rational-spike-count-plateaux-for-a-periodically-forced-lif-neuron-with-a-dynamic-threshold) |
+| 71 | [Can infinitely many mean-field IF blow-up episodes accumulate in finite dilated time?](#71-can-infinitely-many-mean-field-if-blow-up-episodes-accumulate-in-finite-dilated-time) |
+| 72 | [Convergence to a uniform voltage plateau in a strongly excitatory delayed LIF population](#72-convergence-to-a-uniform-voltage-plateau-in-a-strongly-excitatory-delayed-lif-population) |
+| 73 | [An exact positive image measure for the first spike at a logarithmic boundary](#73-an-exact-positive-image-measure-for-the-first-spike-at-a-logarithmic-boundary) |
+| 74 | [Exponential relaxation for an age-dependent spiking population without a small-coupling bound](#74-exponential-relaxation-for-an-age-dependent-spiking-population-without-a-small-coupling-bound) |
+| 75 | [A fold of firing cycles in the original Hodgkin–Huxley axon](#75-a-fold-of-firing-cycles-in-the-original-hodgkinhuxley-axon) |
+| 76 | [An isolated periodic orbit in the two-cell Matsuoka half-center](#76-an-isolated-periodic-orbit-in-the-two-cell-matsuoka-half-center) |
+| 77 | [A Smale horseshoe in unforced Hodgkin–Huxley](#77-a-smale-horseshoe-in-unforced-hodgkinhuxley) |
+| 78 | [Where the FitzHugh–Nagumo two-pulse branch ends](#78-where-the-fitzhughnagumo-two-pulse-branch-ends) |
+| 79 | [Sharp stability radius for a FitzHugh–Nagumo pulse on a cylindrical axon](#79-sharp-stability-radius-for-a-fitzhughnagumo-pulse-on-a-cylindrical-axon) |
+| 80 | [Does the two-to-three-spike homoclinic curve close in Hindmarsh–Rose?](#80-does-the-two-to-three-spike-homoclinic-curve-close-in-hindmarshrose) |
+| 81 | [A three-spike maximal canard in piecewise-linear Morris–Lecar](#81-a-three-spike-maximal-canard-in-piecewise-linear-morrislecar) |
+| 82 | [The SNIC surface in the planar piecewise-linear Morris–Lecar model](#82-the-snic-surface-in-the-planar-piecewise-linear-morrislecar-model) |
+| 83 | [A mixed-type torus canard in the Leidenator elliptic burster](#83-a-mixed-type-torus-canard-in-the-leidenator-elliptic-burster) |
+| 84 | [Chaos in the potassium-slow Hodgkin–Huxley mixed-mode regime](#84-chaos-in-the-potassium-slow-hodgkinhuxley-mixed-mode-regime) |
+| 85 | [Does a bistable front still propagate when outgoing branches merge close to the junction?](#85-does-a-bistable-front-still-propagate-when-outgoing-branches-merge-close-to-the-junction) |
+| 86 | [Which multiport measurements identify all rates of a passive compartment chain?](#86-which-multiport-measurements-identify-all-rates-of-a-passive-compartment-chain) |
+| 87 | [Is 9/4 the sharp universal eigenvalue-ratio constant for a clamped cable tree?](#87-is-94-the-sharp-universal-eigenvalue-ratio-constant-for-a-clamped-cable-tree) |
+| 88 | [Which metric trees are uniquely determined by all-leaf measurements with nonstandard junction laws?](#88-which-metric-trees-are-uniquely-determined-by-all-leaf-measurements-with-nonstandard-junction-laws) |
+| 89 | [Does balanced branching maximize terminal conductance for sufficiently many leaves?](#89-does-balanced-branching-maximize-terminal-conductance-for-sufficiently-many-leaves) |
+| 90 | [Which compartment tree maximizes terminal conductance at fixed matching number br+2?](#90-which-compartment-tree-maximizes-terminal-conductance-at-fixed-matching-number-br2) |
+| 91 | [Can an optimal branched wiring plan have arbitrarily long paths to its terminals?](#91-can-an-optimal-branched-wiring-plan-have-arbitrarily-long-paths-to-its-terminals) |
+| 92 | [Full-support equilibria under substitution into a CTLN skeleton](#92-full-support-equilibria-under-substitution-into-a-ctln-skeleton) |
+| 93 | [The dense-side vanishing window for directed flag H₁](#93-the-dense-side-vanishing-window-for-directed-flag-h₁) |
+| 94 | [Short-cycle counts in the cortical small-world torus model](#94-short-cycle-counts-in-the-cortical-small-world-torus-model) |
+| 95 | [All-or-almost-nothing recruitment in a random geometric threshold network](#95-all-or-almost-nothing-recruitment-in-a-random-geometric-threshold-network) |
+| 96 | [Rapid mixing for the loopless directed degree-preserving switch chain](#96-rapid-mixing-for-the-loopless-directed-degree-preserving-switch-chain) |
+| 97 | [The leading constant for zero forcing in a random regular network](#97-the-leading-constant-for-zero-forcing-in-a-random-regular-network) |
+| 98 | [Do equally rate-limited Poisson neurons optimally use equally many firing levels?](#98-do-equally-rate-limited-poisson-neurons-optimally-use-equally-many-firing-levels) |
+| 99 | [Growth rate of the optimal Poisson alphabet at high peak intensity](#99-growth-rate-of-the-optimal-poisson-alphabet-at-high-peak-intensity) |
+| 100 | [The bounded term in low-cost Poisson photon efficiency](#100-the-bounded-term-in-low-cost-poisson-photon-efficiency) |
+| 101 | [Fixed-density place fields from a modular grid code](#101-fixed-density-place-fields-from-a-modular-grid-code) |
+| 102 | [Seven neurons: must a locally good code be open convex or closed convex?](#102-seven-neurons-must-a-locally-good-code-be-open-convex-or-closed-convex) |
+| 103 | [Can closed embedding dimension exceed the number of neurons?](#103-can-closed-embedding-dimension-exceed-the-number-of-neurons) |
+| 104 | [Does every open-convex code admit a polytope realization?](#104-does-every-open-convex-code-admit-a-polytope-realization) |
+| 105 | [Is open-convex receptive-field recognition decidable in dimension three?](#105-is-open-convex-receptive-field-recognition-decidable-in-dimension-three) |
+| 106 | [Are missing-pattern links collapsible for every oriented-matroid neural code?](#106-are-missing-pattern-links-collapsible-for-every-oriented-matroid-neural-code) |
+| 107 | [Does a multidimensional online Kohonen map converge to a point?](#107-does-a-multidimensional-online-kohonen-map-converge-to-a-point) |
+| 108 | [Local stability of the square-grid equilibrium of the Kohonen mean ODE](#108-local-stability-of-the-square-grid-equilibrium-of-the-kohonen-mean-ode) |
+| 109 | [Does logarithmic cooling almost surely order a Kohonen chain?](#109-does-logarithmic-cooling-almost-surely-order-a-kohonen-chain) |
+| 110 | [Almost-global convergence of similarity matching for 0<τ<1/2](#110-almost-global-convergence-of-similarity-matching-for-0τ12) |
+| 111 | [Does the attracting BCM cycle end in a homoclinic orbit?](#111-does-the-attracting-bcm-cycle-end-in-a-homoclinic-orbit) |
+| 112 | [Can the biological and normalized Oja rules be coupled for all time?](#112-can-the-biological-and-normalized-oja-rules-be-coupled-for-all-time) |
+| 113 | [Can a persistent sparse-coding neuron have arbitrarily long silent intervals?](#113-can-a-persistent-sparse-coding-neuron-have-arbitrarily-long-silent-intervals) |
+| 114 | [Are there spurious attracting directions in overcomplete fourth-cumulant learning?](#114-are-there-spurious-attracting-directions-in-overcomplete-fourth-cumulant-learning) |
+| 115 | [A deterministic large-network limit with active pair-based STDP](#115-a-deterministic-large-network-limit-with-active-pair-based-stdp) |
+| 116 | [Must bounded nonlinear Gauss–Newton target propagation converge?](#116-must-bounded-nonlinear-gaussnewton-target-propagation-converge) |
+| 117 | [Is the directed equilibrium-propagation update a descent direction beyond the four-neuron example?](#117-is-the-directed-equilibrium-propagation-update-a-descent-direction-beyond-the-four-neuron-example) |
+| 118 | [Can a homogeneous nonlinear TD predictor repeatedly escape the reward bound?](#118-can-a-homogeneous-nonlinear-td-predictor-repeatedly-escape-the-reward-bound) |
+| 119 | [Constant-gain nonlinear Zap Q-learning: does its limiting mean-square error scale as α?](#119-constant-gain-nonlinear-zap-q-learning-does-its-limiting-mean-square-error-scale-as-α) |
+| 120 | [Finite-time convergence of quantile TD when the fixed point is a set](#120-finite-time-convergence-of-quantile-td-when-the-fixed-point-is-a-set) |
+| 121 | [Joint convergence of a learned source trace and the values it updates](#121-joint-convergence-of-a-learned-source-trace-and-the-values-it-updates) |
+| 122 | [Can off-policy differential TD with one global clock diverge almost surely?](#122-can-off-policy-differential-td-with-one-global-clock-diverge-almost-surely) |
+| 123 | [Can averaged linear TD attain the minimax effective-horizon dependence?](#123-can-averaged-linear-td-attain-the-minimax-effective-horizon-dependence) |
+| 124 | [A conjectured sample-complexity lower bound for learning Q* without resets](#124-a-conjectured-sample-complexity-lower-bound-for-learning-q-without-resets) |
+
+<!-- target-index:end -->
+
 ## Open mathematical conjectures (added 2026-11-29)
 
 Targets 6 to 124 are open conjectures, not results. Each is a precise

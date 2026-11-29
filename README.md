@@ -21,22 +21,36 @@ contributions are credited on each result.
 All results are unrefereed. Internal review is not peer review. Nothing here is
 medical advice.
 
-[Catalogue](CONTENTS.md) · [How results are checked](docs/verification.md) ·
-[Collection design](DESIGN.md) · [Candidate targets](docs/candidates.md) ·
-[History](HISTORY.md)
+[Full catalogue](CONTENTS.md) · [Open targets](docs/candidates.md) ·
+[How results are checked](docs/verification.md) · [Lean status](docs/lean-status.md) ·
+[Collection design](DESIGN.md) · [Setup](docs/setup.md) · [History](HISTORY.md)
 
 ## Results
 
-| # | Claim | Kind | Status | Verification |
-| :-- | :-- | :-- | :-- | :-: |
-| 1 | [Hopfield network storage capacity, α_c ≈ 0.138](results/hopfield-capacity/) | Model claim (replication) | Supported, finite-size simulation | ⬜ |
-| 2 | [Neuropeptide links and C. elegans signal propagation](results/celegans-neuropeptides/) | Empirical claim | Partial: helps only for pairs with no wired path, one peptide model | ⬜ |
-| 3 | [All-pattern capacity of dense associative memory, Gaussian patterns](results/dense-am-capacity/) | Theorem | Proved (static retrieval criterion): α_c = union bound for all λ, (log 2)/4 for λ ≥ 0.70092 | ⬜ |
-| 4 | [SCS random network: silent state globally stable for g < 1/√2](results/scs-global-stability/) | Theorem | Partial: proved for g < 1/√2 (method known from random Lotka–Volterra), open for 1/√2 ≤ g < 1; proved that diagonal Lyapunov weights cannot pass 1/√2 | ⬜ |
-| 5 | [Rigorous Hopfield energy-barrier bound, α ≥ 0.1295 for ±1 patterns](results/hopfield-rigorous-bound/) | Theorem | Partial: ±1 barrier proof written, passed independent agent review (previous rigorous barrier bound 0.08). The barrier is a different, stronger notion than the AGS capacity 0.1382 claimed by Zhou (2026); Gaussian cases proved; 0.1347 fixed point superseded if Zhou (2026, unrefereed) holds | ⬜ |
-| 6 | [Tree committee machine, K = 3: capacity at least 1.55 (new proved lower bound)](results/tree-committee-k3/) | Theorem | Partial, lower bound only, Gaussian patterns | ⬜ |
+| Problem | Kind | Lean verification status |
+| :-- | :-- | :-: |
+| **1.** [All-pattern capacity of dense associative memory, Gaussian patterns](results/dense-am-capacity/) | Theorem | ⬜ |
+| **2.** [SCS random network: silent state globally stable for g < 1/√2](results/scs-global-stability/) | Theorem | ⬜ |
+| **2.** [Rigorous Hopfield energy-barrier bound, α ≥ 0.1295 for ±1 patterns](results/hopfield-rigorous-bound/) | Theorem | ⬜ |
+| **4.** [Tree committee machine, K = 3: capacity at least 1.55 (new proved lower bound)](results/tree-committee-k3/) | Theorem | ⬜ |
+| **5.** [Neuropeptide links and C. elegans signal propagation](results/celegans-neuropeptides/) | Empirical claim | ⬜ |
 
-Status words are defined in [DESIGN.md](DESIGN.md#status). Verification marks:
+Numbers are approximate editorial importance ranks, based on how central the
+question is, how much of it the result settles and what follows from it, not on
+recency or Lean status. Equal numbers mean no clear difference in importance;
+ties use competition ranking (1, 2, 2, 4). The status of each result (Proved,
+Partial and so on) and its exact scope are in the [catalogue](CONTENTS.md).
+
+## Replications
+
+Unranked. These retest an established claim and are counted separately from
+new results (see [DESIGN.md](DESIGN.md#replication-track)).
+
+| Problem | Kind | Lean verification status |
+| :-- | :-- | :-: |
+| [Hopfield network storage capacity, α_c ≈ 0.138](results/hopfield-capacity/) | Model claim (replication) | ⬜ |
+
+## Verification marks
 
 - ✅ Fully Lean-verified.
 - 🟢 Partially Lean-verified, with a computer-assisted proof.
@@ -45,20 +59,32 @@ Status words are defined in [DESIGN.md](DESIGN.md#status). Verification marks:
 - ★ Outside confirmation: an independent external review is documented at the result level. This is separate from Lean verification and is not journal peer review.
 
 No result has Lean files yet, so every result is ⬜, and none has a documented
-outside review, so none has ★. The computer-assisted parts of results 3, 5 and
-6 (certified constants) are named in each result's README and in
+outside review, so none has ★. The computer-assisted parts of the dense
+associative memory, Hopfield energy-barrier and tree committee machine results
+(certified constants) are named in each result's README and in
 [CONTENTS.md](CONTENTS.md). Open targets in
 [docs/candidates.md](docs/candidates.md) are conjectures, not results, and
 carry no mark.
 
+## Open targets
+
+[docs/candidates.md](docs/candidates.md) lists 119 open conjectures from
+theoretical and computational neuroscience (targets 6 to 124), each precise
+enough to state in Lean 4, with its sources, the open check made at the time
+and what counts as solving it. Start from its index.
+
 ## Layout
 
 ```
-results/<slug>/      one folder per claim (see templates/result/)
-templates/result/    the files every result starts from
-docs/verification.md what each kind of check must contain
-docs/candidates.md   screened targets not yet attempted (119 open conjectures)
-scripts/             repository checks (catalogue consistency)
+results/<slug>/       one folder per claim (see templates/result/)
+lean/                 shared Lean 4 project (Mathlib), with an axiom audit
+templates/result/     the files every result starts from
+docs/candidates.md    screened open targets, with an index (119 open conjectures)
+docs/verification.md  what each kind of check must contain
+docs/lean-status.md   Lean status of every result
+docs/setup.md         first run for a new contributor
+scripts/              repository checks (catalogue, Markdown, quick checks, Lean)
+tests/                tests for the repository checks
 ```
 
 ## Contributing
@@ -66,13 +92,25 @@ scripts/             repository checks (catalogue consistency)
 Open an issue to claim a target before starting, using the screening questions
 in [DESIGN.md](DESIGN.md#screening-a-target). Copy `templates/result/` to
 `results/<slug>/`, freeze your analysis plan in a commit before you touch the
-data, then add the check and its recorded output. Run
-`python scripts/check_catalogue.py` before opening a pull request.
+data, then add the check and its recorded output. Before publishing, run the
+checks in [docs/setup.md](docs/setup.md#run-the-repository-checks) and update
+README.md, CONTENTS.md, docs/lean-status.md and HISTORY.md together. Agents
+also follow [AGENTS.md](AGENTS.md).
 
 ## How to cite
 
 See [CITATION.cff](CITATION.cff). For a specific result, also cite the original
 paper that made the claim, which is listed in that result's `SOURCES.md`.
+
+## Acknowledgements
+
+The layout of this repository (ranked results table, verification marks,
+shared Lean project with an axiom audit, Lean status page and setup guide) is
+adapted from [solved-conjectures](https://github.com/1337isnot1337/solved-conjectures)
+by Cinna Davis and contributors, which is under the MIT License. The
+verification-mark legend is theirs, used as written, and the Lean toolchain
+and Mathlib versions are pinned to match theirs. The scripts here are written
+for this repository.
 
 ## License
 

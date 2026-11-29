@@ -6,7 +6,7 @@ authors:
   - family-names: Zhang
     given-names: Isaac
   - name: "Claude (Anthropic), AI co-curator"
-repository-code: "https://github.com/OWNER/REPO"
+repository-code: "https://github.com/IsaacZhangg/neuro-conjectures"
 license: MIT
 keywords:
   - neuroscience

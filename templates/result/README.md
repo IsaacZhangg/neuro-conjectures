@@ -18,6 +18,9 @@ Verification: ⬜ No Lean verification.
 - [check.py](check.py): entry point. `python check.py` / `python check.py --quick`.
 - check-output.json: recorded full run (added after the run).
 - [REVIEW.md](REVIEW.md): review record.
+- [NOVELTY.md](NOVELTY.md): search for earlier work, and the verdict.
+- FORMALIZATION.md: Lean scope, only if the result has Lean code (template in
+  this folder; see lean/README.md).
 
 ## Scope and limits
 

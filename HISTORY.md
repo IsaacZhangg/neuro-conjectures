@@ -1,5 +1,38 @@
 # History
 
+## 2026-11-29: Repository restructured after solved-conjectures
+
+At the owner's request, the repository layout now follows the strongest parts
+of [solved-conjectures](https://github.com/1337isnot1337/solved-conjectures)
+(MIT License, credited in the README). No result, claim, status or
+verification mark changed, and no file was removed.
+
+- The README Results table is ranked by editorial importance (competition
+  ranking), with one Lean verification mark per result. The Hopfield storage
+  capacity replication moves to its own unranked Replications table, as
+  DESIGN.md already counted replications separately. The results were
+  numbered 1 to 6 in the old table; the ranks are new and are not the same
+  numbers. Each result's full status text moves unchanged from the README to a
+  new Status column in CONTENTS.md, next to its rank.
+- New shared Lean 4 project in [lean/](lean/README.md) (Lean 4.35.0, Mathlib
+  v4.35.0) with an axiom audit that rejects `sorry`, `native_decide` and
+  nonstandard axioms, `scripts/verify_lean.sh`, and a CI workflow that builds
+  it. It holds no formalization yet, so every result stays ⬜.
+- New [docs/lean-status.md](docs/lean-status.md) (Lean status of every
+  result) and [docs/setup.md](docs/setup.md) (first run for a new
+  contributor). [docs/verification.md](docs/verification.md) gains where
+  Lean code lives and how to rerun each result.
+- [docs/candidates.md](docs/candidates.md) gains a generated index of targets
+  6 to 124. The entries are unchanged.
+- `scripts/check_catalogue.py` now also checks ranks, the Replications table,
+  docs/lean-status.md, FORMALIZATION.md links for ✅, 🟢 and 🟡, and that the
+  target numbers run without gaps and match the index. New
+  `scripts/check_markdown.py` checks links, anchors and tables in every
+  Markdown file, and `tests/` tests the checks. CI runs both.
+- AGENTS.md and DESIGN.md gain rules for ranking, earlier resolutions by
+  others and Lean; the result template gains NOVELTY.md and FORMALIZATION.md.
+  History entries are now newest first. CITATION.cff gets the repository URL.
+
 ## 2026-11-29: Empirical targets 1 to 5 removed from the candidate list
 
 At the owner's request, the candidate list now holds only targets that can be
@@ -46,6 +79,16 @@ A second AI agent, independent of the drafting, read every step of [PROOF.md](re
 ## 2026-11-26: Hopfield bound, ±1 proof passes agent review
 
 A separate agent reviewed the ±1 energy-barrier proof ([PROOF-pm1.md](results/hopfield-rigorous-bound/PROOF-pm1.md)) and its certificate independently and found no gap. Six cosmetic issues were fixed. The status stays Partial until a person checks the proof.
+
+## 2026-11-26: SCS global stability, diagonal-weight barrier
+
+Added results/scs-global-stability/BARRIER.md (Theorem 3), barrier_check.py and
+its output. New result: for every fixed g > 1/√2, (g/√N)G − I is not Lyapunov
+diagonally stable with probability ≥ 1 − exp(−cN), so no diagonal Lyapunov
+weight can push the SCS stability proof past 1/√2. This settles, for zero-mean
+Gaussian matrices, the open question in Gibbs, Grilli, Rogers and Allesina
+(2018) on when large random matrices are diagonally stable. Independent agent
+review, fixes applied. Conjecture status unchanged (Partial).
 
 ## 2026-11-25: Hopfield bound, ±1 proof and novelty audit
 
@@ -119,14 +162,3 @@ K = 3 tree committee machine with Gaussian patterns, the first explicit proved
 lower bound we found. Status Partial: the exact capacity is still open (best
 proved upper bound 3.43). Agent-drafted, review pending. NOVELTY.md
 verdict: new as far as we can find; Wendemuth (1994) could not be read.
-
-## 2026-11-26: SCS global stability, diagonal-weight barrier
-
-Added results/scs-global-stability/BARRIER.md (Theorem 3), barrier_check.py and
-its output. New result: for every fixed g > 1/√2, (g/√N)G − I is not Lyapunov
-diagonally stable with probability ≥ 1 − exp(−cN), so no diagonal Lyapunov
-weight can push the SCS stability proof past 1/√2. This settles, for zero-mean
-Gaussian matrices, the open question in Gibbs, Grilli, Rogers and Allesina
-(2018) on when large random matrices are diagonally stable. Independent agent
-review, fixes applied. Conjecture status unchanged (Partial).
-

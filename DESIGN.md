@@ -64,6 +64,25 @@ Every result has exactly one status, written on its own line in its README as
 Status words are never upgraded by rhetoric. "Supported in 7 of 7 sessions of
 one dataset" is Partial unless the original claim was about that dataset.
 
+## Ranking
+
+The README Results table orders results by approximate editorial importance:
+how central the question is to neuroscience or its theory, how much of it the
+result settles, and what follows from it. Recency and Lean status do not count.
+Equal numbers mean no clear difference, and ties use competition ranking
+(1, 2, 2, 4). Replications are not ranked; they have their own table. A rank
+is an editorial judgment, not a review outcome, and can change as results are
+added.
+
+## Prior resolutions
+
+If someone else turns out to have settled a claim before a result here, the
+result is not deleted. Its files stay, NOVELTY.md and its README credit the
+earlier work with a link, the result moves from the ranked table to an
+unranked "Earlier resolutions" table in the README, and HISTORY.md records
+the change. A result that adds to an earlier
+resolution (a stronger bound, a new case) says exactly what it adds.
+
 ## Screening a target
 
 Before anyone works on a target, record in an issue:
@@ -101,6 +120,7 @@ marks are defined in the README; ✅, 🟢 and 🟡 need Lean files that build.
 ## Branches
 
 `main` holds only reviewed results and accurate indexes. Work in progress lives
-on `research` or short-lived branches. A publication pull request updates the
-README table, CONTENTS.md and HISTORY.md together, and must pass
-`python scripts/check_catalogue.py`.
+on `research` or short-lived branches. A publication, whether a pull request
+or a push to `main`, updates the README table, CONTENTS.md,
+docs/lean-status.md and HISTORY.md together, and must pass the repository
+checks listed in docs/setup.md.
