@@ -252,6 +252,7 @@ results/tree-committee-k3/).
 - **Kind.** Theorem (open conjecture).
 - **Sources.** Listed as open by Carrillo & Roux 2025, section 7.6, and catalogued as AIM open problem 354 (AIM 354).
 - **Open check.** Open. The AIM catalog lists it as open, last checked Sep 22, 2026. Its sibling, the delayed NNLIF case (#33 here, AIM 353), was marked solved on Oct 2, 2026, with an AI-written bifurcation proof that no human has reviewed yet.
+  - Audit note (Nov 29): a complete proof is already claimed. AIM pull request #190 (Kaiwen Jin, Nov 12, 2026, AI-assisted, no review yet) proves existence for positive parameters chosen in a small-noise regime, with no explicit values and no stability. Still open: explicit certified parameters, stability, prescribed parameters. Details in results/voltage-conductance-periodic/NOVELTY.md on branch feat/voltage-conductance-periodic.
 - **Test.** a proof that such a periodic solution exists (ideally with explicit parameters or a computer-assisted certificate), or a proof that none exists.
 - **Why it matters.** It would prove that a standard population model of spiking neurons can generate rhythms on its own, a mechanism usually shown only in simulations.
 - **Lean.** Statable in Lean 4 now (first-pass reading, not a formalization).
