@@ -96,5 +96,6 @@ that the recorded output comes from.
 | [dense-am-capacity](../results/dense-am-capacity/) | `python check.py --quick` |
 | [hopfield-capacity](../results/hopfield-capacity/) | `python check.py --quick` |
 | [hopfield-rigorous-bound](../results/hopfield-rigorous-bound/) | `python check.py --quick`; other scripts: `check_pm1.py`, `check_refstate.py`, `mc_refstate.py` (see the result's README) |
+| [pc-strict-saddles](../results/pc-strict-saddles/) | `python check.py --quick`; Lean module `NeuroConjectures/PCStrictSaddles.lean` (see FORMALIZATION.md) |
 | [scs-global-stability](../results/scs-global-stability/) | `python check.py --quick`; other scripts: `barrier_check.py` (see the result's README) |
 | [tree-committee-k3](../results/tree-committee-k3/) | `python check.py --quick`; other scripts: `sim_pipeline.py` (see the result's README) |

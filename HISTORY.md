@@ -1,5 +1,22 @@
 # History
 
+## 2026-11-30: Strict saddles of the predictive coding energy (new result)
+
+New result [results/pc-strict-saddles/](results/pc-strict-saddles/), from
+target 12 in docs/candidates.md (Innocenti, Achour, Singh and Buckley 2024).
+Status Disproved, verification 🟡: the conjecture that every saddle of the
+equilibrated energy of a deep linear network is strict is false. A 1-1-1
+network on two data points has a saddle with zero Hessian, and the same
+happens at every depth when XYᵀ = 0 and the last hidden layer is narrow. The
+result also proves the conjecture for generic noisy data (where the energy
+has no local minima at all) and for any data when the last hidden layer is
+wide. The counterexample is proved in Lean
+(`lean/NeuroConjectures/PCStrictSaddles.lean`, the first Lean formalization in
+the repository; axiom audit passed). The proofs passed an independent agent
+review, whose two serious and six minor points were fixed; they have not been
+checked by a person. Ranked 5 in the README Results table, level with the tree
+committee machine; the C. elegans result moves from 6 to 7.
+
 ## 2026-11-30: Proper sources always die in threshold-linear networks (new result)
 
 New result [results/ctln-proper-sources/](results/ctln-proper-sources/),

@@ -240,6 +240,7 @@ results/tree-committee-k3/).
 - **Why it matters.** Strict saddles are easy for gradient descent to escape, so a proof would explain why predictive coding, one of the main biologically plausible alternatives to backpropagation, trains deep networks reliably where backprop faces flat saddles.
 - **Lean.** Statable in Lean 4 now (first-pass reading, not a formalization).
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Disproved on 2026-11-30, with proofs for generic noisy data and wide last hidden layers: [results/pc-strict-saddles/](../results/pc-strict-saddles/).
 
 ## 13. Mean-field limit of random networks with heavy-tailed synapses
 

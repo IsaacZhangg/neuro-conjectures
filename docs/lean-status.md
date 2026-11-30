@@ -11,7 +11,8 @@ prove, what they assume and where they differ from the source's statement.
 `scripts/check_catalogue.py` checks that the file exists and links Lean files
 that are present, and the Lean workflow builds them and audits their axioms.
 
-As of 2026-11-29 no result has a Lean formalization, so every result is ⬜.
+As of 2026-11-30 one result has a Lean formalization (strict saddles of the
+predictive coding energy, 🟡); every other result is ⬜.
 
 ## All-pattern capacity of dense associative memory, Gaussian patterns
 
@@ -24,6 +25,19 @@ arithmetic in check.py (computer-assisted part).
 No Lean formalization. Written proof; the numerical checks in check.py are
 sanity checks that the proof does not depend on.
 [Result](../results/ctln-proper-sources/)
+
+## Strict saddles of the predictive coding energy
+
+🟡 Partially Lean-verified. Module
+[PCStrictSaddles](../lean/NeuroConjectures/PCStrictSaddles.lean) proves the
+counterexample (PROOF.md, Theorem 3): the equilibrated energy of a 1-1-1
+network, derived in Lean as the minimum of the predictive coding energy over
+the hidden activities, has a critical point with all second partial
+derivatives zero that is neither a local minimum nor a local maximum. The
+positive theorems (Theorems 2 and 4, Proposition 5, Corollary 6) are not
+formalized. Scope and differences in
+[FORMALIZATION.md](../results/pc-strict-saddles/FORMALIZATION.md).
+[Result](../results/pc-strict-saddles/)
 
 ## SCS random network global stability
 

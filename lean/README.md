@@ -13,8 +13,10 @@ lean/
   ProofAudit.lean            axiom audit, fails the build on sorry or extra axioms
 ```
 
-No result has a formalization yet. `NeuroConjectures/Basic.lean` states no
-result; it only checks that the toolchain and Mathlib build.
+`NeuroConjectures/PCStrictSaddles.lean` formalizes the counterexample of
+[results/pc-strict-saddles/](../results/pc-strict-saddles/).
+`NeuroConjectures/Basic.lean` states no result; it only checks that the
+toolchain and Mathlib build.
 
 ## Adding a formalization
 

@@ -8,7 +8,7 @@ hidden layer.
 
 Status: Disproved
 Kind: Theorem
-Verification: ⬜ No Lean verification (the Lean toolchain could not be downloaded in the session that wrote this). Written proof and numerical checks with recorded output; agent review only.
+Verification: 🟡 Partially Lean-verified: the counterexample (Theorem 3) is proved in Lean; the other theorems have written proofs and numerical checks with recorded output. Agent review only.
 
 ## Result
 
@@ -50,6 +50,7 @@ exists if and only if n_{L−1} ≤ min(rank X, n_1, …, n_{L−2}).
 - [check.py](check.py): numerical checks. `pip install -r requirements.txt`,
   then `python check.py` (full) or `python check.py --quick`.
 - [check-output.json](check-output.json): recorded full run.
+- [FORMALIZATION.md](FORMALIZATION.md): what the Lean module proves.
 - [REVIEW.md](REVIEW.md): review record.
 
 ## Scope and limits
@@ -68,4 +69,6 @@ exists if and only if n_{L−1} ≤ min(rank X, n_1, …, n_{L−2}).
   searches found only strict saddles there.
 - Deep linear networks only, as in the source. Nonlinear networks are not
   treated.
+- Lean checks only the 1-1-1 counterexample, which is enough for the
+  disproof; the positive theorems are written proofs only.
 - Agent-drafted proof (Claude), agent review only; not yet checked by a person.
