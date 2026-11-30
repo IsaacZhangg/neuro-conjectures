@@ -1,5 +1,20 @@
 # History
 
+## 2026-11-30: Convexity of four-maximal neural codes: a non-minimal L25 family classified (new result)
+
+New folder [results/four-maximal-convexity/](results/four-maximal-convexity/),
+from target 14 in docs/candidates.md (Jeffs' conjecture, Ahmed et al. 2025).
+Status Partial, verification ⬜. Theorem B classifies all 4,194,304 supersets
+of one minimal L25 code: convex iff they contain b, abd, ace or acf. The
+non-convex codes containing aef have no partial wheel, so whether they break
+the conjecture depends on how "no wheels" is read. C₂₅ ∪ {abd} has
+embedding dimension exactly 3. Theorem A re-derives a known L26 family: the
+independent agent review found that it is the code C⋆ classified by Ruys de
+Perez, Matusevich and Shiu (Proposition 6.11(ii)), and the folder credits
+them. Exact checker, standard library only. Ranked 9 in the README Results
+table; the two results at rank 11 move to 12. Target 14 gains a
+Result line; its wording is unchanged.
+
 ## 2026-11-30: Gluing fixed points around directional cycles (new result, Proved)
 
 [results/ctln-directional-cycles/](results/ctln-directional-cycles/), from

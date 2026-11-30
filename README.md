@@ -39,8 +39,9 @@ medical advice.
 | **7.** [Tree committee machine, K = 3: capacity at least 1.55 (new proved lower bound)](results/tree-committee-k3/) | Theorem | ⬜ |
 | **9.** [Six-neuron code FiveFac127 is open convex, with minimal dimension 3](results/fivefac127-convex/) | Theorem | ✅ |
 | **9.** [Neuropeptide links and C. elegans signal propagation](results/celegans-neuropeptides/) | Empirical claim | ⬜ |
-| **11.** [Cap process of the assembly calculus in two or more dimensions: no cycles, balls are the only fixed points, convergence near a ball](results/cap-process-convergence/) | Theorem | 🟡 |
-| **11.** [Dichotomies of a quadratic threshold neuron (Baldi–Vershynin Conjecture 8.2 at degree two, work in progress)](results/quadratic-threshold-count/) | Theorem | ⬜ |
+| **9.** [Convexity of four-maximal neural codes: a non-minimal L25 family classified (Jeffs' conjecture)](results/four-maximal-convexity/) | Theorem | ⬜ |
+| **12.** [Cap process of the assembly calculus in two or more dimensions: no cycles, balls are the only fixed points, convergence near a ball](results/cap-process-convergence/) | Theorem | 🟡 |
+| **12.** [Dichotomies of a quadratic threshold neuron (Baldi–Vershynin Conjecture 8.2 at degree two, work in progress)](results/quadratic-threshold-count/) | Theorem | ⬜ |
 
 Numbers are approximate editorial importance ranks, based on how central the
 question is, how much of it the result settles and what follows from it, not on

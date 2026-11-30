@@ -81,6 +81,11 @@ realization exists in ℝ² is a written proof only. Scope and differences in
 [FORMALIZATION.md](../results/fivefac127-convex/FORMALIZATION.md).
 [Result](../results/fivefac127-convex/)
 
+## Convexity of four-maximal neural codes: a non-minimal L25 family classified
+
+No Lean formalization. Written proof with an exact computer check
+(computer-assisted part). [Result](../results/four-maximal-convexity/)
+
 ## Gluing fixed points around directional cycles
 
 🟡 Partially Lean-verified. Module
