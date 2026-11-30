@@ -7,3 +7,4 @@ the modules it uses; see `lean/README.md`.
 -/
 import NeuroConjectures.Basic
 import NeuroConjectures.PCStrictSaddles
+import NeuroConjectures.CTLNProperSources
