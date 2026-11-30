@@ -41,11 +41,12 @@ medical advice.
 | **10.** [Six-neuron code FiveFac127 is open convex, with minimal dimension 3](results/fivefac127-convex/) | Theorem | ✅ |
 | **10.** [Neuropeptide links and C. elegans signal propagation](results/celegans-neuropeptides/) | Empirical claim | ⬜ |
 | **10.** [Convexity of four-maximal neural codes: a non-minimal L25 family classified (Jeffs' conjecture)](results/four-maximal-convexity/) | Theorem | ⬜ |
-| **13.** [Cap process of the assembly calculus in two or more dimensions: no cycles, balls are the only fixed points, convergence near a ball](results/cap-process-convergence/) | Theorem | 🟡 |
-| **13.** [Quadratic threshold neurons: Baldi–Vershynin Conjecture 8.2 at degree two reduced to counting NBC bases, T₅ computed](results/quadratic-threshold-count/) | Theorem | 🟡 |
-| **13.** [Feedback alignment reaches zero training loss in wide deep ReLU networks (NTK regime), through the readout alone; frozen-readout FA stalls](results/feedback-alignment-deep/) | Theorem | 🟡 |
-| **13.** [Diagonal Lyapunov stability with unequal leak rates (Betteti et al. Conjecture 1, work in progress)](results/diagonal-lyapunov-leaks/) | Theorem | ⬜ |
-| **13.** [Fixed-activity Willshaw memory: one-step erasure threshold (Gripon et al. Remark 4.4, work in progress)](results/willshaw-fixed-weight-erasure/) | Theorem | ⬜ |
+| **10.** [Fixed-activity Willshaw memory: the one-step erasure threshold holds for exactly c active neurons (Gripon et al. Remark 4.4 proved), with a Poisson law and no limit at the threshold](results/willshaw-fixed-weight-erasure/) | Theorem | 🟡 |
+| **14.** [Cap process of the assembly calculus in two or more dimensions: no cycles, balls are the only fixed points, convergence near a ball](results/cap-process-convergence/) | Theorem | 🟡 |
+| **14.** [Quadratic threshold neurons: Baldi–Vershynin Conjecture 8.2 at degree two reduced to counting NBC bases, T₅ computed](results/quadratic-threshold-count/) | Theorem | 🟡 |
+| **14.** [Feedback alignment reaches zero training loss in wide deep ReLU networks (NTK regime), through the readout alone; frozen-readout FA stalls](results/feedback-alignment-deep/) | Theorem | 🟡 |
+| **14.** [Diagonal Lyapunov stability with unequal leak rates (Betteti et al. Conjecture 1, work in progress)](results/diagonal-lyapunov-leaks/) | Theorem | ⬜ |
+| **14.** [Spherical exponential memory: is the one-step angle the eventual basin boundary? (Lucibello–Mézard, work in progress)](results/spherical-exp-basin/) | Theorem | ⬜ |
 
 Numbers are approximate editorial importance ranks, based on how central the
 question is, how much of it the result settles and what follows from it, not on

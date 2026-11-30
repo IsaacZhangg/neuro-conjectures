@@ -11,11 +11,12 @@ prove, what they assume and where they differ from the source's statement.
 `scripts/check_catalogue.py` checks that the file exists and links Lean files
 that are present, and the Lean workflow builds them and audits their axioms.
 
-As of 2026-11-30 six results have a Lean formalization: proper sources in
+As of 2026-11-30 nine results have a Lean formalization: proper sources in
 threshold-linear networks (✅), FiveFac127 is open convex (✅), strict
 saddles of the predictive coding energy (🟡), the cap process (🟡), gluing
-fixed points around directional cycles (🟡) and the quadratic threshold count
-(🟡). Every other result is ⬜.
+fixed points around directional cycles (🟡), the quadratic threshold count
+(🟡), the seven-neuron codes (🟡), feedback alignment (🟡) and the
+fixed-activity Willshaw erasure threshold (🟡). Every other result is ⬜.
 
 ## All-pattern capacity of dense associative memory, Gaussian patterns
 
@@ -161,8 +162,20 @@ Work in progress. No Lean formalization yet.
 
 ## Fixed-activity Willshaw memory, one-step erasure threshold
 
+🟡 Partially Lean-verified. Module
+[WillshawDecoder](../lean/NeuroConjectures/WillshawDecoder.lean) proves the
+decoder reduction (Lemma 1): for any stored messages and any cue R inside the
+message S₁, the max-score decoder with ties kept returns S₁ plus exactly the
+outside neurons that share another message with every element of R
+(`NeuroConjectures.WillshawDecoder.decode_eq`, `decode_eq_self_iff`), and the
+spurious set only grows when messages are added (`spurious_mono`). The
+probabilistic part (Proposition 2, Theorems A to C) is a written proof with
+exact and Monte Carlo checks. [Result](../results/willshaw-fixed-weight-erasure/)
+
+## Spherical exponential memory, eventual basin boundary
+
 Work in progress. No Lean formalization yet.
-[Result](../results/willshaw-fixed-weight-erasure/)
+[Result](../results/spherical-exp-basin/)
 
 ## Neuropeptide links and C. elegans signal propagation
 
