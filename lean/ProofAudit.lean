@@ -15,7 +15,7 @@ open Lean Elab Command in
 run_cmd do
   let env ← getEnv
   let allowed : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
-  let mut checked := 0
+  let mut checked : Nat := 0
   let mut bad : Array String := #[]
   for (name, _) in env.constants.map₁.toList do
     let some idx := env.getModuleIdxFor? name | continue
