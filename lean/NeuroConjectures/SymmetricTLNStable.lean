@@ -114,7 +114,8 @@ theorem det3_eq (α β γ p q r : ℝ) :
     Matrix.det !![-α, p, q; p, -β, r; q, r, -γ]
       = -α * β * γ + 2 * p * q * r + α * r ^ 2 + β * q ^ 2 + γ * p ^ 2 := by
   rw [Matrix.det_fin_three]
-  simp <;> ring
+  simp
+  ring
 
 /-- Lemma 2 (three-facet rule), algebraic core. Take `G = A_U⁻¹` restricted
 to three neurons `a, b, c` of the window `U`: diagonal `-α, -β, -γ`
