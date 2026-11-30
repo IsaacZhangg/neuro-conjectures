@@ -1,5 +1,14 @@
 # History
 
+## 2026-11-30: Composite CTLN graphs with a permitted skeleton (work in progress)
+
+New folder [results/ctln-composite-skeleton/](results/ctln-composite-skeleton/),
+from target 92 in docs/candidates.md (Curto, Geneson and Morrison, Conjecture
+5.8). Status Open, verification ⬜. It holds the novelty check (open: no proof
+or counterexample of the backward direction found). Nothing is claimed yet.
+Listed at rank 15 in the README Results table while the work goes on. Target 92
+gains a Result line; its wording is unchanged.
+
 ## 2026-11-30: Cross-entropy actor with an exact critic (work in progress)
 
 New folder [results/cross-entropy-actor/](results/cross-entropy-actor/),

@@ -230,3 +230,8 @@ union bound (Lemma D), the parameter choice and the final count.
 
 Work in progress. No Lean formalization yet.
 [Result](../results/cross-entropy-actor/)
+
+## Composite CTLN graphs with a permitted skeleton
+
+Work in progress. No Lean formalization yet.
+[Result](../results/ctln-composite-skeleton/)

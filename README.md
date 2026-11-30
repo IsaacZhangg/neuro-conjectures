@@ -51,6 +51,7 @@ medical advice.
 | **15.** [Diluted one-pattern Hopfield memory: at every diverging degree a 1/√d bias is enough and near-retrieval needs ½ log n/log d steps (Benjamini et al. Conjecture 1.5, reduced; numerics suggest it may fail at slowly growing degree)](results/diluted-hopfield-near-retrieval/) | Theorem | 🟡 |
 | **15.** [Sharp number of stable memories in a symmetric threshold-linear network (Curto–Morrison, work in progress)](results/symmetric-tln-stable-count/) | Theorem | ⬜ |
 | **15.** [Cross-entropy actor with an exact critic reaches the optimal value? (Laroche–Tachet des Combes conjecture, work in progress)](results/cross-entropy-actor/) | Theorem | ⬜ |
+| **15.** [Composite CTLN graphs with a permitted skeleton (Curto–Geneson–Morrison Conjecture 5.8, work in progress)](results/ctln-composite-skeleton/) | Theorem | ⬜ |
 
 Numbers are approximate editorial importance ranks, based on how central the
 question is, how much of it the result settles and what follows from it, not on
