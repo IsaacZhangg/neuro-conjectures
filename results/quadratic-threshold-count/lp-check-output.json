@@ -1,0 +1,16 @@
+{
+ "n4_all_patterns": {
+  "feasible": 57574,
+  "expected_T4": 57574,
+  "pass": true
+ },
+ "n5_random_patterns": {
+  "samples": 20000,
+  "feasible": 6633,
+  "fraction": 0.33165,
+  "se": 0.003329101061097425,
+  "exact_T5_over_2^32": 0.32925055734813213,
+  "z": 0.7207479159785255,
+  "pass": true
+ }
+}

@@ -1,5 +1,55 @@
 # History
 
+## 2026-11-30: A seven-neuron locally good code that is neither open nor closed convex (new result, Disproved)
+
+New folder [results/seven-neuron-codes/](results/seven-neuron-codes/), from
+target 102 in docs/candidates.md. Conjecture 3.13 of Gambacini, Jeffs,
+Macdonald and Shiu (every locally good code on at most 7 neurons is open or
+closed convex) is false: the 7-neuron code
+K = {23456, 1236, 1237, 1247, 1457, 123, 127, 147, 236, 24, 45, 2, 4, ∅} is
+locally good, not open convex (it restricts to the LSW code C4) and not
+closed convex (a direct distance argument). The smallest example known
+before had 8 neurons. A gluing search finds 35,456 labelled seven-neuron
+counterexamples. Verification 🟡: Lean proves the closed-convexity half in
+every dimension, the restriction step and the collapse certificates. Ranked 7
+in the README Results table; the results at ranks 9 and 12 move to 10 and 13.
+Target 102 gains a Result line; its wording is unchanged.
+
+## 2026-11-30: Dichotomies of a quadratic threshold neuron (new result, Partial)
+
+[results/quadratic-threshold-count/](results/quadratic-threshold-count/),
+from target 52 in docs/candidates.md (Baldi–Vershynin Conjecture 8.2 at
+degree two), moves from work in progress to Partial, verification 🟡. The
+conjecture is not settled. Theorem A shows (1 − ρₙ)(1 − qₙ) ≤ 1 − Tₙ/Qₙ ≤
+1 − qₙ, where qₙ is the number of NBC bases of the degree-two feature matroid
+divided by C(2ⁿ − 1, mₙ − 1), so the conjecture holds iff that ratio tends
+to 1; a singularity bound o(2⁻ⁿ) for random point sets would suffice; every
+circuit has at least 8 points. New exact value T₅ = 1,414,120,376 (ratio
+0.659), from an NBC counter in C. Monte Carlo up to n = 13 approaches the
+generalized-3-cube prediction behind the conjectured rate
+1 − Tₙ/Qₙ ∼ n¹⁴/(6144 · 16ⁿ). An independent agent review was applied.
+Lean module QuadraticThreshold proves the circuit bound, the parity case and
+the face-fraction step. Stays at rank 12 in the README Results table; target
+52's Result line is updated and its wording is unchanged.
+
+## 2026-11-30: Diagonal Lyapunov stability with unequal leak rates (work in progress)
+
+New folder [results/diagonal-lyapunov-leaks/](results/diagonal-lyapunov-leaks/),
+from target 38 in docs/candidates.md (Betteti et al., Conjecture 1). Status
+Open, verification ⬜. The novelty check finds the conjecture still open: it
+is proved when D and W commute (so for D ∝ I), and only limiting systems are
+treated for general D. Ranked 12 in the README Results table as work in
+progress. Target 38 gains a Result line; its wording is unchanged.
+
+## 2026-11-30: Feedback alignment in wide deep ReLU networks (work in progress)
+
+New folder [results/feedback-alignment-deep/](results/feedback-alignment-deep/),
+from target 10 in docs/candidates.md. Status Open, verification ⬜. The
+novelty check finds no finite-width convergence proof of feedback alignment
+for ReLU networks with three or more layers (proofs exist for two-layer and
+deep linear networks). Ranked 12 in the README Results table as work in
+progress. Target 10 gains a Result line; its wording is unchanged.
+
 ## 2026-11-30: Convexity of four-maximal neural codes: a non-minimal L25 family classified (new result)
 
 New folder [results/four-maximal-convexity/](results/four-maximal-convexity/),

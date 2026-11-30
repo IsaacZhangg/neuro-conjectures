@@ -1,0 +1,145 @@
+{
+  "mode": "full",
+  "L_hidden": 3,
+  "n": 12,
+  "d": 16,
+  "step": 0.1,
+  "T": 60.0,
+  "step_frozen_readout": 0.05,
+  "T_frozen_readout": 2.0,
+  "lambda_min_K_layers_1_to_L": [
+    0.1787113704272213,
+    0.19049654038358724,
+    0.17881125104551898
+  ],
+  "runs": [
+    {
+      "width": 256,
+      "fa": {
+        "loss_ratio": 8.167544742698636e-09,
+        "max_H": 0.9093492740870364,
+        "max_dist_to_kernel_flow": 0.1406937094258619
+      },
+      "bp": {
+        "loss_ratio": 2.4107003063227065e-32,
+        "max_H": 0.0,
+        "max_dist_to_kernel_flow": 0.4050928133437718
+      },
+      "fa_frz": {
+        "loss_ratio": 0.6095732321198226,
+        "max_H": 0.0,
+        "max_dist_to_kernel_flow": 0.6992213473247993
+      },
+      "bp_frz": {
+        "loss_ratio": 7.477480502777671e-05,
+        "max_H": 0.0,
+        "max_dist_to_kernel_flow": 0.36083698912112105
+      }
+    },
+    {
+      "width": 512,
+      "fa": {
+        "loss_ratio": 2.5538740871284815e-08,
+        "max_H": 0.5610492192406203,
+        "max_dist_to_kernel_flow": 0.06019945924562101
+      },
+      "bp": {
+        "loss_ratio": 1.7971622186839361e-31,
+        "max_H": 0.0,
+        "max_dist_to_kernel_flow": 0.5900543406462756
+      },
+      "fa_frz": {
+        "loss_ratio": 1.4377675878164613,
+        "max_H": 0.0,
+        "max_dist_to_kernel_flow": 0.8206188959548928
+      },
+      "bp_frz": {
+        "loss_ratio": 0.0002840212373934358,
+        "max_H": 0.0,
+        "max_dist_to_kernel_flow": 0.543414107206504
+      }
+    },
+    {
+      "width": 1024,
+      "fa": {
+        "loss_ratio": 1.2217475951803093e-13,
+        "max_H": 0.32511045826500307,
+        "max_dist_to_kernel_flow": 0.08147844409595417
+      },
+      "bp": {
+        "loss_ratio": 1.9053365768015834e-31,
+        "max_H": 0.0,
+        "max_dist_to_kernel_flow": 0.45800609256729985
+      },
+      "fa_frz": {
+        "loss_ratio": 0.7930031374126756,
+        "max_H": 0.0,
+        "max_dist_to_kernel_flow": 0.653902573541773
+      },
+      "bp_frz": {
+        "loss_ratio": 7.342695506871953e-05,
+        "max_H": 0.0,
+        "max_dist_to_kernel_flow": 0.4337194348047012
+      }
+    },
+    {
+      "width": 2048,
+      "fa": {
+        "loss_ratio": 2.1703027183589725e-13,
+        "max_H": 0.3767213518492262,
+        "max_dist_to_kernel_flow": 0.04063067612713644
+      },
+      "bp": {
+        "loss_ratio": 1.8249623901824276e-31,
+        "max_H": 0.0,
+        "max_dist_to_kernel_flow": 0.5226515569742012
+      },
+      "fa_frz": {
+        "loss_ratio": 0.7193614926664642,
+        "max_H": 0.0,
+        "max_dist_to_kernel_flow": 0.5176329629928581
+      },
+      "bp_frz": {
+        "loss_ratio": 6.989509606670473e-05,
+        "max_H": 0.0,
+        "max_dist_to_kernel_flow": 0.4933020352892037
+      }
+    },
+    {
+      "width": 4096,
+      "fa": {
+        "loss_ratio": 3.8798914661210317e-11,
+        "max_H": 0.12270957787925431,
+        "max_dist_to_kernel_flow": 0.03522032273586137
+      },
+      "bp": {
+        "loss_ratio": 1.2989177961022046e-30,
+        "max_H": 0.0,
+        "max_dist_to_kernel_flow": 0.5438891437856559
+      },
+      "fa_frz": {
+        "loss_ratio": 0.9153129430926975,
+        "max_H": 0.0,
+        "max_dist_to_kernel_flow": 0.6805990513847826
+      },
+      "bp_frz": {
+        "loss_ratio": 0.00012883282206890717,
+        "max_H": 0.0,
+        "max_dist_to_kernel_flow": 0.5127617172759092
+      }
+    }
+  ],
+  "checks": {
+    "fa_loss_small_at_largest_width": true,
+    "fa_frozen_readout_stalls_at_largest_width": true,
+    "bp_frozen_readout_trains_at_every_width": true,
+    "fa_frozen_readout_change_falls_with_width": true,
+    "max_H_falls_with_width": true,
+    "fa_approaches_kernel_flow": true,
+    "bp_does_not_follow_kernel_flow": true
+  },
+  "pass": true,
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "seconds": 195.0
+}

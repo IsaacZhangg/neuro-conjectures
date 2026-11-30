@@ -24,6 +24,12 @@ lean/
 `NeuroConjectures/CTLNDirectionalCycles.lean` proves the pair inequality and
 the three-component core of
 [results/ctln-directional-cycles/](../results/ctln-directional-cycles/).
+`NeuroConjectures/QuadraticThreshold.lean` proves the circuit-size bound, the
+parity case and the face-fraction step of
+[results/quadratic-threshold-count/](../results/quadratic-threshold-count/).
+`NeuroConjectures/SevenNeuronCodes.lean` proves the closed-convexity half,
+the restriction step and the collapse certificates of
+[results/seven-neuron-codes/](../results/seven-neuron-codes/).
 `NeuroConjectures/Basic.lean` states no result; it only checks that the
 toolchain and Mathlib build.
 

@@ -215,6 +215,7 @@ results/tree-committee-k3/).
 - **Test.** a proof that feedback alignment drives training loss to zero for ReLU networks with three or more layers under stated width conditions, or an explicit counterexample or proof of failure in that regime.
 - **Lean.** Statable, but needs ODE, PDE or measure machinery that Mathlib only partly has (first-pass reading).
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Work in progress since 2026-11-30: [results/feedback-alignment-deep/](../results/feedback-alignment-deep/).
 
 ## 11. Rigorous existence of the balanced state
 
@@ -588,6 +589,7 @@ results/tree-committee-k3/).
 - **Lean.** Moderate. Positive diagonal matrices, quadratic forms, coordinatewise min/max, and a finite-dimensional real ODE suffice. State attraction using Tendsto atTop and Lyapunov stability with ε–δ quantifiers relative to X.
 - **Area.** Threshold-linear networks and neural fields
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Work in progress since 2026-11-30: [results/diagonal-lyapunov-leaks/](../results/diagonal-lyapunov-leaks/).
 
 ## 39. Sharp number of stable memories in a symmetric threshold-linear network
 
@@ -786,7 +788,7 @@ results/tree-committee-k3/).
 - **Lean.** Low statement overhead: a finite type of Boolean truth tables, real coefficients indexed by subsets of size ≤2, Nat.choose, and Tendsto of a real ratio. No probability or algorithm model is needed.
 - **Area.** Perceptron capacity and learning
 - **Data.** None needed; this is a mathematical statement.
-- **Result.** Work in progress since 2026-11-30: [results/quadratic-threshold-count/](../results/quadratic-threshold-count/).
+- **Result.** Partial (2026-11-30): [results/quadratic-threshold-count/](../results/quadratic-threshold-count/). The conjecture is reduced to the number of NBC bases of the degree-two feature matroid, with exact values up to n = 5 and Monte Carlo evidence; the limit is not proved.
 
 ## 53. How much integer synaptic precision do typical threshold functions need?
 
@@ -1489,6 +1491,7 @@ results/tree-committee-k3/).
 - **Lean.** Quantify over finite codes; form their downward complexes and links, and express contractibility of the finite geometric realization by a homotopy. This topological part takes more setup than the two convexity predicates.
 - **Area.** Neural coding and information
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Disproved on 2026-11-30 by a seven-neuron code: [results/seven-neuron-codes/](../results/seven-neuron-codes/).
 
 ## 103. Can closed embedding dimension exceed the number of neurons?
 
