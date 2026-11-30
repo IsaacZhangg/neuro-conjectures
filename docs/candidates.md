@@ -301,6 +301,7 @@ results/tree-committee-k3/).
 - **Why it matters.** The cap operation (the k most excited neurons fire) is the basic step of the assembly calculus, a leading formal model of how neuron assemblies compute. Convergence in realistic dimensions is what makes assemblies well defined.
 - **Lean.** Statable in Lean 4 now (first-pass reading, not a formalization).
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Work in progress since 2026-11-30: [results/cap-process-convergence/](../results/cap-process-convergence/).
 
 ## 18. Exact critical connectivity for global synchrony of Kuramoto oscillators
 

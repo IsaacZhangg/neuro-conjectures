@@ -1,0 +1,78 @@
+{
+  "mode": "full",
+  "grid": 512,
+  "half_width": 20.0,
+  "sigma": 1.0,
+  "ball_radius": 3.0,
+  "cells": 4632,
+  "results": [
+    {
+      "start": "dust",
+      "steps": 13,
+      "energy_monotone": true,
+      "final_energy": 131.06044222440835,
+      "final_disk_deficit": 0.009715025906735751,
+      "passed": true
+    },
+    {
+      "start": "two_unequal",
+      "steps": 9,
+      "energy_monotone": true,
+      "final_energy": 131.0631138893372,
+      "final_disk_deficit": 0.0034542314335060447,
+      "passed": true
+    },
+    {
+      "start": "annulus",
+      "steps": 31,
+      "energy_monotone": true,
+      "final_energy": 131.06162435173798,
+      "final_disk_deficit": 0.0025906735751295338,
+      "passed": true
+    },
+    {
+      "start": "rod",
+      "steps": 30,
+      "energy_monotone": true,
+      "final_energy": 131.0572735088546,
+      "final_disk_deficit": 0.011226252158894647,
+      "passed": true
+    },
+    {
+      "start": "crescent",
+      "steps": 20,
+      "energy_monotone": true,
+      "final_energy": 131.05418977780386,
+      "final_disk_deficit": 0.022884283246977548,
+      "passed": true
+    },
+    {
+      "start": "square",
+      "steps": 5,
+      "energy_monotone": true,
+      "final_energy": 131.0604616635713,
+      "final_disk_deficit": 0.0012953367875647669,
+      "passed": true
+    },
+    {
+      "start": "cross",
+      "steps": 9,
+      "energy_monotone": true,
+      "final_energy": 131.06049827364578,
+      "final_disk_deficit": 0.0008635578583765112,
+      "passed": true
+    },
+    {
+      "start": "blobs",
+      "steps": 22,
+      "energy_monotone": true,
+      "final_energy": 131.0557639053658,
+      "final_disk_deficit": 0.014896373056994818,
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "seconds": 2.6
+}

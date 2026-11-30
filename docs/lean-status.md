@@ -75,6 +75,11 @@ No Lean formalization. Written proof with Arb-certified constants
 Work in progress. No Lean formalization yet.
 [Result](../results/ctln-directional-cycles/)
 
+## Cap process convergence in two or more dimensions
+
+Work in progress. No Lean formalization yet.
+[Result](../results/cap-process-convergence/)
+
 ## Neuropeptide links and C. elegans signal propagation
 
 Empirical claim; not a Lean target. [Result](../results/celegans-neuropeptides/)

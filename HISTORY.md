@@ -1,5 +1,15 @@
 # History
 
+## 2026-11-30: Cap process convergence in two or more dimensions (work in progress)
+
+New folder [results/cap-process-convergence/](results/cap-process-convergence/),
+from target 17 in docs/candidates.md (Reid and Vempala 2022). Status Open,
+verification ⬜. It holds the novelty check and 2D grid simulations with a
+Gaussian kernel, in which the energy never decreased and every start tested
+ended at a near-disk. Nothing is claimed yet. Listed at rank 9 in the README
+Results table while the work goes on. Target 17 gains a Result line; its
+wording is unchanged.
+
 ## 2026-11-30: Gluing fixed points around directional cycles (work in progress)
 
 New folder [results/ctln-directional-cycles/](results/ctln-directional-cycles/),
