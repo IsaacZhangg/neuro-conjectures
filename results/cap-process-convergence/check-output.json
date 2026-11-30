@@ -5,6 +5,8 @@
   "sigma": 1.0,
   "ball_radius": 3.0,
   "cells": 4632,
+  "tie_rel": 1e-09,
+  "tie_break": "lower flat index",
   "results": [
     {
       "start": "dust",
@@ -24,10 +26,10 @@
     },
     {
       "start": "annulus",
-      "steps": 31,
+      "steps": 32,
       "energy_monotone": true,
-      "final_energy": 131.06162435173798,
-      "final_disk_deficit": 0.0025906735751295338,
+      "final_energy": 131.06045249336776,
+      "final_disk_deficit": 0.008419689119170985,
       "passed": true
     },
     {
@@ -50,13 +52,13 @@
       "start": "square",
       "steps": 5,
       "energy_monotone": true,
-      "final_energy": 131.0604616635713,
-      "final_disk_deficit": 0.0012953367875647669,
+      "final_energy": 131.0603550311475,
+      "final_disk_deficit": 0.0008635578583765112,
       "passed": true
     },
     {
       "start": "cross",
-      "steps": 9,
+      "steps": 8,
       "energy_monotone": true,
       "final_energy": 131.06049827364578,
       "final_disk_deficit": 0.0008635578583765112,
@@ -71,6 +73,62 @@
       "passed": true
     }
   ],
+  "symmetric_ring_tie_breaks": [
+    {
+      "key_seed": null,
+      "steps": 18,
+      "final_disk_deficit": 1.7802245250431779,
+      "pieces": 2
+    },
+    {
+      "key_seed": 1000,
+      "steps": 19,
+      "final_disk_deficit": 1.7774179620034543,
+      "pieces": 2
+    },
+    {
+      "key_seed": 1001,
+      "steps": 11,
+      "final_disk_deficit": 1.9991364421416236,
+      "pieces": 4
+    },
+    {
+      "key_seed": 1002,
+      "steps": 31,
+      "final_disk_deficit": 0.0025906735751295338,
+      "pieces": 1
+    },
+    {
+      "key_seed": 1003,
+      "steps": 31,
+      "final_disk_deficit": 0.0025906735751295338,
+      "pieces": 1
+    },
+    {
+      "key_seed": 1004,
+      "steps": 31,
+      "final_disk_deficit": 0.0025906735751295338,
+      "pieces": 1
+    },
+    {
+      "key_seed": 1005,
+      "steps": 31,
+      "final_disk_deficit": 0.0025906735751295338,
+      "pieces": 1
+    },
+    {
+      "key_seed": 1006,
+      "steps": 31,
+      "final_disk_deficit": 0.0025906735751295338,
+      "pieces": 1
+    },
+    {
+      "key_seed": 1007,
+      "steps": 11,
+      "final_disk_deficit": 1.9991364421416236,
+      "pieces": 4
+    }
+  ],
   "torus": {
     "sigma": 0.05,
     "alpha": 0.5,
@@ -82,12 +140,12 @@
     "passed": true
   },
   "mexican_hat_from_disk": {
-    "steps": 20,
+    "steps": 25,
     "pieces": 9
   },
   "all_passed": true,
   "python": "3.13.18",
   "numpy": "2.5.5",
   "scipy": "1.18.1",
-  "seconds": 4.8
+  "seconds": 20.0
 }

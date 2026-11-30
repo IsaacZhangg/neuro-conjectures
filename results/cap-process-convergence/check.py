@@ -17,6 +17,14 @@ It also
 (4) runs the process with a Mexican-hat kernel from a disk and records that the
     disk breaks into several pieces (PROOF.md Section 7, not a claim).
 
+Ties in the field (exact on symmetric starts) are broken by a fixed rule, the
+lower flat index, after rounding the field to 1e-9 of its maximum, so the run
+is the same on every machine. The gated annulus has its hole slightly off
+centre, so its orbit does not depend on any tie-break rule. The exactly
+symmetric ring does: the script records it, without gating on it, under nine
+fixed tie-break orders, some of which split it into two equal disks too far
+apart to merge on the grid (METHODS.md, grid effects).
+
 Exit 0 if (1) to (3) hold, 1 otherwise. Writes check-output.json.
 
     python check.py --quick    # under a minute, 256 x 256 grid
@@ -55,12 +63,39 @@ def conv(S, A):
     return irfft2(rfft2(P) * S["G"], s=(2 * N, 2 * N))[:N, :N]
 
 
-def cap(S, A, K):
+TIE_REL = 1e-9  # field values this close (relative to the maximum) count as tied
+
+
+def cap(S, A, K, key=None):
+    """Top-K cells of g * 1_A, with ties broken by a fixed rule.
+
+    Symmetric starts (the annulus) give many cells with exactly equal field
+    values, and FFT rounding (about 1e-16, and different on different CPUs)
+    used to decide which of them were kept, so the orbit changed from machine
+    to machine. Here the field is rounded to a grid of TIE_REL times its
+    maximum and ties are broken by `key` (default: the lower flat index wins).
+    The result no longer depends on rounding noise."""
     F = conv(S, A)
-    idx = np.argpartition(F.ravel(), -K)[-K:]
+    q = np.round(F.ravel() / (TIE_REL * np.abs(F).max()))
+    if key is None:
+        key = np.arange(F.size)
+    idx = np.lexsort((key, -q))[:K]
     B = np.zeros(A.size, bool)
     B[idx] = True
     return B.reshape(A.shape), F
+
+
+def orbit(S, A0, K, key=None, max_steps=400):
+    """Run the cap process from A0 until it stops; return (set, steps, energies)."""
+    A, _ = cap(S, A0.astype(float), K, key)  # bring the start to exactly K cells
+    energies, steps = [], 0
+    for steps in range(1, max_steps):
+        B, F = cap(S, A.astype(float), K, key)
+        energies.append(float((F * A).sum() * S["h"] ** 2))
+        if (B == A).all():
+            break
+        A = B
+    return A, steps, energies
 
 
 def deficit(S, A):
@@ -81,8 +116,11 @@ def starts(S, R, rng):
     out = {}
     out["dust"] = rng.random(X.shape) < 0.5 * np.exp(-(X**2 + Y**2) / 60)
     out["two_unequal"] = disk(S, -4.5, 0, 2.4) | disk(S, 4.0, 0, 1.6)
+    # Thin annulus of radius 6. The hole is off centre by (0.25, 0.1), so the
+    # width runs from about 0.48 to 1.02 and the field has no exact ties; the
+    # exactly symmetric ring is recorded separately (ANNULUS_SYMMETRIC below).
     rr = np.sqrt(X**2 + Y**2)
-    out["annulus"] = (rr >= 6.0) & (rr <= 6.0 + 0.75)
+    out["annulus"] = (rr <= 6.75) & (np.sqrt((X - 0.25) ** 2 + (Y - 0.1) ** 2) >= 6.0)
     out["rod"] = (np.abs(X) <= 9) & (np.abs(Y) <= 1.6)
     out["crescent"] = disk(S, 0, 0, 3.6) & ~disk(S, 1.6, 0, 3.0)
     out["square"] = (np.abs(X) <= 2.66) & (np.abs(Y) <= 2.66)
@@ -134,16 +172,9 @@ def main(quick):
     K = int(round(np.pi * R**2 / S["h"] ** 2))
     rng = np.random.default_rng(17)
     rows, ok = [], True
-    for name, A0 in starts(S, R, rng).items():
-        # bring the start to exactly K cells with one cap step
-        A, _ = cap(S, A0.astype(float), K)
-        energies, steps = [], 0
-        for steps in range(1, 400):
-            B, F = cap(S, A.astype(float), K)
-            energies.append(float((F * A).sum() * S["h"] ** 2))
-            if (B == A).all():
-                break
-            A = B
+    st = starts(S, R, rng)
+    for name, A0 in st.items():
+        A, steps, energies = orbit(S, A0, K)
         mono = bool(all(b >= a - 1e-9 * abs(a) for a, b in zip(energies, energies[1:])))
         dfc = deficit(S, A)
         good = bool(mono and dfc < 0.05)
@@ -153,6 +184,21 @@ def main(quick):
                          passed=good))
         print(f"{name:12s} steps={steps:3d} monotone={mono} "
               f"E={energies[-1]:.3f} deficit={dfc:.4f} {'ok' if good else 'FAIL'}")
+    # Observation only: the exactly symmetric ring, under the default rule and
+    # eight other fixed tie-break orders. How it breaks is decided by the order;
+    # some orders split it into two equal disks about 12 sigma apart, which
+    # attract each other by about exp(-72) and so never move on the grid.
+    rr = np.sqrt(S["X"] ** 2 + S["Y"] ** 2)
+    ring = (rr >= 6.0) & (rr <= 6.75)
+    sens = []
+    for seed in [None] + list(range(1000, 1008)):
+        key = None if seed is None else np.random.default_rng(seed).permutation(N * N)
+        A, steps, _ = orbit(S, ring, K, key)
+        sens.append(dict(key_seed=seed, steps=steps,
+                         final_disk_deficit=deficit(S, A), pieces=int(label(A)[1])))
+    n_disk = sum(r["final_disk_deficit"] < 0.05 for r in sens)
+    print(f"symmetric ring under 9 tie-break orders: {n_disk} reach a disk, "
+          f"{9 - n_disk} stop as far-apart pieces (observation only)")
     band, dsk, gl1 = torus_energies()
     gap = band - dsk
     band, dsk, gap = float(band), float(dsk), float(band - dsk)
@@ -162,16 +208,13 @@ def main(quick):
           f"gap={gap:.3e} delta={gap / (4 * gl1):.4f} {'ok' if torus_ok else 'FAIL'}")
     # Mexican hat (not radially decreasing, not positive definite): observation only
     Sm = setup(N, L, sigma, kernel=lambda r: np.exp(-r**2 / 2) - 0.6 * np.exp(-r**2 / 8))
-    A, _ = cap(Sm, disk(Sm, 0, 0, R).astype(float), K)
-    for msteps in range(1, 400):
-        B, _ = cap(Sm, A.astype(float), K)
-        if (B == A).all():
-            break
-        A = B
+    A, msteps, _ = orbit(Sm, disk(Sm, 0, 0, R), K)
     pieces = int(label(A)[1])
     print(f"mexican hat from a disk: stopped after {msteps} steps in {pieces} pieces")
     out = dict(mode="quick" if quick else "full", grid=N, half_width=L,
-               sigma=sigma, ball_radius=R, cells=K, results=rows,
+               sigma=sigma, ball_radius=R, cells=K, tie_rel=TIE_REL,
+               tie_break="lower flat index", results=rows,
+               symmetric_ring_tie_breaks=sens,
                torus=dict(sigma=0.05, alpha=0.5, energy_band=band, energy_disk=dsk,
                           gap=gap, g_l1=gl1, delta=gap / (4 * gl1), passed=torus_ok),
                mexican_hat_from_disk=dict(steps=msteps, pieces=pieces),

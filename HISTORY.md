@@ -1,5 +1,15 @@
 # History
 
+## 2026-11-30: Cap process check gives the same result on every machine (fix)
+
+[results/cap-process-convergence/](results/cap-process-convergence/): the
+round-ring start of check.py had exact ties in the field, and rounding noise
+that differs between CPUs decided which tied cells were kept, so CI passed on
+some runs and failed on others. Ties are now broken by a fixed rule, and the
+gated annulus has its hole slightly off centre, so its orbit no longer depends
+on any tie-break rule. The round ring is still run, under nine fixed tie-break
+orders, as a recorded observation. No claim changes.
+
 ## 2026-11-30: Smoothed local Max-Cut on the complete graph (work in progress)
 
 New folder [results/smoothed-flip-long-paths/](results/smoothed-flip-long-paths/),

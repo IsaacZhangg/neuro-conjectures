@@ -10,13 +10,28 @@ radius 3. Each start is first capped once to bring it to K cells, then the
 process runs until a step changes nothing (at most 400 steps).
 
 Starts: dust (random cells under a Gaussian envelope), two unequal disks, a
-thin annulus of radius 6, a 18 × 3.2 rod, a crescent, a square, a cross and
+thin annulus of radius 6 whose hole is off centre by (0.25, 0.1) (width 0.48
+to 1.02), a 18 × 3.2 rod, a crescent, a square, a cross and
 twelve randomly placed small disks.
 
 For each orbit the script records whether the energy E(A) = <1_A, g * 1_A>
 ever decreased (it never did) and the final disk deficit
 |A Δ D| / |A|, with D the disk of the same area at the centroid of A.
 Quick mode uses N = 256, L = 12; full mode N = 512, L = 20.
+
+Ties. On symmetric starts many cells have exactly the same field value (the
+exactly round ring has eightfold ties at the cut). Before 2026-11-30 the
+script used that round ring as its annulus and let numpy's argpartition choose
+among tied cells, so FFT rounding of about 1e-16, which differs between CPUs,
+decided the orbit: the ring reached a disk on some machines and stopped as two
+far-apart disks (deficit 1.77) on GitHub's runners. Two changes fix this. The
+field is rounded to 1e-9 of its maximum and ties are broken by the lower flat
+cell index, so every machine runs the same orbit. And the gated annulus now
+has its hole slightly off centre, which removes the exact ties, so its orbit
+is the same under nine different tie-break orders and under relative noise of
+3e-15 injected into every convolution, in both modes; the other seven starts
+are likewise unaffected by the order. Cells within 1e-9 of each other count as
+tied, so the energy check allows a relative drop of 1e-9, as it did before.
 
 ## Torus quadratures
 
@@ -41,9 +56,14 @@ matter; it is not a claim.
 
 The discrete process can stall at sets that are not disks, because a grid
 cap has many more fixed points than the continuum one. On a coarse grid
-(N = 256, L = 20, h ≈ 0.16) the thin annulus stalled as an annulus; at the
-finer grids above it shrinks to a disk. Two equal disks placed 14σ apart also
+(N = 256, L = 20, h ≈ 0.16) the round ring stalled as an annulus; at the finer
+grids above it no longer does. Two equal disks placed 14σ apart also
 stall, because their interaction (about exp(−49)) is below the resolution of
-the cap. These stalls say nothing about the continuum process; the planned
+the cap. How the exactly round ring breaks depends on the tie-break order alone:
+check.py runs it under nine fixed orders and records the outcome without
+gating on it (check-output.json, `symmetric_ring_tie_breaks`). Some orders
+reach a disk; others split the ring into two equal disks about 12σ apart,
+which then stall for the same reason. These stalls say nothing about
+the continuum process; the planned
 write-up treats the far-apart pair separately, as the case the proof has not
 yet excluded.
