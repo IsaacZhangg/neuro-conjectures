@@ -32,7 +32,7 @@ that U_1 reaches the center) makes the checker report the extra codewords 146,
 
 ## Lean
 
-`lean/FiveFac127.lean` states the claim with Mathlib's
+Module [FiveFac127](../../lean/NeuroConjectures/FiveFac127.lean) states the claim with Mathlib's
 `EuclideanSpace ℝ (Fin 3)`, `IsOpen` and `Convex ℝ`, and proves it for the
 same six sets. See README.md for what it covers.
 

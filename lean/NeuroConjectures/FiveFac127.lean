@@ -4,6 +4,7 @@ import Mathlib.Topology.Order.OrderClosed
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.FinCases
+import Mathlib.Data.Fintype.Pi
 
 /-!
 # FiveFac127 is an open convex neural code
@@ -133,7 +134,7 @@ lemma ca6 : p ∈ U 5 → p ∈ U 3 := fun h => ((mem_U5 p).1 h).1
 -- (b) U_4 ⊆ U_5 ∪ U_6
 lemma cb : p ∈ U 3 → p ∈ U 4 ∨ p ∈ U 5 := by
   intro h
-  rcases lt_or_le (p 2) (-(1/8)) with hz | hz
+  rcases lt_or_ge (p 2) (-(1/8)) with hz | hz
   · exact Or.inl ((mem_U4' p).2 ⟨h, hz⟩)
   · exact Or.inr ((mem_U5 p).2 ⟨h, by linarith⟩)
 
@@ -178,13 +179,32 @@ end containments
 
 /-! ### Step 2: the combinatorial step, checked by `decide` -/
 
-/-- Every 0/1 pattern obeying (a)–(g) is a word of `C`. -/
-lemma comb : ∀ f : Fin 6 → Bool,
-    (f 4 → f 3) → (f 5 → f 3) → (f 3 → f 4 ∨ f 5) →
-    (f 1 → f 2 → f 3 ∧ f 5) → (f 1 → f 3 → f 2) → (f 2 → f 3 → f 1) →
-    (f 1 → f 4 → False) → (f 0 → f 5 → False) →
+/-- The containments (a)–(g) as one Boolean test on a 0/1 pattern. -/
+def ok (f : Fin 6 → Bool) : Bool :=
+  (!f 4 || f 3) && (!f 5 || f 3) && (!f 3 || f 4 || f 5) &&
+  (!(f 1 && f 2) || (f 3 && f 5)) && (!(f 1 && f 3) || f 2) && (!(f 2 && f 3) || f 1) &&
+  !(f 1 && f 4) && !(f 0 && f 5)
+
+/-- Every 0/1 pattern that passes `ok` is a word of `C` (all 64 checked). -/
+theorem comb : ∀ f : Fin 6 → Bool, ok f = true →
     Finset.univ.filter (fun i => f i = true) ∈ C := by
   decide
+
+theorem ok_of (f : Fin 6 → Bool)
+    (h1 : f 4 = true → f 3 = true) (h2 : f 5 = true → f 3 = true)
+    (h3 : f 3 = true → f 4 = true ∨ f 5 = true)
+    (h4 : f 1 = true → f 2 = true → f 3 = true ∧ f 5 = true)
+    (h5 : f 1 = true → f 3 = true → f 2 = true) (h6 : f 2 = true → f 3 = true → f 1 = true)
+    (h7 : f 1 = true → f 4 = true → False) (h8 : f 0 = true → f 5 = true → False) :
+    ok f = true := by
+  unfold ok
+  generalize f 0 = a0 at *
+  generalize f 1 = a1 at *
+  generalize f 2 = a2 at *
+  generalize f 3 = a3 at *
+  generalize f 4 = a4 at *
+  generalize f 5 = a5 at *
+  cases a0 <;> cases a1 <;> cases a2 <;> cases a3 <;> cases a4 <;> cases a5 <;> simp_all
 
 open Classical in
 lemma code_sub (σ : Finset (Fin 6)) (hσ : σ ∈ code U) : σ ∈ C := by
@@ -192,7 +212,8 @@ lemma code_sub (σ : Finset (Fin 6)) (hσ : σ ∈ code U) : σ ∈ C := by
   have hσ' : σ = Finset.univ.filter (fun i => decide (p ∈ U i) = true) := by
     ext i; simp [hp i]
   rw [hσ']
-  apply comb (fun i => decide (p ∈ U i)) <;> simp only [decide_eq_true_eq]
+  apply comb (fun i => decide (p ∈ U i))
+  apply ok_of <;> simp only [decide_eq_true_eq]
   · exact ca5 p
   · exact ca6 p
   · exact cb p
@@ -225,7 +246,8 @@ lemma sub_code (σ : Finset (Fin 6)) (hσ : σ ∈ C) : σ ∈ code U := by
   · exact witness ![1/4, 1/4, -1/16] (by
       intro i; fin_cases i <;> simp [mem_U0, mem_U1, mem_U2, mem_U3, mem_U4, mem_U4', mem_U5] <;> norm_num)
   · exact witness ![-1/6, -1/6, -1/6] (by
-      intro i; fin_cases i <;> simp [mem_U0, mem_U1, mem_U2, mem_U3, mem_U4, mem_U4', mem_U5] <;> norm_num)
+      intro i; fin_cases i <;> simp [mem_U0, mem_U1, mem_U2, mem_U3, mem_U4, mem_U4', mem_U5]
+      all_goals norm_num)
   · exact witness ![-1/2, 1/4, 1/4] (by
       intro i; fin_cases i <;> simp [mem_U0, mem_U1, mem_U2, mem_U3, mem_U4, mem_U4', mem_U5] <;> norm_num)
   · exact witness ![1/4, -1/2, 1/4] (by
