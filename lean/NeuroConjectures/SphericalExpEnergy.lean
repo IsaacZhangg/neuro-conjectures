@@ -251,7 +251,7 @@ theorem energy_ge_near_pattern (ξ : ι → E) {lam N η φ δ : ℝ} (i₁ : ι
       rw [norm_sub_rev x]; exact norm_sub_norm_le _ _
     rw [hsN] at h1
     have hs0 := Real.sqrt_nonneg N
-    rcases le_or_lt η 1 with h | h
+    rcases le_or_gt η 1 with h | h
     · have h2 : (1 - η) * Real.sqrt N ≤ ‖x‖ := by linarith
       have h3 : 0 ≤ (1 - η) * Real.sqrt N := mul_nonneg (by linarith) hs0
       have h4 : ((1 - η) * Real.sqrt N) * ((1 - η) * Real.sqrt N) = (1 - η) ^ 2 * N := by
