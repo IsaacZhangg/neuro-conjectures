@@ -47,7 +47,7 @@ medical advice.
 | **15.** [Quadratic threshold neurons: Baldi–Vershynin Conjecture 8.2 at degree two reduced to counting NBC bases, T₅ computed](results/quadratic-threshold-count/) | Theorem | 🟡 |
 | **15.** [Feedback alignment reaches zero training loss in wide deep ReLU networks (NTK regime), through the readout alone; frozen-readout FA stalls](results/feedback-alignment-deep/) | Theorem | 🟡 |
 | **15.** [Diagonal Lyapunov stability with unequal leak rates (Betteti et al. Conjecture 1, work in progress)](results/diagonal-lyapunov-leaks/) | Theorem | ⬜ |
-| **15.** [Spherical exponential memory: the one-step angle is the eventual basin boundary from above always, and from both sides below condensation (Lucibello–Mézard conjecture, partly proved)](results/spherical-exp-basin/) | Theorem | 🟡 |
+| **15.** [Spherical exponential memory: the one-step angle is the eventual basin boundary from above always, and from both sides on part of the non-condensed regime (Lucibello–Mézard conjecture, partly proved)](results/spherical-exp-basin/) | Theorem | 🟡 |
 | **15.** [Diluted one-pattern Hopfield memory: at every diverging degree a 1/√d bias is enough and near-retrieval needs ½ log n/log d steps (Benjamini et al. Conjecture 1.5, reduced; numerics suggest it may fail at slowly growing degree)](results/diluted-hopfield-near-retrieval/) | Theorem | 🟡 |
 | **15.** [Sharp number of stable memories in a symmetric threshold-linear network (Curto–Morrison, work in progress)](results/symmetric-tln-stable-count/) | Theorem | ⬜ |
 
