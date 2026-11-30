@@ -30,7 +30,7 @@ medical advice.
 | Problem | Kind | Lean verification status |
 | :-- | :-- | :-: |
 | **1.** [All-pattern capacity of dense associative memory, Gaussian patterns](results/dense-am-capacity/) | Theorem | ⬜ |
-| **2.** [Proper sources always die in threshold-linear networks (Curto–Morrison Open Question 13)](results/ctln-proper-sources/) | Theorem | ⬜ |
+| **2.** [Proper sources always die in threshold-linear networks (Curto–Morrison Open Question 13)](results/ctln-proper-sources/) | Theorem | ✅ |
 | **2.** [SCS random network: silent state globally stable for g < 1/√2](results/scs-global-stability/) | Theorem | ⬜ |
 | **2.** [Rigorous Hopfield energy-barrier bound, α ≥ 0.1295 for ±1 patterns](results/hopfield-rigorous-bound/) | Theorem | ⬜ |
 | **5.** [Strict-saddle conjecture for predictive coding energy is false (explicit non-strict saddle)](results/pc-strict-saddles/) | Theorem | 🟡 |
@@ -60,9 +60,10 @@ new results (see [DESIGN.md](DESIGN.md#replication-track)).
 - ⬜ No Lean verification. Any essential computer-assisted proof is identified in the catalogue and result package.
 - ★ Outside confirmation: an independent external review is documented at the result level. This is separate from Lean verification and is not journal peer review.
 
-One result has Lean files: the predictive coding counterexample is checked in
-Lean (🟡, because its positive theorems are not formalized). Every other
-result is ⬜, and none has a documented outside review, so none has ★. The computer-assisted parts of the dense
+Two results have Lean files. The proper-source theorem for threshold-linear
+networks is fully proved in Lean (✅). The predictive coding counterexample is
+checked in Lean (🟡, because its positive theorems are not formalized). Every
+other result is ⬜, and none has a documented outside review, so none has ★. The computer-assisted parts of the dense
 associative memory, Hopfield energy-barrier and tree committee machine results
 (certified constants) are named in each result's README and in
 [CONTENTS.md](CONTENTS.md). Open targets in

@@ -11,8 +11,9 @@ prove, what they assume and where they differ from the source's statement.
 `scripts/check_catalogue.py` checks that the file exists and links Lean files
 that are present, and the Lean workflow builds them and audits their axioms.
 
-As of 2026-11-30 one result has a Lean formalization (strict saddles of the
-predictive coding energy, 🟡); every other result is ⬜.
+As of 2026-11-30 two results have a Lean formalization: proper sources in
+threshold-linear networks (✅) and strict saddles of the predictive coding
+energy (🟡). Every other result is ⬜.
 
 ## All-pattern capacity of dense associative memory, Gaussian patterns
 
@@ -22,8 +23,14 @@ arithmetic in check.py (computer-assisted part).
 
 ## Proper sources always die in threshold-linear networks
 
-No Lean formalization. Written proof; the numerical checks in check.py are
-sanity checks that the proof does not depend on.
+✅ Lean proves the full claim: in every CTLN with legal parameters, the
+activity of a proper source tends to zero from every nonnegative initial
+condition (`NeuroConjectures.CTLNProperSources.ctln_proper_source_dies`, in
+[CTLNProperSources.lean](../lean/NeuroConjectures/CTLNProperSources.lean)),
+and the general threshold-linear theorem behind it. Solutions are assumed
+given (existence is standard, not formalized), and the decay rates stay in
+the written proof. Details in
+[FORMALIZATION.md](../results/ctln-proper-sources/FORMALIZATION.md).
 [Result](../results/ctln-proper-sources/)
 
 ## Strict saddles of the predictive coding energy

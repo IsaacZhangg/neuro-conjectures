@@ -9,7 +9,7 @@ initial condition, including networks with limit cycles or chaotic attractors.
 
 Status: Proved
 Kind: Theorem
-Verification: ⬜ No Lean verification. Written proof, with numerical checks of every lemma inequality and recorded output.
+Verification: ✅ Fully Lean-verified (see [FORMALIZATION.md](FORMALIZATION.md)). The rate statements stay in the written proof, with numerical checks of every lemma inequality and recorded output.
 
 ## Result
 

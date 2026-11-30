@@ -15,6 +15,8 @@ lean/
 
 `NeuroConjectures/PCStrictSaddles.lean` formalizes the counterexample of
 [results/pc-strict-saddles/](../results/pc-strict-saddles/).
+`NeuroConjectures/CTLNProperSources.lean` proves the proper-source theorem of
+[results/ctln-proper-sources/](../results/ctln-proper-sources/).
 `NeuroConjectures/Basic.lean` states no result; it only checks that the
 toolchain and Mathlib build.
 

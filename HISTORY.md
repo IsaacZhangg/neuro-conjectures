@@ -1,5 +1,17 @@
 # History
 
+## 2026-11-30: Proper sources in threshold-linear networks verified in Lean
+
+[results/ctln-proper-sources/](results/ctln-proper-sources/) moves from ⬜ to
+✅. New module
+[lean/NeuroConjectures/CTLNProperSources.lean](lean/NeuroConjectures/CTLNProperSources.lean)
+proves that the activity of a proper source tends to zero in every CTLN with
+legal parameters, and the general threshold-linear theorem behind it, built
+and axiom-audited by the Lean workflow. It follows a shorter argument with a
+single Lyapunov function, added to PROOF.md as Remark 5. Solutions are taken
+as given and the decay rates are not formalized (FORMALIZATION.md). Status
+and claim unchanged.
+
 ## 2026-11-30: Strict saddles of the predictive coding energy (new result)
 
 New result [results/pc-strict-saddles/](results/pc-strict-saddles/), from
