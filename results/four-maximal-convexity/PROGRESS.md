@@ -17,3 +17,17 @@ Status: ⬜ in progress. Nothing here is claimed until README.md, CLAIM.md and P
   Exact polygon realization of C ∪ {abd} found (realizations/real_L26a_abd.json).
 - Four 6-neuron L25 families (e.g. types 123,134,12,14,23,24): D_max is non-convex by
   the absorption rule, has no local obstruction and has no partial wheel.
+
+## 2026-11-30, later
+
+- L26 family: all 512 non-convex members have a "cut wheel" (tools/cutwheel.py), a wheel of
+  every realization, so Jeffs' conjecture holds on all 4096 codes of the family. Exact
+  realization of C ∪ {abe} added.
+- Smallest L25 family C = {abcd,acef,abe,bdf,ab,ac,ae,bd,a,f}: exact realizations of
+  C ∪ {ace} and C ∪ {acf}; C ∪ {b} is max-intersection-complete. Of the 2^18 non-convex
+  members (avoid b, abd, ace, acf), the 2^17 avoiding aef have a cut wheel; the 2^17
+  containing aef have no partial wheel, and every link code of C ∪ {aef} has a convex
+  relative realization (realizations/tau_D1_boxes.json, link_D1_a.json), so no tuple is a
+  wheel of every realization.
+- C ∪ {abd}: Radon argument (tools/radon.py) shows no convex realization in the plane,
+  also for the 2^17 supersets avoiding b, ace, acf, aef. Higher dimensions open.

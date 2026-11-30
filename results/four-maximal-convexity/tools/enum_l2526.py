@@ -41,9 +41,11 @@ def run(name):
                 if any(I<=F[m] for m in range(4) if m not in (i,j)): kc+=1
             res.append((len(T),len(Delta),len(C),kc,[lab[t] for t in T]))
     return res
-for name in NERVES:
-    r=run(name)
-    k1=[x for x in r if x[3]==1]
-    print(name,len(r),'k=1:',len(k1))
-    k1.sort(key=lambda x:(x[1]-x[2],x[0]))
-    for x in k1[:8]: print('  ',x)
+if __name__=="__main__":
+  for name in NERVES:
+      r=run(name)
+      k1=[x for x in r if x[3]==1]
+      print(name,len(r),'k=1:',len(k1))
+      k1.sort(key=lambda x:(x[1]-x[2],x[0]))
+      for x in k1[:8]: print('  ',x)
+  

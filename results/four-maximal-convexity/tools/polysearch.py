@@ -202,4 +202,15 @@ def search_hull(target, iters=20000, seed=0, G=120, T0=2.0, per=1, verbose=False
             best=cur; bestP=list(P)
             if verbose: print(it,best,flush=True)
         if best==0: break
+    if 0<best<5:   # polish: greedy small moves from the best point set
+        P=list(bestP); cur=best
+        for it in range(iters):
+            k=rng.randrange(len(P)); w,old=P[k]
+            s=rng.choice([0.02,0.05,0.1,0.3])
+            P[k]=(w,(old[0]+rng.gauss(0,s),old[1]+rng.gauss(0,s)))
+            new=score(P)
+            if new<=cur: cur=new
+            else: P[k]=(w,old)
+            if cur<best: best=cur; bestP=list(P)
+            if best==0: break
     return best, polys_of(bestP)
