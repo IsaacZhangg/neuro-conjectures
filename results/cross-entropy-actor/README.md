@@ -19,6 +19,11 @@ Verification: ⬜ No Lean formalization yet.
   probability, an action that is greedy only finitely often vanishes, a
   neighbourhood of the optimal policy traps the dynamics, and every acyclic
   MDP converges whatever the number of actions.
+- New: every MDP with a single decision state converges, whatever the number
+  of actions there (Theorem B). If Q^π converges at all, its limit is Q*
+  (Proposition C). The whole conjecture reduces to a static lemma about
+  which actions can be greedy for policies supported on them (Theorem R);
+  that lemma is open beyond one decision state.
 - Numerics: no counterexample in searches over random, near-tie,
   deterministic and evolved MDPs; the slowest cases were near-ties in Q*.
 
@@ -28,5 +33,5 @@ Verification: ⬜ No Lean formalization yet.
 - [CLAIM.md](CLAIM.md): the statement.
 - [PROOF.md](PROOF.md): proofs so far.
 - [METHODS.md](METHODS.md): plan.
-- [check.py](check.py): numerical checks (placeholder for now).
+- [check.py](check.py): numerical checks, several seeds (random MDPs, and Theorem B's reduction and inequalities).
 - [SOURCES.md](SOURCES.md), [REVIEW.md](REVIEW.md).

@@ -76,6 +76,87 @@ Theorem A covers finite-horizon problems written as discounted MDPs with
 the time step in the state, and every state where the greedy action does
 not depend on the policy (for example a one-state bandit).
 
+## Theorem B (one decision state, any number of actions)
+
+Suppose exactly one state s has more than one action (k ≥ 2 actions, any
+transitions anywhere). Then for every c > 0 and every finite θ₀,
+πₜ(a*(s)|s) → 1 and Q^{πₜ} → Q*. The proof also works for step sizes
+cₜ ∈ [c_min, c_max] with c_min > 0 and for any tie-breaking rule.
+
+*Reduction.* Let v = V^π(s). For x ≠ s let τ be the first time the chain
+from x hits s (the chain does not depend on π away from s). Then
+V^π(x) = A(x) + B(x) v with A(x) = E_x[Σ_{t<τ} γᵗ rₜ] and B(x) = E_x[γ^τ]
+∈ [0, 1], independent of π. Hence Q^π(s, a) = kₐ + βₐ v with βₐ ∈ [0, γ]
+independent of π. Put uₐ = 1 − βₐ ∈ [1 − γ, 1] and vₐ = kₐ/uₐ, the value
+of always playing a at s. From v = Σₐ πₐ Q^π(s, a),
+
+v = Σₐ wₐ vₐ,  wₐ = πₐuₐ / Σ_b π_b u_b,
+
+so v lies in [m, v*] with m = minₐ vₐ and v* = maxₐ vₐ = V*(s), and the
+unique optimal action a* is the unique maximizer of vₐ. Q^{πₜ} → Q* iff
+vₜ → v*.
+
+*The greedy action depends on v alone.* Q^π(s, a) − v = Lₐ(v) with
+Lₐ(v) = kₐ − uₐ v = uₐ(vₐ − v). For an action e let
+Wₑ = {v ∈ [m, v*] : Lₑ(v) = max_b L_b(v)} and σₑ = sup Wₑ. If gₜ = e then
+vₜ ∈ Wₑ, so vₜ ≤ σₑ.
+
+*Claim: for e ≠ a* with Wₑ nonempty, σₑ < v* and σₑ < vₑ.* Wₑ is closed,
+so σₑ ∈ Wₑ. At v*, L_{a*}(v*) = 0 > uₑ(vₑ − v*) = Lₑ(v*), so v* ∉ Wₑ and
+σₑ < v*. Then Lₑ(σₑ) = max_b L_b(σₑ) ≥ L_{a*}(σₑ) = u_{a*}(v* − σₑ) > 0,
+so uₑ(vₑ − σₑ) > 0, that is vₑ > σₑ. So an action other than a* can be
+greedy only at values strictly below its own deterministic value.
+
+*Proof of the theorem.* Let E_∞ be the set of actions greedy at infinitely
+many times; after some time every greedy action lies in E_∞, so by
+Lemma 2 πₜ(a|s) → 0 for a ∉ E_∞. Since wₐ ≤ πₐ/(1 − γ), this gives
+liminf vₜ ≥ min_{a ∈ E_∞} vₐ. Suppose E_∞ ≠ {a*}, and pick e ∈ E_∞ \ {a*}
+with the smallest σₑ. Every a ∈ E_∞ has vₐ > σₑ: for a* by the claim, and
+for a ≠ a* because vₐ > σₐ ≥ σₑ. So vₜ > σₑ for all large t, and e is never
+greedy again, a contradiction. Hence gₜ = a* eventually, and Lemma 3(a)
+(here simply: every gap θ_{a*} − θ_b grows by at least c(1 − π_{a*}))
+gives πₜ(a*|s) → 1. ∎
+
+Nothing here needs the value to rise. Numerically the approach can be very
+slow near ties: a non-optimal action b with v_b just below v* stays greedy
+for long phases while low-probability actions hold v below σ_b. Those
+actions are greedy only finitely often, so their probability decays, but
+only like 1/(ct).
+
+## Proposition C (if Q^{πₜ} converges at all, it converges to Q*)
+
+If Q^{πₜ} → Q̄ for some Q̄, then Q̄ = Q* and πₜ → π*.
+
+*Proof.* Let M(s) = argmax_a Q̄(s, a). An action outside M(s) is
+eventually never greedy, so by Lemma 2 every ω-limit point π̄ of πₜ is
+supported on M, and Q^{π̄} = Q̄ by continuity. Then
+V^{π̄}(s) = Σₐ π̄(a|s) Q̄(s, a) = maxₐ Q̄(s, a) = maxₐ [r(s, a) + γ Σ P V^{π̄}],
+so V^{π̄} solves the Bellman optimality equation, V^{π̄} = V* and Q̄ = Q*.
+Every action other than a*(s) is then eventually not greedy, and Lemma 3(a)
+gives πₜ → π*. ∎
+
+So the conjecture fails only if Q^{πₜ} oscillates forever.
+
+## Theorem R (reduction to a static lemma)
+
+Call a choice of nonempty sets E(s) ⊆ A(s) *self-consistent* if for every
+state s and every e ∈ E(s) there is a policy π supported on E (it may
+depend on e) with e ∈ argmax_{a ∈ A(s)} Q^π(s, a), the maximum taken over
+all actions.
+
+The set E_∞(s) of actions greedy infinitely often is self-consistent.
+Hence, for any MDP in which the only self-consistent choice is
+E(s) = {a*(s)}, U_CE converges from every θ₀ and for every c > 0.
+
+*Proof.* Fix e ∈ E_∞(s) and times t_j with g_{t_j}(s) = e. A subsequence
+of π_{t_j} converges to some π̄. By Lemma 2, π̄ is supported on E_∞. By
+continuity, e ∈ argmax Q^{π̄}(s, ·). If E_∞ = {a*}, Lemma 3(a) finishes. ∎
+
+The argument of Theorem B proves this static lemma whenever only one state
+has |E(s)| ≥ 2. Whether it holds for every finite MDP is open; it is the
+remaining step, and any counterexample to the conjecture must contain a
+self-consistent choice other than the optimal policy.
+
 ## Remark (two actions)
 
 With two actions, U_CE moves θ_g up by c(1 − π_g) and the other logit down
