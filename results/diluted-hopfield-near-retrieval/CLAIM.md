@@ -10,7 +10,22 @@ field, retaining the old spin at a tie. Let qₙ be the fraction of vertices
 with lim_{t→∞} ξᵢσᵢ(2t) = +1. For every 0 ≤ dₙ ≤ n with dₙ → ∞ and every
 ε > 0, does Pr[min(qₙ, 1 − qₙ) ≤ ε] → 1?
 
-**Statement proved here.** None yet. Work in progress.
+**Statement proved here (partial).** The conjecture itself stays open.
+PROOF.md proves, for every dₙ → ∞:
+
+- Theorem A: w.h.p. over G, from any configuration with
+  |magnetization| ≥ 2κ(β)/√dₙ, the minority stays below βn at every later
+  time.
+- Corollary B: the conjecture holds for (dₙ) if and only if, for every
+  K > 0, Pr[sup_t |mₜ| ≥ K/√dₙ] → 1.
+- Theorem C and Corollary D: E[Sₜ²] ≤ 2n d^{2t}, so the magnetization stays
+  below K/√d for (1/2 − η) log n/log d steps w.h.p., and near-retrieval in
+  that time has probability → 0.
+- Proposition E: if consensus fails with probability at least c, at the
+  same ε, for infinitely many fixed degrees as n → ∞, the conjecture fails.
+
+METHODS.md gives numerical evidence that at fixed d consensus becomes rare
+as n grows. That evidence is not a proof.
 
 ## Where it comes from
 

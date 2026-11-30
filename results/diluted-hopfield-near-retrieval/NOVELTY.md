@@ -58,3 +58,16 @@ lemma here will be credited against them.
   entries, through Oct 2026) were used instead.
 - Queries: majority dynamics G(n,p) Benjamini conjecture sparse; majority
   dynamics slowly diverging degree; consensus sparse Erdős–Rényi majority.
+
+## After the work (2026-11-30)
+
+The independent review pointed to Zehmakan (Discrete Applied Math. 2020,
+arXiv:1805.12172). Its Theorem 3 gives full consensus in O(1) rounds on
+G(n, p) for p ≥ (1+ε) log n/n from a random start with bias ω(1/√(np)),
+and its Theorem 9 is the expander version. Theorem A here uses the same
+1/√d threshold and a standard first-moment method; what is new in this form
+is that it holds for every d → ∞, below the connectivity threshold, and for
+every configuration rather than a random start. Corollary B, Theorem C,
+Corollary D and Proposition E are elementary. We read only the abstract of
+Goel & Sah; their paper may contain an analogous reduction. None of this
+settles the conjecture.

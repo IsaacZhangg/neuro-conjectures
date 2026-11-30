@@ -1,5 +1,21 @@
 # History
 
+## 2026-11-30: Diluted one-pattern Hopfield memory, near-retrieval (new result, Partial)
+
+[results/diluted-hopfield-near-retrieval/](results/diluted-hopfield-near-retrieval/)
+moves from Open to Partial, verification ⬜ to 🟡. Target 34, Benjamini–
+Chan–O'Donnell–Tamuz–Tan Conjecture 1.5. Theorem A: for every dₙ → ∞, w.h.p.
+over G(n, dₙ/n), any configuration with magnetization ≥ 2κ(β)/√dₙ keeps its
+minority below βn forever, so the conjecture is equivalent to the
+magnetization ever reaching order 1/√d (Corollary B). Theorem C and
+Corollary D: the magnetization stays below K/√d for (1/2 − η) log n/log d
+steps. Proposition E: uniform failure at fixed large degree would refute
+the conjecture. Numerics at d = 8 and 10 show the consensus fraction falling
+as n grows (evidence only). New Lean module MajorityDynamics (the
+deterministic step lemmas; axiom audit). Novelty: Theorem A extends Zehmakan
+(2020); the rest is elementary. Rank 15 kept. Target 34's Result line is
+updated; its wording is unchanged.
+
 ## 2026-11-30: Smoothed local Max-Cut on the complete graph (new result, Disproved)
 
 [results/smoothed-flip-long-paths/](results/smoothed-flip-long-paths/) moves

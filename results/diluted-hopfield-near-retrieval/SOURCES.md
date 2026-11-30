@@ -18,3 +18,12 @@ Checked 2026-11-30.
 - N. Fountoulakis, M. Kang and T. Makai. Resolution of a conjecture on
   majority dynamics: rapid stabilisation in dense random graphs. Random
   Structures Algorithms (2020); arXiv:1910.05820.
+- A. N. Zehmakan. Opinion forming in Erdős–Rényi random graph and
+  expanders. Discrete Applied Math. (2020); arXiv:1805.12172. Theorems 3
+  and 9 are the closest prior forms of Theorem A.
+- B. Gärtner and A. N. Zehmakan. Majority model on random regular graphs.
+  LATIN 2018.
+- E. Goles and J. Olivos. Periodic behaviour of generalized threshold
+  functions. Discrete Math. (1980). Period at most 2.
+- S. Poljak and M. Sůra. On periodical behaviour in societies with
+  symmetric influences. Combinatorica (1983).

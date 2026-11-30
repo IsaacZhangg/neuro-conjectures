@@ -36,6 +36,9 @@ frozen-readout and sign-flip steps of
 `NeuroConjectures/WillshawDecoder.lean` proves the decoder reduction and the
 monotonicity step of
 [results/willshaw-fixed-weight-erasure/](../results/willshaw-fixed-weight-erasure/).
+`NeuroConjectures/MajorityDynamics.lean` proves the deterministic step lemmas
+(Lemma 1, monotonicity, oddness, locality) of
+[results/diluted-hopfield-near-retrieval/](../results/diluted-hopfield-near-retrieval/).
 `NeuroConjectures/Basic.lean` states no result; it only checks that the
 toolchain and Mathlib build.
 

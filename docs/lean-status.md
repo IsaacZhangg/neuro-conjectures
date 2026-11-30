@@ -180,7 +180,12 @@ forms and inequalities it uses that the proof does not depend on.
 
 ## Diluted one-pattern Hopfield memory, near-retrieval
 
-Work in progress. No Lean formalization yet.
+🟡 [MajorityDynamics](../lean/NeuroConjectures/MajorityDynamics.lean) proves
+the deterministic step lemmas on any finite simple graph: Lemma 1
+(`degree_le_two_mul_minus_of_step_false`), monotonicity, oddness and
+locality after t steps (`iterate_local`). The probabilistic theorems stay in
+the written proof. See
+[FORMALIZATION.md](../results/diluted-hopfield-near-retrieval/FORMALIZATION.md).
 [Result](../results/diluted-hopfield-near-retrieval/)
 
 ## Neuropeptide links and C. elegans signal propagation

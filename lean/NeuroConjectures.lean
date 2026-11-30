@@ -16,3 +16,4 @@ import NeuroConjectures.SevenNeuronCodes
 import NeuroConjectures.FeedbackAlignment
 import NeuroConjectures.WillshawDecoder
 import NeuroConjectures.SmoothedFlip
+import NeuroConjectures.MajorityDynamics
