@@ -15,7 +15,7 @@ window of λ.
 
 Status: Partial
 Kind: Theorem
-Verification: ⬜ Written proof, passed an independent agent review (no outside review); no Lean formalization yet. check.py checks the closed forms and inequalities the proof uses and runs finite-N simulations.
+Verification: 🟡 Partially Lean-verified: the energy descent (Lemma 3), the energy bound near the pattern (Lemma 4) and the step of Theorem B1 it gives, the invariant ball of Theorem A and the slope bound of Lemma 7 are proved in Lean for any finite family of patterns (see FORMALIZATION.md); the probabilistic steps are a written proof that passed an independent agent review (no outside review). check.py checks the closed forms and inequalities the proof uses and runs finite-N simulations.
 
 ## Result
 

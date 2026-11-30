@@ -1,5 +1,15 @@
 # History
 
+## 2026-11-30: Spherical exponential memory basin boundary, Lean (⬜ to 🟡)
+
+[results/spherical-exp-basin/](results/spherical-exp-basin/) gets the Lean
+module `NeuroConjectures/SphericalExpEnergy.lean`: the Gibbs inequality and
+the energy descent of the softmax update (Lemma 3), the energy bound near the
+pattern (Lemma 4) with the step of Theorem B1 that it gives, the invariant
+ball of Theorem A and the slope bound of Lemma 7, for any finite family of
+patterns with the bound (2.1) on the other patterns as a hypothesis. Scope in
+its FORMALIZATION.md. Verification ⬜ to 🟡; status Partial and rank kept.
+
 ## 2026-11-30: Stable memories in symmetric threshold-linear networks (work in progress)
 
 New folder [results/symmetric-tln-stable-count/](results/symmetric-tln-stable-count/),

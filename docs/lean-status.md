@@ -11,12 +11,14 @@ prove, what they assume and where they differ from the source's statement.
 `scripts/check_catalogue.py` checks that the file exists and links Lean files
 that are present, and the Lean workflow builds them and audits their axioms.
 
-As of 2026-11-30 nine results have a Lean formalization: proper sources in
-threshold-linear networks (✅), FiveFac127 is open convex (✅), strict
+As of 2026-11-30 twelve results have a Lean formalization: proper sources
+in threshold-linear networks (✅), FiveFac127 is open convex (✅), strict
 saddles of the predictive coding energy (🟡), the cap process (🟡), gluing
 fixed points around directional cycles (🟡), the quadratic threshold count
-(🟡), the seven-neuron codes (🟡), feedback alignment (🟡) and the
-fixed-activity Willshaw erasure threshold (🟡). Every other result is ⬜.
+(🟡), the seven-neuron codes (🟡), feedback alignment (🟡), the
+fixed-activity Willshaw erasure threshold (🟡), long smoothed FLIP paths
+(🟡), diluted one-pattern Hopfield near-retrieval (🟡) and the spherical
+exponential memory basin boundary (🟡). Every other result is ⬜.
 
 ## All-pattern capacity of dense associative memory, Gaussian patterns
 
@@ -174,8 +176,20 @@ exact and Monte Carlo checks. [Result](../results/willshaw-fixed-weight-erasure/
 
 ## Spherical exponential memory, eventual basin boundary
 
-No Lean formalization. Written proof, with numerical checks of the closed
-forms and inequalities it uses that the proof does not depend on.
+🟡 Partially Lean-verified. Module
+[SphericalExpEnergy](../lean/NeuroConjectures/SphericalExpEnergy.lean)
+proves, for any finite family of patterns in a real inner product space, the
+Gibbs inequality F(y) ≥ F(x) + λ⟪T(x), y − x⟫ and the energy descent
+E(T(x)) ≤ E(x) − ½‖T(x) − x‖² (Lemma 3, `energy_update_le`), the bound
+E(x) ≥ −N/2 − (log 2)/λ near the pattern given the bound (2.1) on the other
+patterns (Lemma 4, `energy_ge_near_pattern`) and its consequence that a start
+below that energy never comes within η√N of the pattern
+(`iterates_stay_away`), the invariant ball of Theorem A
+(`update_near_pattern`, `iterate_near_pattern`) and the slope bound that
+starts Lemma 7 (`inner_update_le_slope`). The probabilistic lemmas, (2.1),
+Proposition 5 and the assembly of Theorems A, B1 and B2 stay in the written
+proof. Scope in
+[FORMALIZATION.md](../results/spherical-exp-basin/FORMALIZATION.md).
 [Result](../results/spherical-exp-basin/)
 
 ## Diluted one-pattern Hopfield memory, near-retrieval
