@@ -2,7 +2,8 @@
 
 Every theorem here has a written proof in PROOF.md; these checks only test the
 formulas and the counterexample numerically. Exit code 0 when every check
-passes, 1 otherwise. Writes check-output.json next to this file.
+passes, 1 otherwise. The full run writes check-output.json next to this file;
+quick mode writes nothing.
 
     python check.py           # full run
     python check.py --quick   # smoke test, under a minute
@@ -16,6 +17,7 @@ jax.config.update("jax_enable_x64", True)
 QUICK = "--quick" in sys.argv
 SEED = 20261129
 HERE = pathlib.Path(__file__).resolve().parent
+START = time.time()
 results = {}
 ok_all = True
 
@@ -288,7 +290,8 @@ record("prop5_second_derivative_formula", len(errs) > 0 and max(errs) < 1e-8, n_
 out = {"pass": ok_all, "quick": QUICK, "seed": SEED, "checks": results,
        "versions": {"python": platform.python_version(), "numpy": np.__version__, "jax": jax.__version__,
                     "scipy": __import__("scipy").__version__}}
-start = time.time()
-(HERE / ("check-output-quick.json" if QUICK else "check-output.json")).write_text(json.dumps(out, indent=1, default=float))
+out["runtime_seconds"] = round(time.time() - START, 1)
+if not QUICK:
+    (HERE / "check-output.json").write_text(json.dumps(out, indent=1, default=float))
 print("ALL PASS" if ok_all else "SOME CHECKS FAILED")
 sys.exit(0 if ok_all else 1)
