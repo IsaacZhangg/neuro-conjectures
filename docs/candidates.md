@@ -442,6 +442,7 @@ results/tree-committee-k3/).
 - **Lean.** Use Fin 6 and a literal finset of bit masks. Define code equality by nonemptiness of its atoms in EuclideanSpace ℝ (Fin d), with IsOpen and Convex ℝ on each region. The statement requires little infrastructure.
 - **Area.** Neural coding and information
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Solved on 2026-11-30: open convex, realized in ℝ³ and not in ℝ², so its minimal open embedding dimension is 3: [results/fivefac127-convex/](../results/fivefac127-convex/).
 
 ## 29. Does an ordinary cross-entropy actor reach the optimal policy value with an exact critic?
 

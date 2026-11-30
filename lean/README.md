@@ -15,6 +15,8 @@ lean/
 
 `NeuroConjectures/PCStrictSaddles.lean` formalizes the counterexample of
 [results/pc-strict-saddles/](../results/pc-strict-saddles/).
+`NeuroConjectures/FiveFac127.lean` proves the ℝ³ realization of
+[results/fivefac127-convex/](../results/fivefac127-convex/).
 `NeuroConjectures/Basic.lean` states no result; it only checks that the
 toolchain and Mathlib build.
 

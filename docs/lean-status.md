@@ -11,8 +11,9 @@ prove, what they assume and where they differ from the source's statement.
 `scripts/check_catalogue.py` checks that the file exists and links Lean files
 that are present, and the Lean workflow builds them and audits their axioms.
 
-As of 2026-11-30 one result has a Lean formalization (strict saddles of the
-predictive coding energy, 🟡); every other result is ⬜.
+As of 2026-11-30 two results have a Lean formalization (FiveFac127 is open
+convex, ✅; strict saddles of the predictive coding energy, 🟡); every other
+result is ⬜.
 
 ## All-pattern capacity of dense associative memory, Gaussian patterns
 
@@ -55,6 +56,16 @@ rational arithmetic, cross-checked with Arb (computer-assisted part).
 
 No Lean formalization. Written proof with Arb-certified constants
 (computer-assisted part). [Result](../results/tree-committee-k3/)
+
+## FiveFac127 is open convex
+
+✅ Fully Lean-verified. Module
+[FiveFac127](../lean/NeuroConjectures/FiveFac127.lean) proves that six
+explicit subsets of `Fin 3 → ℝ`, each open and convex, have code exactly
+FiveFac127, which decides the question of CLAIM.md. The extra result that no
+realization exists in ℝ² is a written proof only. Scope and differences in
+[FORMALIZATION.md](../results/fivefac127-convex/FORMALIZATION.md).
+[Result](../results/fivefac127-convex/)
 
 ## Neuropeptide links and C. elegans signal propagation
 

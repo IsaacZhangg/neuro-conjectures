@@ -1,5 +1,17 @@
 # History
 
+## 2026-11-30: FiveFac127 is open convex (target 28)
+
+New result [results/fivefac127-convex/](results/fivefac127-convex/), status
+Proved, mark ✅. The six-neuron code FiveFac127, the first code of the census
+list of 96 five-maximal six-neuron codes of unknown convexity (Ruys de Perez,
+Matusevich & Shiu 2023, Appendix A.1), is realized by six explicit open
+polyhedra in ℝ³ and by no open convex sets in ℝ², so its minimal open
+embedding dimension is 3. Lean module `NeuroConjectures.FiveFac127` proves
+the realization; the ℝ² bound is a written proof using Jeffs' sunflower
+theorem. Ranked 7 in the README table, tied with the neuropeptide result.
+Candidate 28 now links the result.
+
 ## 2026-11-30: Strict saddles of the predictive coding energy (new result)
 
 New result [results/pc-strict-saddles/](results/pc-strict-saddles/), from
