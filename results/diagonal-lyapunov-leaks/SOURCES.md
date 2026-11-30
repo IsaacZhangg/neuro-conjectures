@@ -8,3 +8,11 @@
 - M. Forti, A. Tesi, "New conditions for global stability of neural networks
   with application to linear and quadratic programming problems", IEEE
   Trans. Circuits Syst. I 42(7):354–366, 1995.
+- M. Fukushima, "Equivalent differentiable optimization problems and descent
+  methods for asymmetric variational inequality problems", Mathematical
+  Programming 53:99–110, 1992. The regularized gap function used in V.
+- Y. Xia, J. Wang, "On the stability of globally projected dynamical
+  systems", Journal of Optimization Theory and Applications 106(1):129–150,
+  2000. Gap-function Lyapunov arguments for projection dynamics.
+- J. P. LaSalle, "Some extensions of Liapunov's second method", IRE
+  Transactions on Circuit Theory 7(4):520–527, 1960.

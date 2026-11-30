@@ -22,4 +22,18 @@ exactly, with x* not Lyapunov stable or not globally attracting in X settles
 it the other way (Disproved). A proof for a restricted class (fixed n, Dale
 sign pattern) is Partial.
 
-Work in progress; nothing is claimed yet.
+## Result
+
+**Proved** as stated above, for every n, every positive diagonal D and every
+u (PROOF.md). The Lyapunov function is a weighted regularized gap function,
+V = Σᵢ pᵢ(gᵢvᵢ − vᵢ²/2) with g = (W − D)x + u and v = ẋ, which satisfies
+V̇ ≤ −vᵀMv on X, where M = −½(P(W − D) + (W − D)ᵀP).
+
+Scope notes (our reading):
+
+- This is the linear-threshold (clip) form, the one restated as Conjecture 1
+  by Retnaraj et al. and listed as target 38. Betteti et al. state their
+  Conjecture 1 for any increasing, slope-restricted, bounded activation; the
+  proof here uses that clip is the projection onto an interval and does not
+  cover other activations, so that general form stays open.
+- Exponential convergence is not claimed.

@@ -1,5 +1,17 @@
 # History
 
+## 2026-11-30: Diagonal Lyapunov stability with unequal leak rates (proved)
+
+[results/diagonal-lyapunov-leaks/](results/diagonal-lyapunov-leaks/) is now
+Proved, verification 🟡. Betteti et al.'s Conjecture 1 in its
+linear-threshold form (target 38) holds for every positive diagonal D: a
+weighted Fukushima regularized gap function decreases along every solution,
+with the leak rates entering only through a term of fixed sign, and
+LaSalle's principle gives global asymptotic stability on the box. Lean module
+DiagonalLyapunovLeaks proves the pointwise and algebraic core. An independent
+agent review was applied. Moves from rank 12 to rank 2 in the README Results
+table; target 38's Result line is updated and its wording is unchanged.
+
 ## 2026-11-30: Dichotomies of a quadratic threshold neuron (new result, Partial)
 
 [results/quadratic-threshold-count/](results/quadratic-threshold-count/),

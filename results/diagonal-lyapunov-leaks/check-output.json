@@ -1,0 +1,14 @@
+{
+  "networks": 400,
+  "points": 20000,
+  "simulations": 480,
+  "min over points of v_i (g_i - v_i) (Lemma 1, must be >= 0)": -6.429652588158008e-17,
+  "min of V - (1/2) sum p_i v_i^2 (Lemma 2, must be >= 0)": -2.7755575615628914e-17,
+  "max relative error of formula (1) vs finite difference": 6.237503448234607e-08,
+  "max of dV/dt + v^T M v (Lemma 3, must be <= 0)": 1.0408340855860843e-17,
+  "max increase of V between samples along simulations": 6.202762402156291e-09,
+  "max spread of end points (scaled by max d)": 5.933277485059499e-13,
+  "max |f| at end points": 7.682743330406083e-14,
+  "smallest max(d)/min(d) among networks": 1.134657239843823,
+  "all checks pass": true
+}

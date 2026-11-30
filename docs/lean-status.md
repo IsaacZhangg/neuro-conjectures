@@ -136,7 +136,14 @@ Work in progress. No Lean formalization yet.
 
 ## Diagonal Lyapunov stability with unequal leak rates
 
-Work in progress. No Lean formalization yet.
+🟡 Partially Lean-verified. Module
+[DiagonalLyapunovLeaks](../lean/NeuroConjectures/DiagonalLyapunovLeaks.lean)
+proves the sign lemma vᵢ(gᵢ − vᵢ) ≥ 0, the bounds on the gap term, the
+algebraic bound on the derivative of the Lyapunov function
+(`NeuroConjectures.DiagonalLyapunovLeaks.lyap_derivative_nonpos`) and
+uniqueness of the equilibrium (`equilibrium_unique`). Differentiability of V,
+Lyapunov stability and convergence stay in the written proof. Details in
+[FORMALIZATION.md](../results/diagonal-lyapunov-leaks/FORMALIZATION.md).
 [Result](../results/diagonal-lyapunov-leaks/)
 
 ## Neuropeptide links and C. elegans signal propagation

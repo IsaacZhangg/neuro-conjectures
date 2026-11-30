@@ -49,3 +49,17 @@ attract all of 𝒳.
 Known easy parts, not claimed as new: existence and uniqueness of the
 equilibrium (Betteti et al., Proposition 4); D ∝ I and DW = WD (their
 Theorem 3).
+
+## After the work (2026-11-30)
+
+Result: proved for every positive diagonal D (PROOF.md). Follow-up searches
+(paper search for linear-threshold networks with heterogeneous dissipation
+and LDS since 2025-06, for regularized gap functions as Lyapunov functions of
+scaled projection networks, and citers of both source papers) found no
+earlier proof. The tool is classical: Fukushima's regularized gap function
+(1992) and its use as a Lyapunov function for projection dynamics (Xia and
+Wang 2000 and later work on projection neural networks). What is new is its
+weighted form in the variable y = Dx, where the leak rates enter only through
+a term of fixed sign, so no relation between D and W is needed. Known parts
+not claimed as new: existence and uniqueness of the equilibrium, and the case
+DW = WD.
