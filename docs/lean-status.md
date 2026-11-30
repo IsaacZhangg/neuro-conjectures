@@ -254,5 +254,7 @@ rest on exact computer checks in check.py. Details in
 
 ## Uniqueness of the unstable fixed point near a separated pattern polytope
 
-Work in progress. No Lean formalization yet.
+No Lean formalization. Written proof (Proved) with multi-seed numerical checks
+in check.py and recorded output. Natural first Lean targets: Lemma 2 (facet
+separation puts the circumcenter inside P) and the tetrahedron example.
 [Result](../results/hopfield-unstable-fixed-point/)

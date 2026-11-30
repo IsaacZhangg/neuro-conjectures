@@ -18,3 +18,12 @@ Decision rule: a proof of the singleton statement settles it Yes; a
 configuration meeting the hypotheses for which every admissible choice of η
 and β(ε) fails settles it No. Several fixed points at one finite β do not
 refute it.
+
+## Answer
+
+Yes. Under Beise's hypotheses the circumcenter c of P lies in relint P
+(Lemma 2 of [PROOF.md](PROOF.md)), and for every η with c ∈ relint P_η (all
+η ∈ (η_c, 1)) and β(ε) = max(β₀, K log(1/ε)), f_{β(ε)} has exactly one fixed
+point in P_η + εC for every small ε. Only the separation of J is needed for
+"at most one"; facet separation is used only to place c inside P. For η with
+c ∉ P_η there is no fixed point at large β.

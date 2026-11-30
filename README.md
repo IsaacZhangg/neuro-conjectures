@@ -44,15 +44,15 @@ medical advice.
 | **12.** [Neuropeptide links and C. elegans signal propagation](results/celegans-neuropeptides/) | Empirical claim | ⬜ |
 | **12.** [Convexity of four-maximal neural codes: a non-minimal L25 family classified (Jeffs' conjecture)](results/four-maximal-convexity/) | Theorem | ⬜ |
 | **12.** [Fixed-activity Willshaw memory: the one-step erasure threshold holds for exactly c active neurons (Gripon et al. Remark 4.4 proved), with a Poisson law and no limit at the threshold](results/willshaw-fixed-weight-erasure/) | Theorem | 🟡 |
-| **16.** [Cap process of the assembly calculus in two or more dimensions: no cycles, balls are the only fixed points, convergence near a ball](results/cap-process-convergence/) | Theorem | 🟡 |
-| **16.** [Quadratic threshold neurons: Baldi–Vershynin Conjecture 8.2 at degree two reduced to counting NBC bases, T₅ computed](results/quadratic-threshold-count/) | Theorem | 🟡 |
-| **16.** [Feedback alignment reaches zero training loss in wide deep ReLU networks (NTK regime), through the readout alone; frozen-readout FA stalls](results/feedback-alignment-deep/) | Theorem | 🟡 |
-| **16.** [Diagonal Lyapunov stability with unequal leak rates (Betteti et al. Conjecture 1, work in progress)](results/diagonal-lyapunov-leaks/) | Theorem | ⬜ |
-| **16.** [Spherical exponential memory: the one-step angle is the eventual basin boundary from above always, and from both sides on part of the non-condensed regime (Lucibello–Mézard conjecture, partly proved)](results/spherical-exp-basin/) | Theorem | 🟡 |
-| **16.** [Diluted one-pattern Hopfield memory: at every diverging degree a 1/√d bias is enough and near-retrieval needs ½ log n/log d steps (Benjamini et al. Conjecture 1.5, reduced; numerics suggest it may fail at slowly growing degree)](results/diluted-hopfield-near-retrieval/) | Theorem | 🟡 |
-| **16.** [Stable memories of a symmetric threshold-linear network: M(5) = 6, M(6) ≤ 11, M(7) ≤ 21, and the Sperner bound is never sharp for n ≥ 6 (Curto–Morrison question, pushed further)](results/symmetric-tln-stable-count/) | Theorem | 🟡 |
-| **16.** [Cross-entropy actor with an exact critic reaches the optimal value? (Laroche–Tachet des Combes conjecture, work in progress)](results/cross-entropy-actor/) | Theorem | ⬜ |
-| **16.** [Uniqueness of the unstable fixed point near a separated pattern polytope (Beise, work in progress)](results/hopfield-unstable-fixed-point/) | Theorem | ⬜ |
+| **12.** [The unstable fixed point of a modern Hopfield network near a separated pattern polytope is unique, with Morse index dim P (Beise's open question, Theorem 3.1 and Section 5, answered Yes)](results/hopfield-unstable-fixed-point/) | Theorem | ⬜ |
+| **17.** [Cap process of the assembly calculus in two or more dimensions: no cycles, balls are the only fixed points, convergence near a ball](results/cap-process-convergence/) | Theorem | 🟡 |
+| **17.** [Quadratic threshold neurons: Baldi–Vershynin Conjecture 8.2 at degree two reduced to counting NBC bases, T₅ computed](results/quadratic-threshold-count/) | Theorem | 🟡 |
+| **17.** [Feedback alignment reaches zero training loss in wide deep ReLU networks (NTK regime), through the readout alone; frozen-readout FA stalls](results/feedback-alignment-deep/) | Theorem | 🟡 |
+| **17.** [Diagonal Lyapunov stability with unequal leak rates (Betteti et al. Conjecture 1, work in progress)](results/diagonal-lyapunov-leaks/) | Theorem | ⬜ |
+| **17.** [Spherical exponential memory: the one-step angle is the eventual basin boundary from above always, and from both sides on part of the non-condensed regime (Lucibello–Mézard conjecture, partly proved)](results/spherical-exp-basin/) | Theorem | 🟡 |
+| **17.** [Diluted one-pattern Hopfield memory: at every diverging degree a 1/√d bias is enough and near-retrieval needs ½ log n/log d steps (Benjamini et al. Conjecture 1.5, reduced; numerics suggest it may fail at slowly growing degree)](results/diluted-hopfield-near-retrieval/) | Theorem | 🟡 |
+| **17.** [Stable memories of a symmetric threshold-linear network: M(5) = 6, M(6) ≤ 11, M(7) ≤ 21, and the Sperner bound is never sharp for n ≥ 6 (Curto–Morrison question, pushed further)](results/symmetric-tln-stable-count/) | Theorem | 🟡 |
+| **17.** [Cross-entropy actor with an exact critic reaches the optimal value? (Laroche–Tachet des Combes conjecture, work in progress)](results/cross-entropy-actor/) | Theorem | ⬜ |
 
 Numbers are approximate editorial importance ranks, based on how central the
 question is, how much of it the result settles and what follows from it, not on
