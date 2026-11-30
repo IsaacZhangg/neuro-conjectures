@@ -45,6 +45,7 @@ medical advice.
 | **13.** [Quadratic threshold neurons: Baldi–Vershynin Conjecture 8.2 at degree two reduced to counting NBC bases, T₅ computed](results/quadratic-threshold-count/) | Theorem | 🟡 |
 | **13.** [Feedback alignment converges in wide deep ReLU networks (Lillicrap et al. 2016, work in progress)](results/feedback-alignment-deep/) | Theorem | ⬜ |
 | **13.** [Diagonal Lyapunov stability with unequal leak rates (Betteti et al. Conjecture 1, work in progress)](results/diagonal-lyapunov-leaks/) | Theorem | ⬜ |
+| **13.** [Fixed-activity Willshaw memory: one-step erasure threshold (Gripon et al. Remark 4.4, work in progress)](results/willshaw-fixed-weight-erasure/) | Theorem | ⬜ |
 
 Numbers are approximate editorial importance ranks, based on how central the
 question is, how much of it the result settles and what follows from it, not on

@@ -1,5 +1,13 @@
 # History
 
+## 2026-11-30: Fixed-activity Willshaw memory, one-step erasure threshold (work in progress)
+
+New folder [results/willshaw-fixed-weight-erasure/](results/willshaw-fixed-weight-erasure/),
+from target 32 in docs/candidates.md (Gripon, Heusel, Löwe and Vermet,
+Theorem 4.3 and Remark 4.4). Status Open, verification ⬜. The novelty check
+finds the fixed-weight case still open. Listed in the README Results table
+as work in progress. Target 32 gains a Result line; its wording is unchanged.
+
 ## 2026-11-30: A seven-neuron locally good code that is neither open nor closed convex (new result, Disproved)
 
 New folder [results/seven-neuron-codes/](results/seven-neuron-codes/), from
