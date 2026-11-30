@@ -9,7 +9,7 @@ convex."
 
 Status: Disproved
 Kind: Theorem
-Verification: ⬜ Written proof and exact finite check; Lean in progress. Agent review only; no outside review.
+Verification: 🟡 Lean 4 (Mathlib) proves K is not closed convex in every dimension, the restriction to C4 and the collapse certificates; the cited theorem that C4 is not open convex is not in Lean. Exact finite check with recorded output; agent review only; no outside review.
 
 ## Result
 
@@ -47,7 +47,12 @@ PROOF.md has the full argument.
   K10, and (full run) reruns the gluing search. `python check.py --quick`
   takes a few seconds; the full run about a minute. Output in
   check-output.json.
-- Lean: in progress (see FORMALIZATION.md once added).
+- [FORMALIZATION.md](FORMALIZATION.md) and module
+  [SevenNeuronCodes](../../lean/NeuroConjectures/SevenNeuronCodes.lean):
+  `K_not_closed_convex` proves, for every d and every closed convex
+  U_1,…,U_7 ⊆ ℝᵈ, that code(U) ≠ K, with no axioms beyond Lean's standard
+  ones. `open_convex_restrict` and the `Local` lemmas cover the restriction
+  to C4 and the collapses. Build with `bash scripts/verify_lean.sh`.
 
 ## Scope and limits
 
