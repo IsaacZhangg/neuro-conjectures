@@ -13,3 +13,4 @@ import NeuroConjectures.CapEnergy
 import NeuroConjectures.CTLNDirectionalCycles
 import NeuroConjectures.QuadraticThreshold
 import NeuroConjectures.SevenNeuronCodes
+import NeuroConjectures.FeedbackAlignment
