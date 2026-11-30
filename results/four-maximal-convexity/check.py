@@ -4,9 +4,9 @@ Everything is exact: finite set combinatorics, GF(2) homology, and rational
 arithmetic for the realizations. Standard library only. Exit 0 if every check
 holds, 1 otherwise. Writes check-output.json.
 
-    python check.py --quick   # monotone certificates at the extreme codes (about a minute)
+    python check.py --quick   # monotone certificates at the extreme codes (about 10 s)
     python check.py           # also brute force over all 4096 L26 codes and a
-                              # random sample of L25 codes (several minutes)
+                              # random sample of L25 codes (about a minute)
 """
 from __future__ import annotations
 
@@ -160,8 +160,8 @@ ok('L25: in Dmax every singleton is the rim of a tuple with P(i) and P(ii)',
 
 # L25, C u {abd}: no planar realization (Radon)
 labels = [W('acef'), W('abe'), W('bdf'), W('abcd')]
-Dabd = D25 - {W('b'), W('ace'), W('acf'), W('aef')}
-ok('L25: Radon obstruction in R^2 for Delta minus {b, ace, acf, aef} (contains abd)',
+Dabd = D25 - {W('ace'), W('acf'), W('aef')}
+ok('L25: Radon obstruction in R^2 for Delta minus {ace, acf, aef} (contains abd and b)',
    radon_obstruction(Dabd, labels))
 ok('L25: the same Radon test does not obstruct once aef is added',
    not radon_obstruction(Dabd | {W('aef')}, labels))

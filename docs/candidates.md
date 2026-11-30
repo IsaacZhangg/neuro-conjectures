@@ -265,7 +265,7 @@ results/tree-committee-k3/).
 - **Why it matters.** Convex codes are the mathematical model of place-cell activity. This would give a complete, checkable test for convexity in the first case where the older test (local obstructions alone) is known to fail.
 - **Lean.** Statable in Lean 4 now (first-pass reading, not a formalization).
 - **Data.** None needed; this is a mathematical statement.
-- **Result.** Partial: two non-minimal families (one in L25, one in L26) classified, see [results/four-maximal-convexity/](../results/four-maximal-convexity/).
+- **Result.** Partial: one non-minimal L25 family classified (and a known L26 family re-derived), see [results/four-maximal-convexity/](../results/four-maximal-convexity/).
 
 ## 15. Phase transition and metastability of Galves-Löcherbach spiking systems on lattices
 

@@ -185,7 +185,7 @@ def cut_wheels(C, first=False):
 
 
 def absorption_segment_certificate(C, tau, A, B, M):
-    """Certificate of non-convexity (PROOF.md, Lemma 3):
+    """Certificate of non-convexity (PROOF.md, Lemma 4):
     (1) tau|A and tau|B are faces;
     (2) every chain of codewords containing tau from tau|A to tau|B meets one
         containing tau|M;

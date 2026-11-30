@@ -37,7 +37,7 @@ medical advice.
 | **6.** [Strict-saddle conjecture for predictive coding energy is false (explicit non-strict saddle)](results/pc-strict-saddles/) | Theorem | 🟡 |
 | **6.** [Tree committee machine, K = 3: capacity at least 1.55 (new proved lower bound)](results/tree-committee-k3/) | Theorem | ⬜ |
 | **8.** [Neuropeptide links and C. elegans signal propagation](results/celegans-neuropeptides/) | Empirical claim | ⬜ |
-| **8.** [Convexity of four-maximal neural codes: two non-minimal families classified (Jeffs' conjecture, L25 and L26)](results/four-maximal-convexity/) | Theorem | ⬜ |
+| **8.** [Convexity of four-maximal neural codes: a non-minimal L25 family classified (Jeffs' conjecture)](results/four-maximal-convexity/) | Theorem | ⬜ |
 | **10.** [Gluing fixed points around directional cycles (Parmelee et al. Conjecture 1.6, work in progress)](results/ctln-directional-cycles/) | Theorem | ⬜ |
 | **10.** [Cap process convergence in two or more dimensions (Reid and Vempala, work in progress)](results/cap-process-convergence/) | Theorem | ⬜ |
 

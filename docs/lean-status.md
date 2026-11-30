@@ -70,7 +70,7 @@ proof depends on.
 No Lean formalization. Written proof with Arb-certified constants
 (computer-assisted part). [Result](../results/tree-committee-k3/)
 
-## Convexity of four-maximal neural codes: two non-minimal families classified
+## Convexity of four-maximal neural codes: a non-minimal L25 family classified
 
 No Lean formalization. Written proof with an exact computer check
 (computer-assisted part). [Result](../results/four-maximal-convexity/)

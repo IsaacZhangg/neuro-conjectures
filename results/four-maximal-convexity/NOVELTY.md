@@ -70,14 +70,23 @@ conjecture's equivalence holds there. This result works on that.
 
 ## After the work (2026-11-30)
 
-- New: the convexity classification of the two superset families (Theorems
-  A and B), the codes in them that have a wheel but no sprocket and no wire
-  wheel, the L25 codes whose status depends on how "no wheels" is read, and
-  the exact dimension 3 of C₂₅ ∪ {abd}. We found none of these in the papers
-  above.
+- New: the convexity classification of the L25 superset family (Theorem B),
+  the cut wheel (ae, ac, f, b) of its non-convex codes without aef, the L25
+  codes with aef whose status depends on how "no wheels" is read, the exact
+  dimension 3 of C₂₅ ∪ {abd}, and the planar obstruction for every code of the
+  family avoiding ace, acf and aef. We found none of these in the papers read.
+- Not new, found by the independent review: the L26 family is the code C⋆ of
+  Lienkaemper, Shiu and Woodstock (2017) after renaming neurons, and its
+  convexity classification is Ruys de Perez, Matusevich and Shiu,
+  Proposition 6.11(ii); Proposition 4.16 there gives every non-convex member
+  a wheel frame, and Theorem 3.8 settles all codes on 5 neurons. Theorem A is
+  kept as a re-derivation and credited. Its only additions are the cut-wheel
+  certificate and the count of 384 non-convex codes with no sprocket and no
+  wire wheel; those codes have the wheel frame, so they are not a new kind of
+  wheel.
 - Not new: the segment argument behind Lemma 2 is order-forcing (Jeffs,
-  Lienkaemper and Youngs 2020). Lemma 4 is a case of Prabhakar's Lemma 8.1.
+  Lienkaemper and Youngs 2020). Lemma 4 is a variant of Prabhakar's Lemma 8.1.
   A four-maximal code of embedding dimension 3 was already known (Prabhakar's
   B0 code in L28).
-- Verdict: new result on an open part of the problem. It does not settle
-  the conjecture, which is already claimed false in L28.
+- Verdict: new result on an open part of the problem (non-minimal L25). It
+  does not settle the conjecture, which is already claimed false in L28.

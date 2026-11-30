@@ -122,7 +122,7 @@ link. A cut wheel needs no tree: any separation of the codewords containing τ
 will do. So a cut wheel is order-forcing (in the link of τ) used to certify a
 wheel; we did not find that combination stated in the papers we read.
 
-**Lemma 4 (absorption certificate; a case of Prabhakar 2026, Lemma 8.1).**
+**Lemma 4 (absorption certificate; a variant of Prabhakar 2026, Lemma 8.1).**
 Let τ, A, B, M be sets with (1) τ ∪ A and τ ∪ B faces; (2) the hypothesis of
 Lemma 2 for P = A, Q = B, R = M; (3) Tk(M ∪ A) = Tk(M ∪ B) ≠ ∅; (4) no
 codeword contains τ ∪ M ∪ A ∪ B. Then C is not convex.
@@ -208,7 +208,15 @@ convex by F2; take a convex realization U'. Then X' = U'_x and V'_j = U'_j ∩ X
 are a convex relative realization of L'. X' is open convex and not all of ℝ^d
 (the codeword ∅ is realized outside it), so it lies in an open half-space. ∎
 
-## 3. Theorem A (an L26 family)
+## 3. Theorem A (an L26 family, known)
+
+This family is not new. Renaming c→1, d→2, a→3, b→4, e→5 turns C₂₆ into the
+code C⋆ of Lienkaemper, Shiu and Woodstock (RdP, Example 2.7), and parts 1
+and 2 below are RdP Proposition 6.11(ii) (convex iff the code contains 1, 234
+or 345). RdP Proposition 4.16 gives every non-convex member a wheel frame,
+and their Theorem 3.8 covers all codes on 5 neurons. What this section adds
+is the cut-wheel certificate, which gives a wheel of the code in reading (1)
+directly, and the count in part 4.
 
 C₂₆ = {abde, abc, acd, bce, ab, ac, ad, bc, be, a, b, ∅}. Its facets are
 abde, abc, acd, bce; all six pairwise intersections and three of the four
@@ -255,8 +263,8 @@ outside C₂₅, so the family has 2^22 = 4,194,304 codes.
 1. D has no local obstruction;
 2. D is convex if and only if D contains b, abd, ace or acf. C₂₅ ∪ {abd} has a
    convex realization in ℝ^3 and none in ℝ^2, so its open embedding
-   dimension is exactly 3. No code of the family that avoids b, ace, acf and
-   aef has a convex realization in ℝ^2.
+   dimension is exactly 3. No code of the family that avoids ace, acf and aef
+   has a convex realization in ℝ^2 (this includes C₂₅ ∪ {b}).
 3. Let D be non-convex (2^18 = 262,144 codes).
    - If aef ∉ D (131,072 codes), (ae, ac, f, b) is a cut wheel of D, hence a
      wheel of D in both readings.
@@ -283,7 +291,7 @@ meets abc (if b were a codeword, or abd, the two parts would join). Tk(ace)
 abcef. By Lemma 6(3) the certificate holds for every D ⊆ D_max, and Lemma 4
 says D is not convex.
 
-(2, dimension) For D ⊆ Δ ∖ {b, ace, acf, aef}, the hypothesis of Lemma 5
+(2, dimension) For D ⊆ Δ ∖ {ace, acf, aef}, the hypothesis of Lemma 5
 holds with (s₁, s₂, s₃, s₄) = (acef, abe, bdf, abcd) [check: Radon], so D has
 no convex realization in ℝ^2 (n − 2 = 2). By Lemma 6(4) it is enough to check
 the largest such code. C₂₅ ∪ {abd} is one of these codes. (With aef added,
@@ -307,18 +315,19 @@ complex (both have the facets of Δ through τ, minus τ), so Lemma 8 gives
 relative realizations for D. Lemma 7 then says no tuple is a wheel of D.
 D is non-convex by (2) and has no local obstruction by (1).
 For reading (2): at D_max every one of the six singletons is the rim τ of
-some tuple satisfying P(i) and P(ii) [check: rims]; by Lemma 6(1) this holds
-for every D ⊆ D_max. In a realization of a non-convex D, some U_j is not
+some tuple satisfying P(i) and P(ii) [check: rims]; by the same argument as
+Lemma 6(1) (P(i) and P(ii) only get easier when codewords are removed) this
+holds for every D ⊆ D_max. In a realization of a non-convex D, some U_j is not
 convex; take a tuple with rim j satisfying P(i) and P(ii). W(i) and W(ii)
 hold (F4) and W(iii) holds because its hypothesis (U_j convex) fails. So
 every realization has a wheel. ∎
 
 ## 5. What this does not cover
 
-- One family in each of L25 and L26, out of many non-minimal codes in these
-  classes, and nothing in L24, L27 or L28.
-- Wheel frames (RdP, Definition 4.14) were not searched, so "no sprocket and
-  no wire wheel" in Theorem A is all we claim about the type of those wheels.
+- One new family, in L25, out of many non-minimal codes in that class, and
+  nothing new in L24, L26, L27 or L28 (Theorem A is RdP's C⋆ family).
+- The L26 codes with no sprocket and no wire wheel still have RdP's wheel
+  frame (Proposition 4.16), so they do not show a new kind of wheel.
 - The supersets of C₂₅ ∪ {abd} are convex by F2, but F2 gives no bound on
   their dimension, and whether those that contain aef are planar is not
   decided.
