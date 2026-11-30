@@ -58,12 +58,17 @@ The ray approximation of Proposition 5 is not yet visible at this size for
 λ = 0.6: the mean overlap with x₀ after two steps is 0.36 against r₂ = 0.26,
 and failed runs end at norm about 0.55√N, not near 0. The reason is the
 rate c₀ of Lemma 2(d), which controls the noise: here
-c₀ = ½ min_{κ≤λ}(g(κ) − κb) ≈ 0.006 (at κ = λ, g − κb ≈ 0.357 − 0.344),
+½ min_{κ≤λ}(g(κ) − κb) ≈ 0.006 (at κ = λ, g − κb ≈ 0.357 − 0.344; this
+is the range Proposition 5 uses; Lemma 2(d) as written takes the minimum
+over the larger range |κ| ≤ (λ + λ_c)/2, which gives about 0.0015),
 so the noise factor e^{−c₀N/2} is about 0.85 at N = 50, and the asymptotic
 regime needs N in the hundreds, with P = e^{αN} patterns. The finite-size
 runs fail for another reason (the iterates settle on a mixture of
 patterns). This does not test Proposition 5, and the decision rule did not
-use it.
+use it. The independent review (REVIEW.md) ran a case where the rate is
+larger, α = 0.04, λ = 0.15, N = 300 (P = 162 754), and there the ray
+approximation is visible: m_t = 0.150, 0.023, 0.0035 against
+r_t = 0.147, 0.022, 0.0033, and failed starts settle near the origin.
 
 ## Deviations from plan
 

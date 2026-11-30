@@ -1,4 +1,4 @@
-# Spherical exponential memory: the one-step angle is the eventual basin boundary on one side always, on both sides below condensation
+# Spherical exponential memory: the one-step angle is the eventual basin boundary from above always, and from both sides on part of the non-condensed regime
 
 Lucibello and Mézard computed the cosine φ above which a spherical pattern
 in an exponential-capacity dense associative memory (softmax update,
@@ -9,12 +9,13 @@ the u > φ side in the whole retrieval regime, and the u < φ side in part of
 it: whenever the first step is not condensed (λ below the condensation
 point λ_c = b e^{2α}) and either λ < 1 or the spurious state the dynamics
 falls into has lower energy than the pattern. There the conjecture holds
-exactly. The u < φ side stays open in the condensed regime and in one
+exactly, for the unit-step iteration T as formulated in CLAIM.md (the
+source states it for the gradient flow with or without projection). The u < φ side stays open in the condensed regime and in one
 window of λ.
 
 Status: Partial
 Kind: Theorem
-Verification: ⬜ Written proof, agent review only; no Lean formalization yet. check.py checks the closed forms and inequalities the proof uses and runs finite-N simulations.
+Verification: ⬜ Written proof, passed an independent agent review (no outside review); no Lean formalization yet. check.py checks the closed forms and inequalities the proof uses and runs finite-N simulations.
 
 ## Result
 
@@ -27,7 +28,7 @@ Setting and notation as in [CLAIM.md](CLAIM.md): b = √(1 − e^{−2α}),
   mapped into itself.
 - **Theorem B (u < φ).** If u < φ and either λ < min(1, λ_c), or
   1 ≤ λ < λ_c and 1 + log λ < 2α, then whp the iterates stay at distance at
-  least η₀√N from ξ¹ forever. For any fixed number of steps the iterates
+  least η₀√N from ξ¹ at every step (D_N ≥ η₀). For any fixed number of steps the iterates
   follow the ray r_t x₀ with r_{t+1} = s*(λr_t), the mean overlap of a
   non-condensed Gibbs measure. For λ < 1 the ray shrinks to 0 and a small
   ball around the origin is invariant (a uniform free-energy estimate near

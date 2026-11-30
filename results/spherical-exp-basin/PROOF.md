@@ -11,7 +11,7 @@ and x₀ = uξ¹ + √(1 − u²) v with v uniform on S ∩ (ξ¹)⊥, independe
 
 - b = √(1 − e^{−2α}) and h(s) = α + ½ log(1 − s²), so h > 0 on (−b, b) and
   h(±b) = 0;
-- for κ ≥ 0, g(κ) = max_{|s|≤b} {κs + h(s)}, and for λ' > 0,
+- for κ ∈ ℝ, g(κ) = max_{|s|≤b} {κs + h(s)} (an even function), and for λ' > 0,
   φ(λ') = g(λ')/λ' = max_{|s|≤b} {s + h(s)/λ'}; φ = φ(λ);
 - λ_c = b e^{2α} = b/(1 − b²) (the condensation point, see Lemma 1).
 
@@ -57,7 +57,7 @@ Z(κ) = Σ_μ e^{κNc_μ}.
 **Lemma 2.** Fix R with 0 < R < λ_c and δ > 0. Whp, simultaneously:
 (a) max_μ |c_μ| ≤ b + δ;
 (b) |N⁻¹ log Z(κ) − g(κ)| ≤ δ for all |κ| ≤ R;
-(c) for all |κ| ≤ R − δ, the Gibbs mean ⟨c⟩_κ = Σ c_μ e^{κNc_μ}/Z(κ)
+(c) for all |κ| ≤ R − √δ, the Gibbs mean ⟨c⟩_κ = Σ c_μ e^{κNc_μ}/Z(κ)
     satisfies |⟨c⟩_κ − s*(κ)| ≤ ω(δ), where ω(δ) → 0 as δ → 0 depends only
     on α and R;
 (d) max_μ e^{κNc_μ}/Z(κ) ≤ e^{−c₀N} for all |κ| ≤ R, where
@@ -83,7 +83,7 @@ N⁻¹ log Z is ⟨c⟩_κ ∈ [−1, 1], that of g is s* ∈ [−1, 1]), so (b)
 uniformly.
 
 (c) f_N(κ) = N⁻¹ log Z(κ) is convex with f_N' = ⟨c⟩_κ. On the event of (b),
-for 0 < ε < δ and |κ| ≤ R − δ,
+for 0 < ε ≤ √δ and |κ| ≤ R − √δ (so that κ ± ε stays in [−R, R]),
 ⟨c⟩_κ ≤ (f_N(κ + ε) − f_N(κ))/ε ≤ (g(κ + ε) − g(κ) + 2δ)/ε ≤ s*(κ) +
 m(ε) + 2δ/ε, where m is the modulus of continuity of s* on [−R, R]; the
 lower bound is symmetric. Take ε = √δ (for δ < 1): ω(δ) = m(√δ) + 2√δ.
@@ -144,7 +144,8 @@ E(x) ≥ −N/2 − (log 2)/λ for every x with |x − ξ¹| ≤ η√N.
 ½|x|² − ⟨x, ξ¹⟩ = ½|x − ξ¹|² − N/2 ≥ −N/2. Second, as in the proof of
 Theorem A, log Z₁(x) ≤ log Z₁(ξ¹) + ληN ≤ λN(φ + δ + η), and
 |x| ≥ (1 − η)√N, so ½|x|² − log Z₁(x)/λ ≥ N(½(1 − η)² − φ − δ − η) ≥ −N/2
-because ½(1 − η)² + ½ = 1 − η + η²/2 ≥ 1 − η. Combine:
+because ½(1 − η)² + ½ = 1 − η + η²/2 ≥ 1 − η ≥ φ + δ + η, the last step
+being the hypothesis 1 − φ ≥ δ + 2η. Combine:
 E(x) ≥ min of the two lower bounds − (log 2)/λ. ∎
 
 So if E(x_{t₀}) < −N/2 − (log 2)/λ at some time t₀, Lemma 3 keeps every
@@ -175,17 +176,17 @@ write x_t = m_t x₀ + e_t where, in probability, m_t → r_t,
 |e_t|/√N → 0 (indeed |e_t| ≤ √N e^{−aN} whp for some a = a(t) > 0), and
 E(x_t)/N → e_ray(r_t).
 
-*Proof.* Put R = (λ + λ_c)/2 and fix δ < (λ_c − λ)/2, to be taken small
+*Proof.* Put R = (λ + λ_c)/2 and fix δ with √δ < (λ_c − λ)/2, to be taken small
 below. Apply Lemma 2 to y = x₀ and the P − 1 patterns ξ², …, ξ^P. Write
 Z(κ) = Σ_{μ≥2} e^{κNc_μ}, and for r in I = [−σ, 1] with σ = min(1, α/(2λ)),
 p_μ(r) = e^{λrNc_μ}/Z(λr) (μ ≥ 2). Every κ = λr with r ∈ I has
-|κ| ≤ λ ≤ R − δ, so all parts of Lemma 2 apply to it.
+|κ| ≤ λ ≤ R − √δ, so all parts of Lemma 2 apply to it.
 
 *Margin of ξ¹.* Let M(r) = g(λr) − λru. Taking s = 0 in g gives
 g(λr) ≥ α, so M(r) ≥ α − λ|r| ≥ α/2 for |r| ≤ σ. For σ ≤ r ≤ 1,
 Lemma 1(b) gives g(λr) = λrφ(λr) ≥ λrφ, so M(r) ≥ λr(φ − u) ≥
 λσ(φ − u) when u ≥ 0, and M(r) ≥ α when u < 0. Hence
-m₀ := min_{r∈I} M(r) ≥ ½ min(α, α(φ − u), 2λ(φ − u)) > 0.
+μ₀ := min_{r∈I} M(r) ≥ ½ min(α, α(φ − u), 2λ(φ − u)) > 0.
 
 *A uniform bound on the noise.* Let Σ(r) = Σ_{μ≥2} p_μ(r) ζ^μ. By
 Lemma 2(d), on a whp event max_μ p_μ(r) ≤ e^{−c₀N} for all r ∈ I. Then
@@ -206,7 +207,7 @@ Write W_ν = w_ν(x_t). Since x_t = m_t x₀ + e_t,
 So for μ ≥ 2, W_μ = p_μ(m_t) e^{β_μ} / (Σ_{ν≥2} p_ν(m_t) e^{β_ν} +
 e^{λm_tNu+β₁}/Z(λm_t)), and with Lemma 2(b),
 W₁ ≤ e^{2λNε_t} e^{λm_tNu}/Z(λm_t) ≤ e^{2λNε_t} e^{−N(M(m_t) − δ)} ≤
-e^{−m₀N/2} for δ < m₀/4 and N large. Moreover
+e^{−μ₀N/2} for δ < μ₀/4 and N large. Moreover
 Σ_{μ≥2} |W_μ − p_μ(m_t)| ≤ 2(e^{2λNε_t} − 1) + 2W₁ ≤ 8λNε_t + 2W₁.
 
 Now x_{t+1} = Σ_ν W_ν ξ^ν = m_{t+1} x₀ + e_{t+1} with
@@ -214,8 +215,8 @@ Now x_{t+1} = Σ_ν W_ν ξ^ν = m_{t+1} x₀ + e_{t+1} with
 m_{t+1} = Σ_{μ≥2} W_μ c_μ + W₁u,  e_{t+1} = Σ_{μ≥2} W_μ ζ^μ + W₁ζ¹.
 
 By (3.1), |e_{t+1}| ≤ |Σ(m_t)| + √N(8λNε_t + 2W₁) + √N W₁, so
-ε_{t+1} ≤ e^{−c₀N/5} + 8λN e^{−a_tN} + 3e^{−m₀N/2} ≤ e^{−a_{t+1}N} with
-a_{t+1} = ½ min(c₀/5, a_t, m₀/2). And
+ε_{t+1} ≤ e^{−c₀N/5} + 8λN e^{−a_tN} + 3e^{−μ₀N/2} ≤ e^{−a_{t+1}N} with
+a_{t+1} = ½ min(c₀/5, a_t, μ₀/2). And
 |m_{t+1} − ⟨c⟩_{λm_t}| ≤ 8λNε_t + 3W₁ → 0, while by Lemma 2(c)
 |⟨c⟩_{λm_t} − s*(λm_t)| ≤ ω(δ), and s*(λm_t) is within m(λρ_t) of
 s*(λr_t) = r_{t+1}. So |m_{t+1} − r_{t+1}| ≤ ρ_{t+1} := ω(δ) + m(λρ_t) + o(1),
@@ -225,9 +226,9 @@ t = 0, m₀ = 1 ∈ I and e₀ = 0 exactly.) The bound on W₁ used
 2λNε_t ≤ 1, true for N large since ε_t ≤ e^{−a_tN}, and the bound on
 Σ|W_μ − p_μ| used e^{2x} − 1 ≤ 4x for 0 ≤ x ≤ ½.
 
-*Energy.* |x_t|²/N = m_t² + 2m_t⟨x₀, e_t⟩/N + ε_t² = m_t² + O(ε_t), and
+*Energy.* e_t ⊥ x₀ (every ζ^μ is), so |x_t|²/N = m_t² + ε_t², and
 F(x_t) = log(Z(λm_t)·Σ_{μ≥2} p_μ e^{β_μ} + e^{λm_tNu+β₁}) =
-log Z(λm_t) + O(λNε_t) + log(1 + O(e^{−m₀N/2})). With Lemma 2(b) and the
+log Z(λm_t) + O(λNε_t) + log(1 + O(e^{−μ₀N/2})). With Lemma 2(b) and the
 continuity of g, E(x_t)/N = ½m_t² − g(λm_t)/λ + O(δ/λ) + o(1) →
 e_ray(r_t) as δ → 0. Since δ is arbitrary, the convergences hold in
 probability. ∎
@@ -238,11 +239,15 @@ probability. ∎
 λ < 2α if λ ≤ 1, and 1 + log λ < 2α if λ > 1. Then there is η₀ > 0 with
 Pr[D_N ≥ η₀] → 1.
 
-*Proof.* r_t → r_∞ and e_ray is continuous, so e_ray(r_{t₀}) < −½ − 2κ for
-some t₀ and some κ > 0. By Proposition 5, whp E(x_{t₀}) < −N/2 − κN <
+*Proof.* r_t → r_∞ and e_ray is continuous, so e_ray(r_{t₀}) < −½ − 2τ for
+some t₀ and some τ > 0. By Proposition 5, whp E(x_{t₀}) < −N/2 − τN <
 −N/2 − (log 2)/λ. Take η₀ = (1 − φ)/4 and δ = (1 − φ)/2 in Lemma 4; by
 (2.1) its hypothesis holds whp. Lemma 3 then gives E(x_t) ≤ E(x_{t₀}) for
-t ≥ t₀, so no such x_t lies within η₀√N of ξ¹. ∎
+t ≥ t₀, so no such x_t lies within η₀√N of ξ¹. For the finitely many
+t < t₀, Proposition 5 gives |x_t − ξ¹|²/N = m_t² + ε_t² − 2⟨x_t, ξ¹⟩/N + 1
+→ r_t² − 2r_tu + 1 ≥ 1 − u² in probability (⟨x_t, ξ¹⟩/N = m_tu + O(ε_t)),
+so after shrinking η₀ below √(1 − u²)/2 every iterate stays at distance at
+least η₀√N from ξ¹. ∎
 
 ### 3.4 Contraction near the origin when λ < 1
 
@@ -289,7 +294,10 @@ Pr[D_N ≥ ½] → 1.
 *Proof.* Take ρ as in Lemma 7 and shrink it to ρ ≤ ½. Since λ ≤ 1, r_t ↓ 0,
 so r_{t₀} < ρ/2 for some t₀. By Proposition 5, whp
 |x_{t₀}| ≤ (|m_{t₀}| + ε_{t₀})√N ≤ ρ√N. By Lemma 7, |x_t| ≤ ρ√N for all
-t ≥ t₀, so |x_t − ξ¹| ≥ (1 − ρ)√N ≥ √N/2. ∎
+t ≥ t₀, so |x_t − ξ¹| ≥ (1 − ρ)√N ≥ √N/2. The finitely many t < t₀ are
+handled as at the end of the proof of Theorem B1, so all iterates stay at
+distance at least min(½, √(1 − u²)/2)√N from ξ¹; D_N ≥ ½ needs only
+t ≥ t₀. ∎
 
 Theorems B1 and B2 together prove the failure side in
 
