@@ -1,5 +1,67 @@
 # History
 
+## 2026-11-30: Feedback alignment in wide deep ReLU networks (work in progress)
+
+New folder [results/feedback-alignment-deep/](results/feedback-alignment-deep/),
+from target 10 in docs/candidates.md. Status Open, verification ⬜. The
+novelty check finds no finite-width convergence proof of feedback alignment
+for ReLU networks with three or more layers (proofs exist for two-layer and
+deep linear networks). Ranked 12 in the README Results table as work in
+progress. Target 10 gains a Result line; its wording is unchanged.
+
+## 2026-11-30: Convexity of four-maximal neural codes: a non-minimal L25 family classified (new result)
+
+New folder [results/four-maximal-convexity/](results/four-maximal-convexity/),
+from target 14 in docs/candidates.md (Jeffs' conjecture, Ahmed et al. 2025).
+Status Partial, verification ⬜. Theorem B classifies all 4,194,304 supersets
+of one minimal L25 code: convex iff they contain b, abd, ace or acf. The
+non-convex codes containing aef have no partial wheel, so whether they break
+the conjecture depends on how "no wheels" is read. C₂₅ ∪ {abd} has
+embedding dimension exactly 3. Theorem A re-derives a known L26 family: the
+independent agent review found that it is the code C⋆ classified by Ruys de
+Perez, Matusevich and Shiu (Proposition 6.11(ii)), and the folder credits
+them. Exact checker, standard library only. Ranked 9 in the README Results
+table; the two results at rank 11 move to 12. Target 14 gains a
+Result line; its wording is unchanged.
+
+## 2026-11-30: Gluing fixed points around directional cycles (new result, Proved)
+
+[results/ctln-directional-cycles/](results/ctln-directional-cycles/), from
+target 26 in docs/candidates.md, moves from work in progress to Proved,
+verification 🟡. Conjecture 1.6 of Parmelee, Londoño Álvarez, Curto and
+Morrison holds for nondegenerate parameters: in a simply-embedded directional
+cycle, every union of local fixed point supports, one per component, is a
+fixed point support of the whole network. The proof also gives a
+generalization to cycles whose adjacent pairs satisfy two non-fixed-point
+conditions. Lean module CTLNDirectionalCycles proves the pair inequality and
+the three-component core. Ranked 2 in the README Results table; the rows
+below move from 6, 8 and 10 to 7, 9 and 11. Target 26's Result line now says
+Proved; its wording is unchanged.
+
+## 2026-11-30: Cap process convergence in two or more dimensions (new result, Partial)
+
+[results/cap-process-convergence/](results/cap-process-convergence/), from
+target 17 in docs/candidates.md (Reid and Vempala 2022), moves from work in
+progress to Partial, verification 🟡. Proved in every dimension: the cap
+process never cycles for positive definite kernels; its only fixed points are
+balls for strictly decreasing radial kernels; for Gaussian kernels every tight
+orbit, and every start near a ball, converges in shape to a ball. On the
+2-torus a band fixed point shows the single-ball answer is false. Lean module
+CapEnergy proves the no-cycle theorem for the finite cap process. Convergence
+from every start in R^d stays open. Rank 10 in the README Results table.
+
+## 2026-11-30: FiveFac127 is open convex (target 28)
+
+New result [results/fivefac127-convex/](results/fivefac127-convex/), status
+Proved, mark ✅. The six-neuron code FiveFac127, the first code of the census
+list of 96 five-maximal six-neuron codes of unknown convexity (Ruys de Perez,
+Matusevich & Shiu 2023, Appendix A.1), is realized by six explicit open
+polyhedra in ℝ³ and by no open convex sets in ℝ², so its minimal open
+embedding dimension is 3. Lean module `NeuroConjectures.FiveFac127` proves
+the realization; the ℝ² bound is a written proof using Jeffs' sunflower
+theorem. Ranked 8 in the README table, tied with the neuropeptide result; the three work-in-progress rows move from 9 to 10.
+Candidate 28 now links the result.
+
 ## 2026-11-30: Dichotomies of a quadratic threshold neuron (work in progress)
 
 New folder [results/quadratic-threshold-count/](results/quadratic-threshold-count/),

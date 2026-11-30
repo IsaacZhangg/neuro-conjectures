@@ -215,6 +215,7 @@ results/tree-committee-k3/).
 - **Test.** a proof that feedback alignment drives training loss to zero for ReLU networks with three or more layers under stated width conditions, or an explicit counterexample or proof of failure in that regime.
 - **Lean.** Statable, but needs ODE, PDE or measure machinery that Mathlib only partly has (first-pass reading).
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Work in progress since 2026-11-30: [results/feedback-alignment-deep/](../results/feedback-alignment-deep/).
 
 ## 11. Rigorous existence of the balanced state
 
@@ -265,6 +266,7 @@ results/tree-committee-k3/).
 - **Why it matters.** Convex codes are the mathematical model of place-cell activity. This would give a complete, checkable test for convexity in the first case where the older test (local obstructions alone) is known to fail.
 - **Lean.** Statable in Lean 4 now (first-pass reading, not a formalization).
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Partial: one non-minimal L25 family classified (and a known L26 family re-derived), see [results/four-maximal-convexity/](../results/four-maximal-convexity/).
 
 ## 15. Phase transition and metastability of Galves-Löcherbach spiking systems on lattices
 
@@ -301,7 +303,7 @@ results/tree-committee-k3/).
 - **Why it matters.** The cap operation (the k most excited neurons fire) is the basic step of the assembly calculus, a leading formal model of how neuron assemblies compute. Convergence in realistic dimensions is what makes assemblies well defined.
 - **Lean.** Statable in Lean 4 now (first-pass reading, not a formalization).
 - **Data.** None needed; this is a mathematical statement.
-- **Result.** Work in progress since 2026-11-30: [results/cap-process-convergence/](../results/cap-process-convergence/).
+- **Result.** Partial since 2026-11-30: [results/cap-process-convergence/](../results/cap-process-convergence/).
 
 ## 18. Exact critical connectivity for global synchrony of Kuramoto oscillators
 
@@ -414,7 +416,7 @@ results/tree-committee-k3/).
 - **Lean.** Moderate statement and a good finite counterexample target: a directed adjacency relation, Finsets, real matrices, determinants, and coordinatewise max. No ODE solver or limiting probability is needed.
 - **Area.** Attractor and associative memory
 - **Data.** None needed; this is a mathematical statement.
-- **Result.** Work in progress since 2026-11-30: [results/ctln-directional-cycles/](../results/ctln-directional-cycles/).
+- **Result.** Proved on 2026-11-30, for nondegenerate parameters: [results/ctln-directional-cycles/](../results/ctln-directional-cycles/).
 
 ## 27. Four-state inhibitory pulse coupling on every finite square grid
 
@@ -444,6 +446,7 @@ results/tree-committee-k3/).
 - **Lean.** Use Fin 6 and a literal finset of bit masks. Define code equality by nonemptiness of its atoms in EuclideanSpace ℝ (Fin d), with IsOpen and Convex ℝ on each region. The statement requires little infrastructure.
 - **Area.** Neural coding and information
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Solved on 2026-11-30: open convex, realized in ℝ³ and not in ℝ², so its minimal open embedding dimension is 3: [results/fivefac127-convex/](../results/fivefac127-convex/).
 
 ## 29. Does an ordinary cross-entropy actor reach the optimal policy value with an exact critic?
 

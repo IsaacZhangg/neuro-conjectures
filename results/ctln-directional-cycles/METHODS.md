@@ -35,7 +35,49 @@ them. Parameters: (ε, δ) = (0.25, 0.5), (0.01, 0.02), (0.32, 0.5),
 scales out). The main sweep ran 400,000 random draws per setting; check.py
 reruns a smaller version.
 
+## Proof plan
+
+PROOF.md turns the reduction into a proof in three steps.
+
+1. Write the reduced matrix as A = h11ᵀ − B with h = 1 + δ. Around a cycle
+   (no edges between non-adjacent components) B has three nonzero cyclic
+   diagonals, with column l equal to p_l e_(l−1) + q_l e_l + w_l e_(l+1).
+2. Directionality of each adjacent pair, through the graphical domination
+   theorem, says that neither σi nor σi ∪ σ(i+1) is a fixed point support of
+   the pair. Applied to the 2 × 2 reduced system of the pair, this gives
+   0 ≤ p < q < w (Lemma 2).
+3. Any such cyclic matrix with N ≥ 3 is invertible with B⁻¹1 > 0 (Lemma 3).
+   After rescaling, the equations define affine maps that send nested
+   triangles into each other; the composite around the cycle maps a triangle
+   into its interior, which gives existence and uniqueness. Then
+   u = θy/(hΣy − 1) with y = B⁻¹1 is positive (Theorem 2).
+
+## Checks
+
+check.py tests each step separately:
+
+- Lemma 1 against brute-force enumeration of FP(G) on random directional
+  cycles.
+- Lemma 2 on every directional pair with components of up to 2 nodes
+  (quick) or 3 nodes (full), at several parameter settings.
+- Lemma 3 on random cyclic matrices with the ordered sign pattern, N = 3 to
+  12.
+- Theorem 2's hypothesis: unions satisfying (H_i) at every pair always glue
+  in random non-directional cycles, while unions violating it often fail.
+- Theorem 1 by random search.
+
+search/ holds an exhaustive search: every three-component simply-embedded
+directional cycle whose components have at most 3 nodes, at seven parameter
+settings (241,804,367 labeled cycles per setting, 81,701,360 of them with a
+component carrying two or more fixed points). No failure was found.
+
+## Lean
+
+The module lean/NeuroConjectures/CTLNDirectionalCycles.lean proves the pair
+inequality of Lemma 2 and the three-component case of the final step, with
+explicit Cramer numerators. See FORMALIZATION.md.
+
 ## Uncertainty
 
-A numerical search can find a counterexample but cannot prove the
-conjecture. Small or near-degenerate cases may be missed by the tolerance.
+The written proof is the argument; the numerical checks only test it.
+Nondegeneracy is assumed throughout, as in the source.

@@ -1,0 +1,36 @@
+{
+  "mode": "full",
+  "status": "work in progress, smoke test only",
+  "runs": [
+    {
+      "width": 64,
+      "readout_gradient_norm": 4.954310385585688,
+      "hidden_relative_difference_fa_vs_bp": [
+        1.3871214848752127,
+        1.4921288042069074,
+        1.3125697353690968
+      ]
+    },
+    {
+      "width": 256,
+      "readout_gradient_norm": 3.5530086597599246,
+      "hidden_relative_difference_fa_vs_bp": [
+        1.540262868315401,
+        1.4396560108046668,
+        1.3466712092045656
+      ]
+    },
+    {
+      "width": 1024,
+      "readout_gradient_norm": 6.538633507592182,
+      "hidden_relative_difference_fa_vs_bp": [
+        1.3783495185346215,
+        1.4280012425609556,
+        1.3352053871982206
+      ]
+    }
+  ],
+  "pass": true,
+  "python": "3.12.3",
+  "numpy": "2.5.5"
+}

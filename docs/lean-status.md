@@ -11,9 +11,10 @@ prove, what they assume and where they differ from the source's statement.
 `scripts/check_catalogue.py` checks that the file exists and links Lean files
 that are present, and the Lean workflow builds them and audits their axioms.
 
-As of 2026-11-30 two results have a Lean formalization: proper sources in
-threshold-linear networks (✅) and strict saddles of the predictive coding
-energy (🟡). Every other result is ⬜.
+As of 2026-11-30 four results have a Lean formalization: proper sources in
+threshold-linear networks (✅), FiveFac127 is open convex (✅), strict
+saddles of the predictive coding energy (🟡) and the cap process (🟡). Every
+other result is ⬜.
 
 ## All-pattern capacity of dense associative memory, Gaussian patterns
 
@@ -70,20 +71,56 @@ proof depends on.
 No Lean formalization. Written proof with Arb-certified constants
 (computer-assisted part). [Result](../results/tree-committee-k3/)
 
+## FiveFac127 is open convex
+
+✅ Fully Lean-verified. Module
+[FiveFac127](../lean/NeuroConjectures/FiveFac127.lean) proves that six
+explicit subsets of `Fin 3 → ℝ`, each open and convex, have code exactly
+FiveFac127, which decides the question of CLAIM.md. The extra result that no
+realization exists in ℝ² is a written proof only. Scope and differences in
+[FORMALIZATION.md](../results/fivefac127-convex/FORMALIZATION.md).
+[Result](../results/fivefac127-convex/)
+
+## Convexity of four-maximal neural codes: a non-minimal L25 family classified
+
+No Lean formalization. Written proof with an exact computer check
+(computer-assisted part). [Result](../results/four-maximal-convexity/)
+
 ## Gluing fixed points around directional cycles
 
-Work in progress. No Lean formalization yet.
+🟡 Partially Lean-verified. Module
+[CTLNDirectionalCycles](../lean/NeuroConjectures/CTLNDirectionalCycles.lean)
+proves the pair inequality of Lemma 2 and the three-component case of the
+final step: the 3 × 3 cycle system with 0 < α_i < r_i < γ_i has exactly one
+solution, and it is positive
+(`NeuroConjectures.CTLNDirectionalCycles.cycle3_exists`, `cycle3_unique`).
+The reduction to the components, the cyclic lemma for N ≥ 4 and the
+directionality step stay in the written proof. Details in
+[FORMALIZATION.md](../results/ctln-directional-cycles/FORMALIZATION.md).
 [Result](../results/ctln-directional-cycles/)
 
 ## Cap process convergence in two or more dimensions
 
-Work in progress. No Lean formalization yet.
+🟡 Partially Lean-verified. Module
+[CapEnergy](../lean/NeuroConjectures/CapEnergy.lean) proves Theorem A in its
+finite form: for the cap process on finitely many neurons with a symmetric
+positive definite weight matrix, the energy increases strictly at every step
+that changes the set, so every periodic orbit is a fixed point
+(`NeuroConjectures.CapEnergy.cap_orbit_periodic_is_fixed`). The continuum
+theorems (no cycles on R^d, fixed points are balls, convergence near a ball)
+and the torus proposition stay in the written proof. Details in
+[FORMALIZATION.md](../results/cap-process-convergence/FORMALIZATION.md).
 [Result](../results/cap-process-convergence/)
 
 ## Dichotomies of a quadratic threshold neuron
 
 Work in progress. No Lean formalization yet.
 [Result](../results/quadratic-threshold-count/)
+
+## Feedback alignment in wide deep ReLU networks
+
+Work in progress. No Lean formalization yet.
+[Result](../results/feedback-alignment-deep/)
 
 ## Neuropeptide links and C. elegans signal propagation
 

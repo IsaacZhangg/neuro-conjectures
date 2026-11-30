@@ -71,8 +71,23 @@
       "passed": true
     }
   ],
+  "torus": {
+    "sigma": 0.05,
+    "alpha": 0.5,
+    "energy_band": 0.007227324565316733,
+    "energy_disk": 0.007070132077823186,
+    "gap": 0.00015719248749354684,
+    "g_l1": 0.015707963267948967,
+    "delta": 0.0025017961401508915,
+    "passed": true
+  },
+  "mexican_hat_from_disk": {
+    "steps": 20,
+    "pieces": 9
+  },
   "all_passed": true,
   "python": "3.13.18",
   "numpy": "2.5.5",
-  "seconds": 2.6
+  "scipy": "1.18.1",
+  "seconds": 4.8
 }

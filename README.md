@@ -34,12 +34,15 @@ medical advice.
 | **2.** [SCS random network: silent state globally stable for g < 1/√2](results/scs-global-stability/) | Theorem | ⬜ |
 | **2.** [Rigorous Hopfield energy-barrier bound, α ≥ 0.1295 for ±1 patterns](results/hopfield-rigorous-bound/) | Theorem | ⬜ |
 | **2.** [Total Hurwitzness does not force global exponential stability (Nozari–Cortés Conjecture IV.10 disproved)](results/total-hurwitz-ges/) | Theorem | ⬜ |
-| **6.** [Strict-saddle conjecture for predictive coding energy is false (explicit non-strict saddle)](results/pc-strict-saddles/) | Theorem | 🟡 |
-| **6.** [Tree committee machine, K = 3: capacity at least 1.55 (new proved lower bound)](results/tree-committee-k3/) | Theorem | ⬜ |
-| **8.** [Neuropeptide links and C. elegans signal propagation](results/celegans-neuropeptides/) | Empirical claim | ⬜ |
-| **9.** [Gluing fixed points around directional cycles (Parmelee et al. Conjecture 1.6, work in progress)](results/ctln-directional-cycles/) | Theorem | ⬜ |
-| **9.** [Cap process convergence in two or more dimensions (Reid and Vempala, work in progress)](results/cap-process-convergence/) | Theorem | ⬜ |
-| **9.** [Dichotomies of a quadratic threshold neuron (Baldi–Vershynin Conjecture 8.2 at degree two, work in progress)](results/quadratic-threshold-count/) | Theorem | ⬜ |
+| **2.** [Every union of local fixed points glues around a directional cycle (Parmelee et al. Conjecture 1.6 proved)](results/ctln-directional-cycles/) | Theorem | 🟡 |
+| **7.** [Strict-saddle conjecture for predictive coding energy is false (explicit non-strict saddle)](results/pc-strict-saddles/) | Theorem | 🟡 |
+| **7.** [Tree committee machine, K = 3: capacity at least 1.55 (new proved lower bound)](results/tree-committee-k3/) | Theorem | ⬜ |
+| **9.** [Six-neuron code FiveFac127 is open convex, with minimal dimension 3](results/fivefac127-convex/) | Theorem | ✅ |
+| **9.** [Neuropeptide links and C. elegans signal propagation](results/celegans-neuropeptides/) | Empirical claim | ⬜ |
+| **9.** [Convexity of four-maximal neural codes: a non-minimal L25 family classified (Jeffs' conjecture)](results/four-maximal-convexity/) | Theorem | ⬜ |
+| **12.** [Cap process of the assembly calculus in two or more dimensions: no cycles, balls are the only fixed points, convergence near a ball](results/cap-process-convergence/) | Theorem | 🟡 |
+| **12.** [Dichotomies of a quadratic threshold neuron (Baldi–Vershynin Conjecture 8.2 at degree two, work in progress)](results/quadratic-threshold-count/) | Theorem | ⬜ |
+| **12.** [Feedback alignment converges in wide deep ReLU networks (Lillicrap et al. 2016, work in progress)](results/feedback-alignment-deep/) | Theorem | ⬜ |
 
 Numbers are approximate editorial importance ranks, based on how central the
 question is, how much of it the result settles and what follows from it, not on
@@ -64,9 +67,11 @@ new results (see [DESIGN.md](DESIGN.md#replication-track)).
 - ⬜ No Lean verification. Any essential computer-assisted proof is identified in the catalogue and result package.
 - ★ Outside confirmation: an independent external review is documented at the result level. This is separate from Lean verification and is not journal peer review.
 
-Two results have Lean files. The proper-source theorem for threshold-linear
-networks is fully proved in Lean (✅). The predictive coding counterexample is
-checked in Lean (🟡, because its positive theorems are not formalized). Every
+Three results have Lean files. The proper-source theorem for threshold-linear
+networks is fully proved in Lean (✅). The FiveFac127 realization is fully
+checked in Lean (✅; the extra ℝ² lower bound is a written proof only). The
+predictive coding counterexample is checked in Lean (🟡, because its positive
+theorems are not formalized). Every
 other result is ⬜, and none has a documented outside review, so none has ★. The computer-assisted parts of the dense
 associative memory, Hopfield energy-barrier and tree committee machine results
 (certified constants) are named in each result's README and in

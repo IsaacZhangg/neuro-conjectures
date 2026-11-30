@@ -6,6 +6,9 @@ axiom audit in `ProofAudit.lean` cover it. A result's FORMALIZATION.md links
 the modules it uses; see `lean/README.md`.
 -/
 import NeuroConjectures.Basic
+import NeuroConjectures.FiveFac127
 import NeuroConjectures.PCStrictSaddles
 import NeuroConjectures.CTLNProperSources
+import NeuroConjectures.CapEnergy
+import NeuroConjectures.CTLNDirectionalCycles
 import NeuroConjectures.QuadraticThreshold

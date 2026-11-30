@@ -1,41 +1,159 @@
 {
-  "mode": "quick",
-  "reduction_validation": [
+  "mode": "full",
+  "lemma1_reduction_vs_brute_force": [
     {
       "eps": 0.25,
       "delta": 0.5,
-      "cycles_checked": 20,
+      "cycles_checked": 100,
       "mismatches": 0
     },
     {
       "eps": 0.01,
       "delta": 0.02,
-      "cycles_checked": 20,
+      "cycles_checked": 100,
       "mismatches": 0
     }
   ],
-  "random_search": [
+  "lemma2_pair_inequalities": [
+    {
+      "eps": 0.25,
+      "delta": 0.5,
+      "max_block": 3,
+      "directional_pairs": 42665,
+      "min_r_minus_alpha": 0.08333333333333326,
+      "min_gamma_minus_r": 0.08333333333333326,
+      "pass": true
+    },
+    {
+      "eps": 0.01,
+      "delta": 0.02,
+      "max_block": 3,
+      "directional_pairs": 42665,
+      "min_r_minus_alpha": 0.0033333333333331883,
+      "min_gamma_minus_r": 0.0033333333333332993,
+      "pass": true
+    },
+    {
+      "eps": 0.32,
+      "delta": 0.5,
+      "max_block": 3,
+      "directional_pairs": 42665,
+      "min_r_minus_alpha": 0.10666666666666647,
+      "min_gamma_minus_r": 0.0898876404494382,
+      "pass": true
+    },
+    {
+      "eps": 0.001,
+      "delta": 10.0,
+      "max_block": 3,
+      "directional_pairs": 42665,
+      "min_r_minus_alpha": 0.0003333333333327415,
+      "min_gamma_minus_r": 0.0009996001599354987,
+      "pass": true
+    }
+  ],
+  "lemma3_cyclic_matrices": {
+    "matrices": 30000,
+    "near_singular_skipped": 0,
+    "min_normalized_coordinate": 1.1014619502161262e-10,
+    "pass": true
+  },
+  "theorem2_hypothesis_test": [
+    {
+      "eps": 0.25,
+      "delta": 0.5,
+      "unions_with_all_H": 112,
+      "failures_with_all_H": 0,
+      "unions_with_some_H_false": 51950,
+      "failures_with_some_H_false": 41044,
+      "pass": true
+    },
+    {
+      "eps": 0.01,
+      "delta": 0.02,
+      "unions_with_all_H": 87,
+      "failures_with_all_H": 0,
+      "unions_with_some_H_false": 15332,
+      "failures_with_some_H_false": 11674,
+      "pass": true
+    }
+  ],
+  "theorem1_random_search": [
     {
       "eps": 0.25,
       "delta": 0.5,
       "seed": 100,
-      "trials": 4000,
-      "directional_cycles_tested": 78,
-      "with_a_block_of_two_or_more_fixed_points": 39,
+      "trials": 40000,
+      "directional_cycles_tested": 699,
+      "with_a_block_of_two_or_more_fixed_points": 363,
       "counterexample": null
     },
     {
       "eps": 0.01,
       "delta": 0.02,
       "seed": 101,
-      "trials": 4000,
-      "directional_cycles_tested": 81,
-      "with_a_block_of_two_or_more_fixed_points": 35,
+      "trials": 40000,
+      "directional_cycles_tested": 727,
+      "with_a_block_of_two_or_more_fixed_points": 352,
+      "counterexample": null
+    },
+    {
+      "eps": 0.32,
+      "delta": 0.5,
+      "seed": 102,
+      "trials": 40000,
+      "directional_cycles_tested": 723,
+      "with_a_block_of_two_or_more_fixed_points": 339,
+      "counterexample": null
+    },
+    {
+      "eps": 0.001,
+      "delta": 10.0,
+      "seed": 103,
+      "trials": 40000,
+      "directional_cycles_tested": 713,
+      "with_a_block_of_two_or_more_fixed_points": 337,
+      "counterexample": null
+    },
+    {
+      "eps": 0.6,
+      "delta": 2.0,
+      "seed": 104,
+      "trials": 40000,
+      "directional_cycles_tested": 660,
+      "with_a_block_of_two_or_more_fixed_points": 323,
+      "counterexample": null
+    },
+    {
+      "eps": 0.09,
+      "delta": 0.1,
+      "seed": 105,
+      "trials": 40000,
+      "directional_cycles_tested": 670,
+      "with_a_block_of_two_or_more_fixed_points": 327,
+      "counterexample": null
+    },
+    {
+      "eps": 0.1,
+      "delta": 0.5,
+      "seed": 106,
+      "trials": 40000,
+      "directional_cycles_tested": 665,
+      "with_a_block_of_two_or_more_fixed_points": 331,
+      "counterexample": null
+    },
+    {
+      "eps": 0.74,
+      "delta": 3.0,
+      "seed": 107,
+      "trials": 40000,
+      "directional_cycles_tested": 694,
+      "with_a_block_of_two_or_more_fixed_points": 319,
       "counterexample": null
     }
   ],
   "pass": true,
-  "python": "3.12.3",
+  "python": "3.13.18",
   "numpy": "2.5.5",
-  "seconds": 0.9
+  "seconds": 396.0
 }
