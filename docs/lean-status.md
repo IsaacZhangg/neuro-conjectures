@@ -19,6 +19,12 @@ No Lean formalization. Written proof with constants certified by interval
 arithmetic in check.py (computer-assisted part).
 [Result](../results/dense-am-capacity/)
 
+## Proper sources always die in threshold-linear networks
+
+No Lean formalization. Written proof; the numerical checks in check.py are
+sanity checks that the proof does not depend on.
+[Result](../results/ctln-proper-sources/)
+
 ## SCS random network global stability
 
 No Lean formalization. Written proofs of the g < 1/√2 bound and the

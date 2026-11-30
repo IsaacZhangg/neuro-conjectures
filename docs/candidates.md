@@ -336,6 +336,7 @@ results/tree-committee-k3/).
 - **Why it matters.** CTLNs are the main model in which a network's dynamics can be read from its wiring diagram, but the proved "graph rules" only concern fixed points. This would be a first rule that controls the full dynamics, and it would justify pruning source neurons when predicting attractors.
 - **Lean.** Statable in Lean 4 now (first-pass reading, not a formalization).
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Proved for every graph on 2026-11-30: [results/ctln-proper-sources/](../results/ctln-proper-sources/).
 
 ## 21. Prove that the "baby chaos" network is chaotic
 

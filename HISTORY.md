@@ -1,5 +1,19 @@
 # History
 
+## 2026-11-30: Proper sources always die in threshold-linear networks (new result)
+
+New result [results/ctln-proper-sources/](results/ctln-proper-sources/),
+from target 20 in docs/candidates.md (Curto and Morrison 2023, Open Question
+13). Status Proved, verification ⬜: a written proof that in every
+combinatorial threshold-linear network with legal parameters, the activity of
+a proper source tends to zero from every initial condition. It was known
+before only for acyclic graphs. The proof passed an independent agent review,
+whose five presentation points were fixed; it has not been checked by a
+person. No Lean formalization, because the Lean toolchain could not be
+downloaded in the session that wrote it. Ranked 2 in the README Results
+table; the tree committee machine moves from 4 to 5 and the C. elegans
+result from 5 to 6.
+
 ## 2026-11-29: Repository restructured after solved-conjectures
 
 At the owner's request, the repository layout now follows the strongest parts
