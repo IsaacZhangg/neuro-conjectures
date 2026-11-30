@@ -1,0 +1,28 @@
+{
+  "mode": "quick",
+  "exact_counts": [
+    {
+      "n": 3,
+      "points": 8,
+      "m": 7,
+      "T_n": 254,
+      "Q_n": 254,
+      "ratio": 1.0,
+      "smallest_dependent_set": 8,
+      "matches_recorded": true
+    },
+    {
+      "n": 4,
+      "points": 16,
+      "m": 11,
+      "T_n": 57574,
+      "Q_n": 61654,
+      "ratio": 0.93382424498005,
+      "smallest_dependent_set": 8,
+      "matches_recorded": true
+    }
+  ],
+  "pass": true,
+  "python": "3.12.3",
+  "seconds": 7.1
+}

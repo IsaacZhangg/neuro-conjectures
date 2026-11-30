@@ -784,6 +784,7 @@ results/tree-committee-k3/).
 - **Lean.** Low statement overhead: a finite type of Boolean truth tables, real coefficients indexed by subsets of size ≤2, Nat.choose, and Tendsto of a real ratio. No probability or algorithm model is needed.
 - **Area.** Perceptron capacity and learning
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Work in progress since 2026-11-30: [results/quadratic-threshold-count/](../results/quadratic-threshold-count/).
 
 ## 53. How much integer synaptic precision do typical threshold functions need?
 

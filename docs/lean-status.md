@@ -80,6 +80,11 @@ Work in progress. No Lean formalization yet.
 Work in progress. No Lean formalization yet.
 [Result](../results/cap-process-convergence/)
 
+## Dichotomies of a quadratic threshold neuron
+
+Work in progress. No Lean formalization yet.
+[Result](../results/quadratic-threshold-count/)
+
 ## Neuropeptide links and C. elegans signal propagation
 
 Empirical claim; not a Lean target. [Result](../results/celegans-neuropeptides/)

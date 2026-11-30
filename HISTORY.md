@@ -1,5 +1,14 @@
 # History
 
+## 2026-11-30: Dichotomies of a quadratic threshold neuron (work in progress)
+
+New folder [results/quadratic-threshold-count/](results/quadratic-threshold-count/),
+from target 52 in docs/candidates.md (Baldi and Vershynin, Conjecture 8.2 at
+degree two). Status Open, verification ⬜. It holds the novelty check and exact
+counts T₃ = 254 and T₄ = 57,574 (against Q₄ = 61,654). Nothing is claimed yet.
+Listed at rank 9 in the README Results table while the work goes on. Target 52
+gains a Result line; its wording is unchanged.
+
 ## 2026-11-30: Cap process convergence in two or more dimensions (work in progress)
 
 New folder [results/cap-process-convergence/](results/cap-process-convergence/),

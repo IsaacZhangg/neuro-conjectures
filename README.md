@@ -39,6 +39,7 @@ medical advice.
 | **8.** [Neuropeptide links and C. elegans signal propagation](results/celegans-neuropeptides/) | Empirical claim | ⬜ |
 | **9.** [Gluing fixed points around directional cycles (Parmelee et al. Conjecture 1.6, work in progress)](results/ctln-directional-cycles/) | Theorem | ⬜ |
 | **9.** [Cap process convergence in two or more dimensions (Reid and Vempala, work in progress)](results/cap-process-convergence/) | Theorem | ⬜ |
+| **9.** [Dichotomies of a quadratic threshold neuron (Baldi–Vershynin Conjecture 8.2 at degree two, work in progress)](results/quadratic-threshold-count/) | Theorem | ⬜ |
 
 Numbers are approximate editorial importance ranks, based on how central the
 question is, how much of it the result settles and what follows from it, not on
