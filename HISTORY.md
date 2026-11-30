@@ -1,5 +1,17 @@
 # History
 
+## 2026-11-30: Cap process convergence in two or more dimensions (new result, Partial)
+
+[results/cap-process-convergence/](results/cap-process-convergence/), from
+target 17 in docs/candidates.md (Reid and Vempala 2022), moves from work in
+progress to Partial, verification 🟡. Proved in every dimension: the cap
+process never cycles for positive definite kernels; its only fixed points are
+balls for strictly decreasing radial kernels; for Gaussian kernels every tight
+orbit, and every start near a ball, converges in shape to a ball. On the
+2-torus a band fixed point shows the single-ball answer is false. Lean module
+CapEnergy proves the no-cycle theorem for the finite cap process. Convergence
+from every start in R^d stays open. Rank 9 in the README Results table.
+
 ## 2026-11-30: Cap process convergence in two or more dimensions (work in progress)
 
 New folder [results/cap-process-convergence/](results/cap-process-convergence/),

@@ -17,6 +17,8 @@ lean/
 [results/pc-strict-saddles/](../results/pc-strict-saddles/).
 `NeuroConjectures/CTLNProperSources.lean` proves the proper-source theorem of
 [results/ctln-proper-sources/](../results/ctln-proper-sources/).
+`NeuroConjectures/CapEnergy.lean` proves the no-cycle theorem (finite form) of
+[results/cap-process-convergence/](../results/cap-process-convergence/).
 `NeuroConjectures/Basic.lean` states no result; it only checks that the
 toolchain and Mathlib build.
 
