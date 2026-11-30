@@ -534,6 +534,7 @@ results/tree-committee-k3/).
 - **Lean.** Moderate statement: finite random simple graphs, fair Boolean vectors, counting, and synchronous iteration. Eventual even-time values can be encoded by “∃t₀, ∀t≥t₀” without developing a general theory of dynamical systems.
 - **Area.** Attractor and associative memory
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Work in progress since 2026-11-30: [results/diluted-hopfield-near-retrieval/](../results/diluted-hopfield-near-retrieval/).
 
 ## 35. Asynchronous symmetric Hopfield networks: quasi-linear smoothed convergence
 

@@ -177,6 +177,11 @@ exact and Monte Carlo checks. [Result](../results/willshaw-fixed-weight-erasure/
 Work in progress. No Lean formalization yet.
 [Result](../results/spherical-exp-basin/)
 
+## Diluted one-pattern Hopfield memory, near-retrieval
+
+Work in progress. No Lean formalization yet.
+[Result](../results/diluted-hopfield-near-retrieval/)
+
 ## Neuropeptide links and C. elegans signal propagation
 
 Empirical claim; not a Lean target. [Result](../results/celegans-neuropeptides/)

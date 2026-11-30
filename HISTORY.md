@@ -1,5 +1,14 @@
 # History
 
+## 2026-11-30: Diluted one-pattern Hopfield memory, near-retrieval (work in progress)
+
+New folder [results/diluted-hopfield-near-retrieval/](results/diluted-hopfield-near-retrieval/),
+from target 34 in docs/candidates.md (Benjamini–Chan–O'Donnell–Tamuz–Tan
+Conjecture 1.5, second bullet). Status Open, verification ⬜. It holds the
+novelty check (open: Goel & Sah 2026 cover np ≥ n^ε only). Nothing is
+claimed yet. Listed at rank 14 in the README Results table while the work
+goes on. Target 34 gains a Result line; its wording is unchanged.
+
 ## 2026-11-30: Fixed-activity Willshaw memory, one-step erasure threshold (new result, Proved)
 
 [results/willshaw-fixed-weight-erasure/](results/willshaw-fixed-weight-erasure/)

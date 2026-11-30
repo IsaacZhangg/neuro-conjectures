@@ -47,6 +47,7 @@ medical advice.
 | **14.** [Feedback alignment reaches zero training loss in wide deep ReLU networks (NTK regime), through the readout alone; frozen-readout FA stalls](results/feedback-alignment-deep/) | Theorem | 🟡 |
 | **14.** [Diagonal Lyapunov stability with unequal leak rates (Betteti et al. Conjecture 1, work in progress)](results/diagonal-lyapunov-leaks/) | Theorem | ⬜ |
 | **14.** [Spherical exponential memory: is the one-step angle the eventual basin boundary? (Lucibello–Mézard, work in progress)](results/spherical-exp-basin/) | Theorem | ⬜ |
+| **14.** [Diluted one-pattern Hopfield memory: near-retrieval at every diverging mean degree (Benjamini et al. Conjecture 1.5, work in progress)](results/diluted-hopfield-near-retrieval/) | Theorem | ⬜ |
 
 Numbers are approximate editorial importance ranks, based on how central the
 question is, how much of it the result settles and what follows from it, not on
