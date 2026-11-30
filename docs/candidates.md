@@ -1357,7 +1357,7 @@ results/tree-committee-k3/).
 - **Related.** Same CTLN framework as #40 and #101, different question.
 - **Area.** Connectomics and network structure
 - **Data.** None needed; this is a mathematical statement.
-- **Result.** Work in progress since 2026-11-30: [results/ctln-composite-skeleton/](../results/ctln-composite-skeleton/).
+- **Result.** Disproved 2026-11-30, with a Lean-checked 5-node counterexample; true for skeletons on at most 3 vertices: [results/ctln-composite-skeleton/](../results/ctln-composite-skeleton/).
 
 ## 93. The dense-side vanishing window for directed flag H₁
 

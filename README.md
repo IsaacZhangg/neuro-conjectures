@@ -39,19 +39,19 @@ medical advice.
 | **7.** [Smoothed local Max-Cut on the complete graph is not quasi-linear: improving FLIP paths of length n^{3/2}/√log n (Angel–Bubeck–Peres–Wei Conjecture 1.7 disproved)](results/smoothed-flip-long-paths/) | Theorem | 🟡 |
 | **7.** [Tree committee machine, K = 3: capacity at least 1.55 (new proved lower bound)](results/tree-committee-k3/) | Theorem | ⬜ |
 | **7.** [A seven-neuron locally good code that is neither open nor closed convex (Gambacini–Jeffs–Macdonald–Shiu Conjecture 3.13 disproved)](results/seven-neuron-codes/) | Theorem | 🟡 |
-| **11.** [Six-neuron code FiveFac127 is open convex, with minimal dimension 3](results/fivefac127-convex/) | Theorem | ✅ |
-| **11.** [Neuropeptide links and C. elegans signal propagation](results/celegans-neuropeptides/) | Empirical claim | ⬜ |
-| **11.** [Convexity of four-maximal neural codes: a non-minimal L25 family classified (Jeffs' conjecture)](results/four-maximal-convexity/) | Theorem | ⬜ |
-| **11.** [Fixed-activity Willshaw memory: the one-step erasure threshold holds for exactly c active neurons (Gripon et al. Remark 4.4 proved), with a Poisson law and no limit at the threshold](results/willshaw-fixed-weight-erasure/) | Theorem | 🟡 |
-| **15.** [Cap process of the assembly calculus in two or more dimensions: no cycles, balls are the only fixed points, convergence near a ball](results/cap-process-convergence/) | Theorem | 🟡 |
-| **15.** [Quadratic threshold neurons: Baldi–Vershynin Conjecture 8.2 at degree two reduced to counting NBC bases, T₅ computed](results/quadratic-threshold-count/) | Theorem | 🟡 |
-| **15.** [Feedback alignment reaches zero training loss in wide deep ReLU networks (NTK regime), through the readout alone; frozen-readout FA stalls](results/feedback-alignment-deep/) | Theorem | 🟡 |
-| **15.** [Diagonal Lyapunov stability with unequal leak rates (Betteti et al. Conjecture 1, work in progress)](results/diagonal-lyapunov-leaks/) | Theorem | ⬜ |
-| **15.** [Spherical exponential memory: the one-step angle is the eventual basin boundary from above always, and from both sides on part of the non-condensed regime (Lucibello–Mézard conjecture, partly proved)](results/spherical-exp-basin/) | Theorem | 🟡 |
-| **15.** [Diluted one-pattern Hopfield memory: at every diverging degree a 1/√d bias is enough and near-retrieval needs ½ log n/log d steps (Benjamini et al. Conjecture 1.5, reduced; numerics suggest it may fail at slowly growing degree)](results/diluted-hopfield-near-retrieval/) | Theorem | 🟡 |
-| **15.** [Sharp number of stable memories in a symmetric threshold-linear network (Curto–Morrison, work in progress)](results/symmetric-tln-stable-count/) | Theorem | ⬜ |
-| **15.** [Cross-entropy actor with an exact critic reaches the optimal value? (Laroche–Tachet des Combes conjecture, work in progress)](results/cross-entropy-actor/) | Theorem | ⬜ |
-| **15.** [Composite CTLN graphs with a permitted skeleton (Curto–Geneson–Morrison Conjecture 5.8, work in progress)](results/ctln-composite-skeleton/) | Theorem | ⬜ |
+| **7.** [A permitted skeleton with permitted components can give a composite CTLN that is not permitted: a 5-node counterexample for every legal parameter, and the conjecture holds for skeletons on at most 3 vertices (Curto–Geneson–Morrison Conjecture 5.8 disproved)](results/ctln-composite-skeleton/) | Theorem | 🟢 |
+| **12.** [Six-neuron code FiveFac127 is open convex, with minimal dimension 3](results/fivefac127-convex/) | Theorem | ✅ |
+| **12.** [Neuropeptide links and C. elegans signal propagation](results/celegans-neuropeptides/) | Empirical claim | ⬜ |
+| **12.** [Convexity of four-maximal neural codes: a non-minimal L25 family classified (Jeffs' conjecture)](results/four-maximal-convexity/) | Theorem | ⬜ |
+| **12.** [Fixed-activity Willshaw memory: the one-step erasure threshold holds for exactly c active neurons (Gripon et al. Remark 4.4 proved), with a Poisson law and no limit at the threshold](results/willshaw-fixed-weight-erasure/) | Theorem | 🟡 |
+| **16.** [Cap process of the assembly calculus in two or more dimensions: no cycles, balls are the only fixed points, convergence near a ball](results/cap-process-convergence/) | Theorem | 🟡 |
+| **16.** [Quadratic threshold neurons: Baldi–Vershynin Conjecture 8.2 at degree two reduced to counting NBC bases, T₅ computed](results/quadratic-threshold-count/) | Theorem | 🟡 |
+| **16.** [Feedback alignment reaches zero training loss in wide deep ReLU networks (NTK regime), through the readout alone; frozen-readout FA stalls](results/feedback-alignment-deep/) | Theorem | 🟡 |
+| **16.** [Diagonal Lyapunov stability with unequal leak rates (Betteti et al. Conjecture 1, work in progress)](results/diagonal-lyapunov-leaks/) | Theorem | ⬜ |
+| **16.** [Spherical exponential memory: the one-step angle is the eventual basin boundary from above always, and from both sides on part of the non-condensed regime (Lucibello–Mézard conjecture, partly proved)](results/spherical-exp-basin/) | Theorem | 🟡 |
+| **16.** [Diluted one-pattern Hopfield memory: at every diverging degree a 1/√d bias is enough and near-retrieval needs ½ log n/log d steps (Benjamini et al. Conjecture 1.5, reduced; numerics suggest it may fail at slowly growing degree)](results/diluted-hopfield-near-retrieval/) | Theorem | 🟡 |
+| **16.** [Sharp number of stable memories in a symmetric threshold-linear network (Curto–Morrison, work in progress)](results/symmetric-tln-stable-count/) | Theorem | ⬜ |
+| **16.** [Cross-entropy actor with an exact critic reaches the optimal value? (Laroche–Tachet des Combes conjecture, work in progress)](results/cross-entropy-actor/) | Theorem | ⬜ |
 
 Numbers are approximate editorial importance ranks, based on how central the
 question is, how much of it the result settles and what follows from it, not on

@@ -1,4 +1,385 @@
 {
-  "status": "work in progress",
-  "claims": []
+ "mode": "full",
+ "checks": {
+  "1a_counterexample_exact": {
+   "pass": true,
+   "points": 1505,
+   "failures": 0
+  },
+  "1b_counterexample_symbolic": {
+   "pass": true,
+   "det": "-delta**2*epsilon*(2*delta**2 - 2*delta*epsilon + 4*delta - epsilon)",
+   "cramer": [
+    "-delta**3*epsilon",
+    "-delta**3*epsilon",
+    "-delta**3*epsilon",
+    "-delta**3*epsilon",
+    "delta**2*epsilon**2"
+   ]
+  },
+  "2_nondegenerate": {
+   "pass": true,
+   "points": 61
+  },
+  "3_full_support_not_in_FP": {
+   "pass": true,
+   "FP_at_standard": [
+    [
+     4
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     1,
+     3
+    ],
+    [
+     0,
+     2,
+     3
+    ],
+    [
+     0,
+     3,
+     4
+    ],
+    [
+     0,
+     1,
+     3,
+     4
+    ],
+    [
+     0,
+     2,
+     3,
+     4
+    ]
+   ]
+  },
+  "4_reduction_lemma": {
+   "pass": true,
+   "trials": 2944,
+   "positivity_comparisons": 535,
+   "mismatches": 0
+  },
+  "5_threshold_vertex1": {
+   "pass": true,
+   "components_tested": 2164,
+   "of_which_composite_not_permitted": 280,
+   "mismatches": 0
+  },
+  "6_skeletons_up_to_3_vertices_certified": {
+   "pass": true,
+   "labelled_permitted_skeletons": 19
+  },
+  "7_census_4_vertex_skeletons": {
+   "pass": true,
+   "certified": 30,
+   "refuted": 8,
+   "neither": 0,
+   "neither_list": [],
+   "refuted_list": [
+    {
+     "skeleton": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "components": [
+      "G1[]",
+      "G1[]",
+      "G2[]",
+      "G1[]"
+     ],
+     "composite_nodes": 5,
+     "direct_check": true
+    },
+    {
+     "skeleton": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "components": [
+      "G1[]",
+      "G1[]",
+      "G2[]",
+      "G1[]"
+     ],
+     "composite_nodes": 5,
+     "direct_check": true
+    },
+    {
+     "skeleton": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "components": [
+      "G1[]",
+      "G1[]",
+      "G2[]",
+      "G1[]"
+     ],
+     "composite_nodes": 5,
+     "direct_check": true
+    },
+    {
+     "skeleton": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "components": [
+      "G1[]",
+      "G1[]",
+      "G2[]",
+      "G1[]"
+     ],
+     "composite_nodes": 5,
+     "direct_check": true
+    },
+    {
+     "skeleton": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "components": [
+      "G1[]",
+      "G2[]",
+      "G1[]",
+      "G1[]"
+     ],
+     "composite_nodes": 5,
+     "direct_check": true
+    },
+    {
+     "skeleton": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "components": [
+      "G1[]",
+      "G1[]",
+      "G2[]",
+      "G1[]"
+     ],
+     "composite_nodes": 5,
+     "direct_check": true
+    },
+    {
+     "skeleton": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "components": [
+      "G1[]",
+      "G1[]",
+      "G2[]",
+      "G1[]"
+     ],
+     "composite_nodes": 5,
+     "direct_check": true
+    },
+    {
+     "skeleton": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "components": [
+      "G1[]",
+      "G1[]",
+      "G1[]",
+      "G2[]"
+     ],
+     "composite_nodes": 5,
+     "direct_check": true
+    }
+   ]
+  }
+ },
+ "runtime_s": 40.4,
+ "software": {
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "sympy": "1.14.0"
+ },
+ "seeds": "random.Random(1),(2),(3),(100..104)",
+ "all_pass": true
 }

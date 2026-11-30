@@ -24,6 +24,8 @@ lean/
 `NeuroConjectures/CTLNDirectionalCycles.lean` proves the pair inequality and
 the three-component core of
 [results/ctln-directional-cycles/](../results/ctln-directional-cycles/).
+`NeuroConjectures/CTLNCompositeSkeleton.lean` proves the counterexample of
+[results/ctln-composite-skeleton/](../results/ctln-composite-skeleton/).
 `NeuroConjectures/QuadraticThreshold.lean` proves the circuit-size bound, the
 parity case and the face-fraction step of
 [results/quadratic-threshold-count/](../results/quadratic-threshold-count/).

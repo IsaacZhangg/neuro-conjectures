@@ -11,8 +11,8 @@ prove, what they assume and where they differ from the source's statement.
 `scripts/check_catalogue.py` checks that the file exists and links Lean files
 that are present, and the Lean workflow builds them and audits their axioms.
 
-As of 2026-11-30 twelve results have a Lean formalization: proper sources
-in threshold-linear networks (✅), FiveFac127 is open convex (✅), strict
+As of 2026-11-30 thirteen results have a Lean formalization: proper sources
+in threshold-linear networks (✅), composite CTLN skeletons (🟢), FiveFac127 is open convex (✅), strict
 saddles of the predictive coding energy (🟡), the cap process (🟡), gluing
 fixed points around directional cycles (🟡), the quadratic threshold count
 (🟡), the seven-neuron codes (🟡), feedback alignment (🟡), the
@@ -233,5 +233,12 @@ Work in progress. No Lean formalization yet.
 
 ## Composite CTLN graphs with a permitted skeleton
 
-Work in progress. No Lean formalization yet.
+🟢 Lean-verified counterexample. Module
+[CTLNCompositeSkeleton](../lean/NeuroConjectures/CTLNCompositeSkeleton.lean)
+proves, for every legal θ, δ, ε, that the 4-vertex skeleton and its
+components are permitted and the 5-node composite graph is not
+(`NeuroConjectures.CTLNCompositeSkeleton.counterexample`). Nondegeneracy, the
+reduction lemma, the threshold, the N ≤ 3 theorem and the 4-vertex census
+rest on exact computer checks in check.py. Details in
+[FORMALIZATION.md](../results/ctln-composite-skeleton/FORMALIZATION.md).
 [Result](../results/ctln-composite-skeleton/)

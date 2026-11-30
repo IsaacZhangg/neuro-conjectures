@@ -1,5 +1,19 @@
 # History
 
+## 2026-11-30: Composite CTLN graphs with a permitted skeleton disproved
+
+[results/ctln-composite-skeleton/](results/ctln-composite-skeleton/) moves
+from Open to Disproved and from ⬜ to 🟢, and from rank 15 to rank 7. A
+5-node composite graph has a permitted 4-vertex skeleton and permitted
+components but is not permitted, for every legal θ, δ, ε, which disproves the
+backward direction of Curto, Geneson and Morrison Conjecture 5.8. Lean module
+CTLNCompositeSkeleton proves the counterexample; nondegeneracy is checked
+exactly in check.py. The folder also proves an exact reduction to the
+skeleton, the threshold for this skeleton, and the conjecture for skeletons on
+at most 3 vertices, and records a census of 4-vertex skeletons. With five
+results now at rank 7, ranks 11 and 15 become 12 and 16. Target 92's
+Result line is updated.
+
 ## 2026-11-30: Composite CTLN graphs with a permitted skeleton (work in progress)
 
 New folder [results/ctln-composite-skeleton/](results/ctln-composite-skeleton/),
