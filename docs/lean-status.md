@@ -83,7 +83,15 @@ realization exists in ℝ² is a written proof only. Scope and differences in
 
 ## Gluing fixed points around directional cycles
 
-Work in progress. No Lean formalization yet.
+🟡 Partially Lean-verified. Module
+[CTLNDirectionalCycles](../lean/NeuroConjectures/CTLNDirectionalCycles.lean)
+proves the pair inequality of Lemma 2 and the three-component case of the
+final step: the 3 × 3 cycle system with 0 < α_i < r_i < γ_i has exactly one
+solution, and it is positive
+(`NeuroConjectures.CTLNDirectionalCycles.cycle3_exists`, `cycle3_unique`).
+The reduction to the components, the cyclic lemma for N ≥ 4 and the
+directionality step stay in the written proof. Details in
+[FORMALIZATION.md](../results/ctln-directional-cycles/FORMALIZATION.md).
 [Result](../results/ctln-directional-cycles/)
 
 ## Cap process convergence in two or more dimensions

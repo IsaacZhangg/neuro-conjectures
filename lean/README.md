@@ -21,6 +21,9 @@ lean/
 [results/fivefac127-convex/](../results/fivefac127-convex/).
 `NeuroConjectures/CapEnergy.lean` proves the no-cycle theorem (finite form) of
 [results/cap-process-convergence/](../results/cap-process-convergence/).
+`NeuroConjectures/CTLNDirectionalCycles.lean` proves the pair inequality and
+the three-component core of
+[results/ctln-directional-cycles/](../results/ctln-directional-cycles/).
 `NeuroConjectures/Basic.lean` states no result; it only checks that the
 toolchain and Mathlib build.
 

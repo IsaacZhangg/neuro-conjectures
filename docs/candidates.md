@@ -414,7 +414,7 @@ results/tree-committee-k3/).
 - **Lean.** Moderate statement and a good finite counterexample target: a directed adjacency relation, Finsets, real matrices, determinants, and coordinatewise max. No ODE solver or limiting probability is needed.
 - **Area.** Attractor and associative memory
 - **Data.** None needed; this is a mathematical statement.
-- **Result.** Work in progress since 2026-11-30: [results/ctln-directional-cycles/](../results/ctln-directional-cycles/).
+- **Result.** Proved on 2026-11-30, for nondegenerate parameters: [results/ctln-directional-cycles/](../results/ctln-directional-cycles/).
 
 ## 27. Four-state inhibitory pulse coupling on every finite square grid
 

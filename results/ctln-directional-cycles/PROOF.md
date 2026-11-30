@@ -18,8 +18,8 @@ W_ij = -1 + ε if j → i and W_ij = -1 - δ otherwise, with θ > 0, δ > 0 and
 - m = h - κ = 1 - ε > 0.
 
 For S ⊆ [n], W_S is the principal submatrix. We assume the nondegeneracy
-condition of the source (Section 2 of arXiv:2107.10244, after Curto,
-Geneson and Morrison 2019): for every nonempty S, det(I - W_S) ≠ 0, and for
+condition of Curto, Geneson and Morrison 2019 (arXiv:1804.00794,
+Definition 2.3), which the source also assumes: for every nonempty S, det(I - W_S) ≠ 0, and for
 every k ∈ S the matrix obtained from I - W_S by replacing column k with θ1
 has nonzero determinant. Under this condition:
 
@@ -50,7 +50,10 @@ N × N matrix A by
 Let σ = σ_1 ∪ ... ∪ σ_N. Then:
 
 1. I - W_σ is invertible if and only if A is invertible.
-2. σ ∈ FP(G) if and only if the solution u of Au = θ1 is positive.
+2. σ ∈ FP(G) if and only if the solution u of Au = θ1 is positive. (By
+   part 1 and nondegeneracy, A is invertible, so the solution is unique. The
+   direction "u > 0 implies σ ∈ FP(G)", the only one Theorem 2 uses, holds
+   for any solution u of Au = θ1.)
 
 *Proof.* For k ∈ τ_i and j ∈ σ_l with l ≠ i, simple embedding gives
 W_kj = -(h - κ·[j ⇒ τ_i]), which does not depend on k. Write g_il(j) for
@@ -197,8 +200,9 @@ The fixed points form an affine subspace of ℝ².
 - *Existence.* Φ is an affine map of the compact convex set Q_1 into
   itself. So it has a fixed point (Brouwer's theorem, or for an affine map,
   any limit point of the averages (1/n) Σ_{k<n} Φ^k(P_0)).
-- *Uniqueness.* Suppose there are two fixed points. Then a whole line L of
-  fixed points meets Q_1, and L ∩ Q_1 is a segment whose endpoints lie on
+- *Uniqueness.* The fixed points of the affine map Φ form an affine
+  subspace containing the fixed point P* ∈ Q_1 found above. Suppose it is not
+  a single point. Then it contains a line L through P*, and L ∩ Q_1 is a segment whose endpoints lie on
   the boundary of Q_1. These endpoints are fixed, so they lie in
   Φ(Q_1) ⊆ int Q_1, a contradiction.
 
@@ -248,7 +252,12 @@ nondegenerate legal parameters. Then σ ∈ FP(G) if and only if
 
 *Proof.* The forward direction is Theorem 1.5 of the source. For the
 converse, take σ_i ∈ FP(G|τ_i) and σ = ∪ σ_i. By Definition 2.9 there are no
-edges between nonadjacent components, and N ≥ 3. Each
+edges between nonadjacent components. We may take N ≥ 3. For N = 1 the claim
+is empty (σ ∩ τ_1 = σ and G|τ_1 = G). For N = 2, G = G|τ_1 ∪ τ_2 would be
+directional both from τ_1 to τ_2 and from τ_2 to τ_1, so every nonempty
+support, which meets τ_1 or τ_2, would fail to be in FP(G). But FP(G) is
+nonempty for nondegenerate parameters, since |FP(G)| is odd (Curto, Geneson
+and Morrison 2019, Theorem 2.6). So N = 2 cannot occur. Each
 G|τ_i ∪ τ_{i+1} is directional with direction τ_i → τ_{i+1}. So every subset
 S ⊆ τ_i ∪ τ_{i+1} meeting τ_i contains a node j ∈ S ∩ τ_i that is graphically
 dominated with respect to S (Definition 2.3 of the source). By the graphical
@@ -264,7 +273,8 @@ and σ_i ∪ σ_{i+1} meet τ_i, so (H_i) holds. Theorem 2 gives σ ∈ FP(G). �
    their fixed points still all lie in the second component.
 2. The quantitative form: the glued fixed point has component masses
    u_i = θ y_i/(h Σ y - 1), with y from Lemma 3.
-3. The hypothesis of no edges between nonadjacent components is needed for
-   Lemma 3. With such edges, Bm gains entries away from the three diagonals.
+3. The hypothesis of no edges between nonadjacent components is used in
+   Lemma 3, but nothing here shows that it is needed for the result. With
+   such edges, Bm gains entries away from the three diagonals.
 4. Proposition 1.7 of the source (every component with a unique fixed point)
    is the special case where each FP(G|τ_i) has one element.

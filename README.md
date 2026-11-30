@@ -34,13 +34,13 @@ medical advice.
 | **2.** [SCS random network: silent state globally stable for g < 1/√2](results/scs-global-stability/) | Theorem | ⬜ |
 | **2.** [Rigorous Hopfield energy-barrier bound, α ≥ 0.1295 for ±1 patterns](results/hopfield-rigorous-bound/) | Theorem | ⬜ |
 | **2.** [Total Hurwitzness does not force global exponential stability (Nozari–Cortés Conjecture IV.10 disproved)](results/total-hurwitz-ges/) | Theorem | ⬜ |
-| **6.** [Strict-saddle conjecture for predictive coding energy is false (explicit non-strict saddle)](results/pc-strict-saddles/) | Theorem | 🟡 |
-| **6.** [Tree committee machine, K = 3: capacity at least 1.55 (new proved lower bound)](results/tree-committee-k3/) | Theorem | ⬜ |
-| **8.** [Six-neuron code FiveFac127 is open convex, with minimal dimension 3](results/fivefac127-convex/) | Theorem | ✅ |
-| **8.** [Neuropeptide links and C. elegans signal propagation](results/celegans-neuropeptides/) | Empirical claim | ⬜ |
-| **10.** [Gluing fixed points around directional cycles (Parmelee et al. Conjecture 1.6, work in progress)](results/ctln-directional-cycles/) | Theorem | ⬜ |
-| **10.** [Cap process of the assembly calculus in two or more dimensions: no cycles, balls are the only fixed points, convergence near a ball](results/cap-process-convergence/) | Theorem | 🟡 |
-| **10.** [Dichotomies of a quadratic threshold neuron (Baldi–Vershynin Conjecture 8.2 at degree two, work in progress)](results/quadratic-threshold-count/) | Theorem | ⬜ |
+| **2.** [Every union of local fixed points glues around a directional cycle (Parmelee et al. Conjecture 1.6 proved)](results/ctln-directional-cycles/) | Theorem | 🟡 |
+| **7.** [Strict-saddle conjecture for predictive coding energy is false (explicit non-strict saddle)](results/pc-strict-saddles/) | Theorem | 🟡 |
+| **7.** [Tree committee machine, K = 3: capacity at least 1.55 (new proved lower bound)](results/tree-committee-k3/) | Theorem | ⬜ |
+| **9.** [Six-neuron code FiveFac127 is open convex, with minimal dimension 3](results/fivefac127-convex/) | Theorem | ✅ |
+| **9.** [Neuropeptide links and C. elegans signal propagation](results/celegans-neuropeptides/) | Empirical claim | ⬜ |
+| **11.** [Cap process of the assembly calculus in two or more dimensions: no cycles, balls are the only fixed points, convergence near a ball](results/cap-process-convergence/) | Theorem | 🟡 |
+| **11.** [Dichotomies of a quadratic threshold neuron (Baldi–Vershynin Conjecture 8.2 at degree two, work in progress)](results/quadratic-threshold-count/) | Theorem | ⬜ |
 
 Numbers are approximate editorial importance ranks, based on how central the
 question is, how much of it the result settles and what follows from it, not on

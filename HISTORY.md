@@ -1,5 +1,19 @@
 # History
 
+## 2026-11-30: Gluing fixed points around directional cycles (new result, Proved)
+
+[results/ctln-directional-cycles/](results/ctln-directional-cycles/), from
+target 26 in docs/candidates.md, moves from work in progress to Proved,
+verification 🟡. Conjecture 1.6 of Parmelee, Londoño Álvarez, Curto and
+Morrison holds for nondegenerate parameters: in a simply-embedded directional
+cycle, every union of local fixed point supports, one per component, is a
+fixed point support of the whole network. The proof also gives a
+generalization to cycles whose adjacent pairs satisfy two non-fixed-point
+conditions. Lean module CTLNDirectionalCycles proves the pair inequality and
+the three-component core. Ranked 2 in the README Results table; the rows
+below move from 6, 8 and 10 to 7, 9 and 11. Target 26's Result line now says
+Proved; its wording is unchanged.
+
 ## 2026-11-30: Cap process convergence in two or more dimensions (new result, Partial)
 
 [results/cap-process-convergence/](results/cap-process-convergence/), from
