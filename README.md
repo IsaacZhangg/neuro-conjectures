@@ -42,6 +42,7 @@ medical advice.
 | **9.** [Convexity of four-maximal neural codes: a non-minimal L25 family classified (Jeffs' conjecture)](results/four-maximal-convexity/) | Theorem | ⬜ |
 | **12.** [Cap process of the assembly calculus in two or more dimensions: no cycles, balls are the only fixed points, convergence near a ball](results/cap-process-convergence/) | Theorem | 🟡 |
 | **12.** [Dichotomies of a quadratic threshold neuron (Baldi–Vershynin Conjecture 8.2 at degree two, work in progress)](results/quadratic-threshold-count/) | Theorem | ⬜ |
+| **12.** [Feedback alignment converges in wide deep ReLU networks (Lillicrap et al. 2016, work in progress)](results/feedback-alignment-deep/) | Theorem | ⬜ |
 
 Numbers are approximate editorial importance ranks, based on how central the
 question is, how much of it the result settles and what follows from it, not on

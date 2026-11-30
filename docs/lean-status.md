@@ -117,6 +117,11 @@ and the torus proposition stay in the written proof. Details in
 Work in progress. No Lean formalization yet.
 [Result](../results/quadratic-threshold-count/)
 
+## Feedback alignment in wide deep ReLU networks
+
+Work in progress. No Lean formalization yet.
+[Result](../results/feedback-alignment-deep/)
+
 ## Neuropeptide links and C. elegans signal propagation
 
 Empirical claim; not a Lean target. [Result](../results/celegans-neuropeptides/)

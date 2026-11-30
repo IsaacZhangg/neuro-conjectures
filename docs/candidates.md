@@ -215,6 +215,7 @@ results/tree-committee-k3/).
 - **Test.** a proof that feedback alignment drives training loss to zero for ReLU networks with three or more layers under stated width conditions, or an explicit counterexample or proof of failure in that regime.
 - **Lean.** Statable, but needs ODE, PDE or measure machinery that Mathlib only partly has (first-pass reading).
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Work in progress since 2026-11-30: [results/feedback-alignment-deep/](../results/feedback-alignment-deep/).
 
 ## 11. Rigorous existence of the balanced state
 

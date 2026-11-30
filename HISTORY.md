@@ -1,5 +1,14 @@
 # History
 
+## 2026-11-30: Feedback alignment in wide deep ReLU networks (work in progress)
+
+New folder [results/feedback-alignment-deep/](results/feedback-alignment-deep/),
+from target 10 in docs/candidates.md. Status Open, verification ⬜. The
+novelty check finds no finite-width convergence proof of feedback alignment
+for ReLU networks with three or more layers (proofs exist for two-layer and
+deep linear networks). Ranked 12 in the README Results table as work in
+progress. Target 10 gains a Result line; its wording is unchanged.
+
 ## 2026-11-30: Convexity of four-maximal neural codes: a non-minimal L25 family classified (new result)
 
 New folder [results/four-maximal-convexity/](results/four-maximal-convexity/),
