@@ -1,5 +1,14 @@
 # History
 
+## 2026-11-30: Diagonal Lyapunov stability with unequal leak rates (work in progress)
+
+New folder [results/diagonal-lyapunov-leaks/](results/diagonal-lyapunov-leaks/),
+from target 38 in docs/candidates.md (Betteti et al., Conjecture 1). Status
+Open, verification ⬜. The novelty check finds the conjecture still open: it
+is proved when D and W commute (so for D ∝ I), and only limiting systems are
+treated for general D. Ranked 12 in the README Results table as work in
+progress. Target 38 gains a Result line; its wording is unchanged.
+
 ## 2026-11-30: Feedback alignment in wide deep ReLU networks (work in progress)
 
 New folder [results/feedback-alignment-deep/](results/feedback-alignment-deep/),
