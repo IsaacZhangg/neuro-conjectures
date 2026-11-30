@@ -1,9 +1,9 @@
 import Mathlib
 
 /-!
-# Feedback alignment in wide deep ReLU networks: the deterministic core
+# Feedback alignment in wide deep ReLU networks: deterministic steps
 
-This module checks the deterministic steps of the proof in
+This module checks some deterministic steps of the proof in
 `results/feedback-alignment-deep/PROOF.md`. In that proof the training error
 `e(t) ∈ ℝⁿ` of feedback alignment obeys `ė = −(G(t) + H(t)) e`, where `G(t)`
 is the Gram matrix of the last hidden layer and `H(t)` collects the
@@ -19,12 +19,17 @@ turn those bounds into the conclusions:
 * `frozen_error_lower` and `frozen_loss_lower` (the core of Theorem B): with
   the readout frozen, `ė = −H e`, and `‖H‖ ≤ ε` gives
   `‖e(t)‖² ≥ exp(−2 ε t) ‖e(0)‖² ≥ (1 − 2 ε t) ‖e(0)‖²`;
-* `flip_le` and `flip_count` (Lemma 5): a ReLU unit whose preactivation
-  changes sign has `|h(0)| ≤ |Δh|`, and the number of such units is at most
+* `no_flip` and `flip_count` (Lemma 5): if `|Δh| < |h(0)|` then `h(0) + Δh`
+  is nonzero with the sign of `h(0)`, so the ReLU pattern can change only at
+  units with `|h_k(0)| ≤ |Δh_k|`, and these number at most
   `#{k : |h_k(0)| ≤ τ} + ‖Δh‖² / τ²`.
 
 The space `F` is any real inner product space (for the proof, `ℝⁿ`), and
-`G`, `H` are continuous linear maps that may depend on time.
+`G`, `H` are continuous linear maps that may depend on time. The trajectory
+`e` is assumed differentiable at every `t ≥ 0`. In PROOF.md it is only
+absolutely continuous, with the error equation holding for almost every `t`,
+so these lemmas check the inequality chain of the proof for smooth
+trajectories; the step to absolutely continuous ones is not formalized.
 -/
 
 open scoped RealInnerProductSpace
@@ -129,8 +134,8 @@ theorem norm_sq_lower {e e' : ℝ → F} {κ : ℝ}
 
 /-- **Convergence step of Theorem A.** Along `ė = −(G(t) + H(t)) e`, if every
 `G(t)` is coercive with constant `λ` and every `‖H(t)‖ ≤ ε`, then
-`‖e(t)‖² ≤ exp(−2(λ − ε) t) ‖e(0)‖²`. In PROOF.md, λ is `5λ/8` and ε is
-`λ/8` for the λ there, which gives `ℓ(t) ≤ e^(−λt) ℓ(0)`. -/
+`‖e(t)‖² ≤ exp(−2(λ − ε) t) ‖e(0)‖²`. In PROOF.md, λ is `3λ/4` and ε is
+`λ/8` for the λ there, which gives `ℓ(t) ≤ e^(−5λt/4) ℓ(0) ≤ e^(−λt) ℓ(0)`. -/
 theorem error_decay (G H : ℝ → F →L[ℝ] F) {e : ℝ → F} {lam ε : ℝ}
     (he : ∀ t, 0 ≤ t → HasDerivAt e (-((G t + H t) (e t))) t)
     (hG : ∀ t, 0 ≤ t → ∀ x, lam * ‖x‖ ^ 2 ≤ ⟪x, G t x⟫)
@@ -166,14 +171,23 @@ theorem frozen_loss_lower (H : ℝ → F →L[ℝ] F) {e : ℝ → F} {ε : ℝ}
   have hsq := sq_nonneg ‖e 0‖
   nlinarith [mul_le_mul_of_nonneg_right hexp hsq]
 
-/-- A preactivation that changes sign moves by at least its initial size. -/
-theorem flip_le {h d : ℝ} (hf : (0 < h ∧ h + d ≤ 0) ∨ (h ≤ 0 ∧ 0 < h + d)) :
-    |h| ≤ |d| := by
-  rcases hf with ⟨h1, h2⟩ | ⟨h1, h2⟩
-  · rw [abs_of_pos h1]
-    exact le_trans (by linarith) (neg_le_abs d)
-  · rw [abs_of_nonpos h1]
-    exact le_trans (by linarith) (le_abs_self d)
+/-- A perturbation smaller than the preactivation keeps it nonzero and keeps
+its sign, so the ReLU pattern (every admissible value of `σ′`) is unchanged. -/
+theorem no_flip {h d : ℝ} (hd : |d| < |h|) :
+    (0 < h ∧ 0 < h + d) ∨ (h < 0 ∧ h + d < 0) := by
+  rcases lt_trichotomy h 0 with h1 | h1 | h1
+  · right
+    refine ⟨h1, ?_⟩
+    rw [abs_of_neg h1] at hd
+    have := le_abs_self d
+    linarith
+  · rw [h1, abs_zero] at hd
+    exact absurd hd (not_lt.mpr (abs_nonneg d))
+  · left
+    refine ⟨h1, ?_⟩
+    rw [abs_of_pos h1] at hd
+    have := neg_abs_le d
+    linarith
 
 /-- **Counting step of Lemma 5.** The units with `|h_k| ≤ |Δ_k|` number at
 most `#{k : |h_k| ≤ τ} + ‖Δ‖² / τ²`, for every `τ > 0`. -/
