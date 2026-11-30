@@ -1,5 +1,22 @@
 # History
 
+## 2026-11-30: Feedback alignment in wide deep ReLU networks (new result, Partial)
+
+[results/feedback-alignment-deep/](results/feedback-alignment-deep/) moves
+from Open to Partial, verification ⬜ to 🟡. Theorem A: in the NTK
+parametrization, at width C^L n¹¹ Λ⁴ λ₀⁻³ λ⁻⁸, FA gradient flow drives the
+training loss to zero at rate λ_min(K^(L)), following readout-only kernel
+regression up to O(m^(−1/6)). Theorem B: with the readout frozen, the error
+moves by at most γ/2 of its size up to time T at width polynomial in T and
+1/γ. New Lean module FeedbackAlignment (error-decay and frozen-readout
+inequalities, sign-flip counting; axiom audit passed). check.py runs widths
+256 to 4096 with four initializations each. An independent agent review
+found no error in the theorems; its findings (status, Theorem B numerics on
+one seed, a kernel-flow check that did not involve FA, smooth-trajectory
+scope of the Lean lemmas, wording) are fixed and recorded in REVIEW.md.
+README rank stays 13. Target 10's Result line is updated; its wording is
+unchanged.
+
 ## 2026-11-30: Fixed-activity Willshaw memory, one-step erasure threshold (work in progress)
 
 New folder [results/willshaw-fixed-weight-erasure/](results/willshaw-fixed-weight-erasure/),

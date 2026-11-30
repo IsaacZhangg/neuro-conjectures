@@ -3,15 +3,19 @@
 Feedback alignment (FA) on wide deep ReLU networks in the neural tangent
 kernel (NTK) parametrization, trained by FA gradient flow on squared loss.
 
-- **Theorem A** (convergence). For any depth, at polynomial width, FA drives
-  the training loss to zero at exponential rate λ = λ_min(K^(L)), and the
+- **Theorem A** (convergence). For each fixed depth L, at width polynomial
+  in n, 1/λ and 1/λ₀ (with a factor C^L, so exponential in L), FA drives the
+  training loss to zero at exponential rate λ = λ_min(K^(L)), and the
   training error follows the readout-only kernel flow ė = −K^(L) e up to
-  O(m^(−1/6)) (logarithms and data constants aside).
+  O(m^(−1/6)) (logarithms and data constants aside). λ itself shrinks as L
+  grows, because ReLU NNGP correlations tend to 1 with depth.
 - **Theorem B** (the hidden layers do nothing). If the readout layer is
-  frozen and FA trains only the hidden layers, the training loss stays within
-  a factor 1 − γ of its initial value for all times up to T, once the width
-  is polynomially large in T and 1/γ. Backpropagation with the same frozen
-  readout drives the loss to zero, so in this regime FA reaches zero loss
+  frozen and FA trains only the hidden layers, the training error moves by
+  at most γ/2 times its initial size for all times up to T, so the loss
+  stays between (1 − γ) and (1 + γ)² times its initial value, once the width
+  is polynomially large in T and 1/γ. Backpropagation with a frozen readout
+  is known to reach zero loss in wide networks (a cited contrast, under
+  somewhat different hypotheses), so in this regime FA reaches zero loss
   only through the readout layer.
 
 Theorem B makes rigorous, at finite width, the lazy-limit picture of Bordelon
@@ -127,7 +131,8 @@ such that for δ ∈ (0, 1) and
     m ≥ C^L n¹¹ Λ⁴ λ₀^(−3) λ^(−8),
 
 with probability at least 1 − δ over the initialization (forward and
-feedback weights), every FA trajectory exists for all t ≥ 0 and
+feedback weights), every maximal FA trajectory (solutions of the
+differential inclusion need not be unique) is defined on [0, ∞) and
 
 1. ℓ(t) ≤ e^(−λt) ℓ(0) for all t ≥ 0, so the training loss goes to zero;
 2. max_l ‖W_l(t) − W_l(0)‖_F and ‖v(t) − v(0)‖ stay below
@@ -145,16 +150,21 @@ W₁, ..., W_L; only λ₀ > 0 is assumed. For T ≥ 1, γ ∈ (0, 1], δ ∈ (0
 
     m ≥ C^L n¹¹ Λ⁴ T⁸ λ₀^(−3) γ^(−6),
 
-with probability at least 1 − δ, every such trajectory satisfies
-ℓ(t) ≥ (1 − γ) ℓ(0) for all t ∈ [0, T].
+with probability at least 1 − δ, every maximal such trajectory is defined
+on [0, T] and satisfies ‖e(t) − e(0)‖ ≤ (γ/2)‖e(0)‖, hence
+(1 − γ) ℓ(0) ≤ ℓ(t) ≤ (1 + γ)² ℓ(0), for all t ∈ [0, T].
 
 So for every fixed T the frozen-readout FA loss at time T tends to ℓ(0) as
 m → ∞; the time over which nothing happens grows like m^(1/8) up to
-logarithms. In contrast, backpropagation with a frozen readout is gradient
-flow on the hidden layers, and in the same wide regime it drives the loss to
-zero at a rate set by the hidden-layer NTK (Allen-Zhu, Li and Song, ICML 2019,
-prove this for deep ReLU networks with a fixed output layer; Du, Lee, Li, Wang
-and Zhai, ICML 2019, for smooth activations); check.py shows both behaviours
+logarithms. Theorem B gives no limit as t → ∞ at fixed m, so it does not
+show that frozen-readout FA fails forever. In contrast, backpropagation with
+a frozen readout is gradient flow on the hidden layers, and in wide networks
+it drives the loss to zero at a rate set by the hidden-layer NTK. This
+contrast is cited, not proved here, and the cited results use somewhat
+different hypotheses: Allen-Zhu, Li and Song (ICML 2019) treat gradient
+descent on deep ReLU networks with a fixed output layer, a different scaling
+and a data-separation assumption in place of λ₀ > 0; Du, Lee, Li, Wang and
+Zhai (ICML 2019) need smooth activations. check.py shows both behaviours
 numerically.
 
 ## 3. The error equation
@@ -350,9 +360,16 @@ if that time were at most T, the solution would stay bounded before it and
 could be continued.) So T = ∞, the trajectory exists for all time, and
 parts 1 and 2 hold.
 
-*Part 3.* Let E(t) = G(t) + H(t) − K^(L), so ‖E(t)‖ ≤ λ/8 + λ/8 + λ/8 and,
-more precisely, ‖E(t)‖ ≤ ε_m by the three bounds above (the binding term is
-the one displayed, the others are smaller at this width). By Duhamel's
+*Part 3.* Let E(t) = G(t) + H(t) − K^(L), so
+‖E(t)‖ ≤ ‖G(0) − K^(L)‖ + ‖G(t) − G(0)‖ + ‖H(t)‖. Term by term: the first
+two are at most C^L n² √Λ / (λ √m) (Lemma 2 and the bound on G(t) − G(0)
+through R*/√m), and the third is at most the displayed binding term
+C^L n^(11/6) Λ^(2/3) λ^(−1/3) λ₀^(−1/2) m^(−1/6) plus terms of order
+m^(−1/4). The first two are below that binding term once
+m ≥ C^L n^(1/2) λ^(−2), which the stated width implies, so ‖E(t)‖ ≤ ε_m
+after enlarging C. With the constants exactly as written above the three
+pieces sum to at most 3λ/8; the statement ε_m ≤ λ/4 also only needs a
+larger C in the width condition. By Duhamel's
 formula for ė = −K^(L) e − E e (valid for absolutely continuous e),
 
     e(t) − e^(−K t) e(0) = −∫₀^t e^(−K(t−s)) E(s) e(s) ds,
@@ -375,7 +392,13 @@ Let T′ = inf{t ≤ T : R(t) ≥ R_T or ‖e(t)‖ ≥ 2‖e(0)‖}. On [0, T�
 R(t) ≤ ∫₀^t C₁^L √n 2‖e(0)‖ ds ≤ 6 C₁^L n √Λ t < R_T for t < T. By
 continuity neither condition is reached by time T, so the bounds hold on
 [0, T]. There, ‖e(t) − e(0)‖ ≤ ∫₀^t ‖H‖ ‖e‖ ≤ 2hT‖e(0)‖ ≤ (γ/2)‖e(0)‖, so
-ℓ(t) ≥ (1 − γ/2)² ℓ(0) ≥ (1 − γ) ℓ(0). ∎
+(1 − γ) ℓ(0) ≤ (1 − γ/2)² ℓ(0) ≤ ℓ(t) ≤ (1 + γ/2)² ℓ(0) ≤ (1 + γ)² ℓ(0).
+
+*Existence on [0, T].* The same continuation argument as for Theorem A
+applies: while R(t) < R_T and ‖e(t)‖ < 2‖e(0)‖ the right-hand side of the
+inclusion is bounded, so a maximal solution cannot end before reaching one
+of these thresholds, and the argument above shows neither is reached by
+time T. ∎
 
 ## 8. Remarks
 
@@ -384,18 +407,23 @@ continuity neither condition is reached by time T, so the bounds hold on
    backpropagation is known to reach zero training loss. They say nothing
    about the mean-field or μP parametrizations, where the hidden layers move
    by order one, about standard parametrization with a learning rate tuned to
-   width, or about narrow networks. The width exponents are not optimized.
+   width, about finite-step gradient descent, about narrow networks, or about
+   frozen-readout FA beyond times of order m^(1/8). The width exponents are
+   not optimized.
 2. **Rate.** FA converges at rate λ_min(K^(L)); backpropagation in the same
    regime converges at rate λ_min of the NTK, which is K^(L) plus the
-   hidden-layer kernels and so at least as large. On the training set the two
-   trajectories differ by order one in general (Theorem A part 3).
+   hidden-layer kernels and so at least as large. Heuristically, the two
+   trajectories on the training set then differ by order one, since FA
+   follows the readout-only kernel flow (Theorem A part 3) and BP follows the
+   NTK flow; this is not proved here, but check.py shows it numerically.
 3. **Which layers are trained.** Theorem A's proof uses only that the readout
    is trained: if FA trains the readout and any subset of hidden layers, the
    same conclusion holds (drop the untrained layers' terms from H and from
    the parameter speed). Theorem B shows the readout cannot be dropped.
-4. **Where randomness of the feedback enters.** The only place the FA
-   feedback weights matter is Lemma 3 (2): at initialization the true and FA
-   backward signals are built from independent Gaussian vectors v(0) and b,
-   so their inner products are of order m^(−1/2). If b were correlated with
+4. **Where randomness of the feedback enters.** The FA feedback weights
+   matter in Lemma 3 (2) and (3): at initialization the true and FA backward
+   signals are built from independent Gaussian vectors v(0) and b, so their
+   inner products are of order m^(−1/2) (part 2), and the sup-norm bound on
+   g̃ uses that B_(l+1) is independent of the forward weights (part 3). If b were correlated with
    v(0) (feedback partly aligned at the start), H would not vanish and the
    hidden layers would contribute; that case is not treated here.

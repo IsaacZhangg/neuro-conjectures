@@ -30,6 +30,9 @@ parity case and the face-fraction step of
 `NeuroConjectures/SevenNeuronCodes.lean` proves the closed-convexity half,
 the restriction step and the collapse certificates of
 [results/seven-neuron-codes/](../results/seven-neuron-codes/).
+`NeuroConjectures/FeedbackAlignment.lean` proves the error-decay,
+frozen-readout and sign-flip steps of
+[results/feedback-alignment-deep/](../results/feedback-alignment-deep/).
 `NeuroConjectures/Basic.lean` states no result; it only checks that the
 toolchain and Mathlib build.
 

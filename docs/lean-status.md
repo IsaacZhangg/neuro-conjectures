@@ -143,7 +143,15 @@ computer checks. Details in
 
 ## Feedback alignment in wide deep ReLU networks
 
-Work in progress. No Lean formalization yet.
+🟡 Partially Lean-verified. Module
+[FeedbackAlignment](../lean/NeuroConjectures/FeedbackAlignment.lean) proves
+the error-decay inequality of Theorem A (ė = −(G + H)e with G coercive and
+‖H‖ ≤ ε gives ‖e(t)‖² ≤ e^(−2(λ − ε)t)‖e(0)‖²), the frozen-readout
+inequality of Theorem B (‖e(t)‖² ≥ (1 − 2εt)‖e(0)‖²) and the sign-flip
+counting step of Lemma 5, for trajectories differentiable at every time; the
+FA flow itself is only absolutely continuous, and the random-matrix lemmas
+stay in the written proof. Scope in
+[FORMALIZATION.md](../results/feedback-alignment-deep/FORMALIZATION.md).
 [Result](../results/feedback-alignment-deep/)
 
 ## Diagonal Lyapunov stability with unequal leak rates
