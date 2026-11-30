@@ -1,5 +1,21 @@
 # History
 
+## 2026-11-30: Dichotomies of a quadratic threshold neuron (new result, Partial)
+
+[results/quadratic-threshold-count/](results/quadratic-threshold-count/),
+from target 52 in docs/candidates.md (Baldi–Vershynin Conjecture 8.2 at
+degree two), moves from work in progress to Partial, verification 🟡. The
+conjecture is not settled. Theorem A shows (1 − ρₙ)(1 − qₙ) ≤ 1 − Tₙ/Qₙ ≤
+1 − qₙ, where qₙ is the number of NBC bases of the degree-two feature matroid
+divided by C(2ⁿ − 1, mₙ − 1), so the conjecture holds iff that ratio tends
+to 1; a singularity bound o(2⁻ⁿ) for random point sets would suffice; every
+circuit has at least 8 points. New exact value T₅ = 1,414,120,376 (ratio
+0.659), from an NBC counter in C. Monte Carlo up to n = 13 fits the
+conjectured rate 1 − Tₙ/Qₙ ∼ n¹⁴/(6144 · 16ⁿ) from generalized 3-cubes.
+Lean module QuadraticThreshold proves the circuit bound, the parity case and
+the face-fraction step. Stays at rank 12 in the README Results table; target
+52's Result line is updated and its wording is unchanged.
+
 ## 2026-11-30: Feedback alignment in wide deep ReLU networks (work in progress)
 
 New folder [results/feedback-alignment-deep/](results/feedback-alignment-deep/),

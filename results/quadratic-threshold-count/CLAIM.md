@@ -10,7 +10,28 @@ lim_{n→∞} Tₙ/Qₙ = 1.
 
 (Wording as in [docs/candidates.md](../../docs/candidates.md), target 52.)
 
-**Statement proved here.** None yet. Work in progress.
+**Statement proved here.** The conjecture is not settled. Proved here, in
+[PROOF.md](PROOF.md):
+
+1. *Reduction (Theorem A).* Let μₙ be the number of NBC bases of the matroid
+   of the vectors φ(x), x ∈ {−1,+1}ⁿ (equivalently |χ(0)| for its
+   characteristic polynomial χ), qₙ = μₙ / C(2ⁿ − 1, mₙ − 1) and
+   ρₙ = (mₙ − 1)/(2ⁿ − mₙ + 1). For n ≥ 5,
+   (1 − ρₙ)(1 − qₙ) ≤ 1 − Tₙ/Qₙ ≤ 1 − qₙ. Hence the conjecture holds if and
+   only if μₙ ∼ C(2ⁿ − 1, mₙ − 1).
+2. *Sufficient condition (Corollary B).* If mₙ distinct uniformly random
+   points of {−1,+1}ⁿ have linearly dependent vectors φ(x) with probability
+   o(2⁻ⁿ), the conjecture holds.
+3. *No small circuits (Lemma C).* Every linear dependency among the φ(x)
+   involves at least 8 points, and the 8 points of every generalized 3-cube
+   form a circuit.
+4. *Exact values (Proposition D, computer-assisted).* T₃ = Q₃ = 254,
+   T₄ = 57,574 (Q₄ = 61,654) and T₅ = 1,414,120,376 (Q₅ = 2³¹).
+
+Monte Carlo estimates of qₙ for 6 ≤ n ≤ 13 ([METHODS.md](METHODS.md)) fit
+the rate 1 − Tₙ/Qₙ ∼ n¹⁴/(6144 · 16ⁿ) predicted by generalized 3-cubes. That
+rate, and with it the conjecture, is stated as a conjecture (PROOF.md,
+Section 6), not proved.
 
 ## Where it comes from
 

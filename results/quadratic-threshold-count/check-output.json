@@ -88,6 +88,6 @@
     }
   },
   "pass": true,
-  "python": "3.13.18",
-  "seconds": 15.3
+  "python": "3.12.3",
+  "seconds": 16.3
 }

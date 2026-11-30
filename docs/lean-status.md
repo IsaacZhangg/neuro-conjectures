@@ -11,10 +11,11 @@ prove, what they assume and where they differ from the source's statement.
 `scripts/check_catalogue.py` checks that the file exists and links Lean files
 that are present, and the Lean workflow builds them and audits their axioms.
 
-As of 2026-11-30 four results have a Lean formalization: proper sources in
+As of 2026-11-30 six results have a Lean formalization: proper sources in
 threshold-linear networks (✅), FiveFac127 is open convex (✅), strict
-saddles of the predictive coding energy (🟡) and the cap process (🟡). Every
-other result is ⬜.
+saddles of the predictive coding energy (🟡), the cap process (🟡), gluing
+fixed points around directional cycles (🟡) and the quadratic threshold count
+(🟡). Every other result is ⬜.
 
 ## All-pattern capacity of dense associative memory, Gaussian patterns
 
@@ -114,7 +115,18 @@ and the torus proposition stay in the written proof. Details in
 
 ## Dichotomies of a quadratic threshold neuron
 
-Work in progress. No Lean formalization yet.
+🟡 Partially Lean-verified. Module
+[QuadraticThreshold](../lean/NeuroConjectures/QuadraticThreshold.lean)
+proves Lemma C (a function on the cube orthogonal to all characters of degree
+below d has at least 2^d nonzero values, so every circuit of the degree-two
+feature matroid has at least 8 points,
+`NeuroConjectures.QuadraticThreshold.circuit_card_ge_eight`), that three-bit
+parity is not a quadratic threshold function
+(`parity_not_quadratic_threshold`), and the face-fraction step behind
+Theorem A (`face_fraction_antitone_step`). The matroid and arrangement steps,
+Theorem A and the exact counts T₄ and T₅ stay in the written proof and the
+computer checks. Details in
+[FORMALIZATION.md](../results/quadratic-threshold-count/FORMALIZATION.md).
 [Result](../results/quadratic-threshold-count/)
 
 ## Feedback alignment in wide deep ReLU networks
