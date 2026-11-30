@@ -1,15 +1,22 @@
-"""Work-in-progress checks for target 26 (Parmelee et al., Conjecture 1.6).
+"""Numerical checks for the directional-cycle gluing theorem (PROOF.md).
 
-The result is open; this script records the search done so far. It
-(1) validates the reduction in METHODS.md: for random simply-embedded
-directional cycles, the fixed point supports of the full graph, found by brute
-force, are exactly the unions predicted by the N x N linear system; and
-(2) runs a random search for a directional cycle in which some union of local
-fixed point supports is not a fixed point support of the whole graph (a
-counterexample to Conjecture 1.6).
+The proof is analytic; this script tests each step numerically.
 
-Exit 0 if the reduction matches brute force everywhere and no counterexample
-is found, 1 otherwise. Writes check-output.json.
+1. Lemma 1 (reduction). On random simply-embedded directional cycles, the
+   fixed point supports of the whole graph, found by brute force, are exactly
+   the unions predicted by the N x N system.
+2. Lemma 2. For every directional pair of blocks with at most 2 nodes each
+   (quick) or 3 nodes each (full), and every local support,
+   alpha_A < r_A and r_B < gamma_B.
+3. Lemma 3. Random cyclic matrices with ordered columns 0 <= p < q < w,
+   N = 3..12, including near-boundary entries: the matrix is invertible and
+   B^{-1} 1 > 0.
+4. Theorem 2. Random simply-embedded cycles that need not be directional: when
+   every (H_i) holds, the union is a fixed point support (brute force). When
+   some (H_i) fails, unions often fail, which shows the hypothesis matters.
+5. Theorem 1. Random search over directional cycles for a counterexample.
+
+Exit 0 if every check passes, 1 otherwise. Writes check-output.json.
 
     python check.py --quick    # under a minute
     python check.py            # several minutes
@@ -239,6 +246,96 @@ def search(eps, delta, trials, seed):
             "with_a_block_of_two_or_more_fixed_points": nontriv, "counterexample": None}
 
 
+
+def pair_table(maxm, eps, delta):
+    """All directional pairs of blocks with at most maxm nodes; returns the
+    smallest values of r_A - alpha_A and gamma_B - r_B over local supports."""
+    h = 1 + delta; kap = eps + delta
+    subs = lambda m: [frozenset(c) for r in range(m + 1) for c in itertools.combinations(range(m), r)]
+    left = [(adj, S) for m in range(1, maxm + 1) for adj in digraphs(m) for S in subs(m)]
+    cache = {}
+    def fps(adj):
+        if adj not in cache:
+            cache[adj] = fp_supports(adj, eps, delta)
+        return cache[adj]
+    npairs = 0; wa = wb = float("inf")
+    for aA, F in left:
+        fA, dA = fps(aA)
+        if dA:
+            continue
+        for aB, Bk in left:
+            fB, dB = fps(aB)
+            if dB or not directional(pair_adj(aA, F, aB, Bk), len(aA)):
+                continue
+            npairs += 1
+            for sig, z in fA.items():
+                sl = sorted(sig); s = z.sum(); e = sum(z[t] for t, u in enumerate(sl) if u in F)
+                wa = min(wa, 1 / s - (h - kap * e / s))
+            for sig, z in fB.items():
+                sl = sorted(sig); s = z.sum(); e = sum(z[t] for t, u in enumerate(sl) if u in Bk)
+                wb = min(wb, (h - kap * e / s) - 1 / s)
+    return {"eps": eps, "delta": delta, "max_block": maxm, "directional_pairs": npairs,
+            "min_r_minus_alpha": wa, "min_gamma_minus_r": wb, "pass": wa > 0 and wb > 0}
+
+
+def lemma3(trials, seed):
+    rng = np.random.default_rng(seed)
+    worst = float("inf"); singular = 0; tested = 0
+    for N in range(3, 13):
+        for _ in range(trials):
+            x = np.sort(rng.beta(0.2, 0.2, size=(N, 3)), axis=1)
+            p, q, w = x[:, 0], x[:, 1], x[:, 2]
+            if rng.random() < 0.3:
+                p = np.where(rng.random(N) < 0.5, 0.0, p)
+            if not (np.all(p < q) and np.all(q < w)):
+                continue
+            B = np.zeros((N, N))
+            for l in range(N):
+                B[l, l] = q[l]; B[(l + 1) % N, l] = w[l]; B[(l - 1) % N, l] = p[l]
+            tested += 1
+            if abs(np.linalg.det(B)) < 1e-14 * np.prod(w):
+                singular += 1
+                continue
+            y = np.linalg.solve(B, np.ones(N))
+            worst = min(worst, y.min() / np.abs(y).max())
+    return {"matrices": tested, "near_singular_skipped": singular,
+            "min_normalized_coordinate": worst, "pass": worst > -1e-9 and singular == 0}
+
+
+def theorem2(eps, delta, trials, seed):
+    rng = random.Random(seed)
+    held = held_fail = notheld = notheld_fail = 0
+    for _ in range(trials):
+        N = rng.choice((3, 4, 5))
+        blocks = [rand_block(rng.randint(1, 3), rng.random(), rng.random(), rng.random(), rng) for _ in range(N)]
+        fps = [fp_supports(b[0], eps, delta) for b in blocks]
+        if any(d for _, d in fps):
+            continue
+        adj, off = cycle_adj(blocks)
+        full, d = fp_supports(adj, eps, delta)
+        if d:
+            continue
+        pairfp = []
+        for i in range(N):
+            A, B = blocks[i], blocks[(i + 1) % N]
+            pf, dd = fp_supports(pair_adj(A[0], A[1], B[0], B[2]), eps, delta)
+            if dd:
+                break
+            pairfp.append(set(pf))
+        else:
+            for ch in itertools.product(*[list(f.keys()) for f, _ in fps]):
+                H = all(frozenset(ch[i]) not in pairfp[i] and
+                        frozenset(set(ch[i]) | {len(blocks[i][0]) + u for u in ch[(i + 1) % N]}) not in pairfp[i]
+                        for i in range(N))
+                U = frozenset(int(off[i]) + u for i, sg in enumerate(ch) for u in sg)
+                if H:
+                    held += 1; held_fail += U not in full
+                else:
+                    notheld += 1; notheld_fail += U not in full
+    return {"eps": eps, "delta": delta, "unions_with_all_H": held, "failures_with_all_H": held_fail,
+            "unions_with_some_H_false": notheld, "failures_with_some_H_false": notheld_fail,
+            "pass": held > 0 and held_fail == 0}
+
 def main() -> int:
     quick = "--quick" in sys.argv
     t0 = time.time()
@@ -246,13 +343,19 @@ def main() -> int:
     if quick:
         params = params[:2]
     vals = [validate(e, d, 20 if quick else 100, 7) for e, d in params[:2]]
+    pairs = [pair_table(2 if quick else 3, e, d) for e, d in (params[:1] if quick else params[:4])]
+    lem3 = lemma3(300 if quick else 3000, 5)
+    thm2 = [theorem2(e, d, 800 if quick else 6000, 3) for e, d in params[:2]]
     runs = [search(e, d, 4000 if quick else 40000, 100 + k) for k, (e, d) in enumerate(params)]
-    ok = all(v["mismatches"] == 0 for v in vals) and all(r["counterexample"] is None for r in runs)
-    out = {"mode": "quick" if quick else "full", "reduction_validation": vals, "random_search": runs,
+    ok = (all(v["mismatches"] == 0 for v in vals) and all(p["pass"] for p in pairs) and lem3["pass"]
+          and all(x["pass"] for x in thm2) and all(r["counterexample"] is None for r in runs))
+    out = {"mode": "quick" if quick else "full", "lemma1_reduction_vs_brute_force": vals,
+           "lemma2_pair_inequalities": pairs, "lemma3_cyclic_matrices": lem3,
+           "theorem2_hypothesis_test": thm2, "theorem1_random_search": runs,
            "pass": ok, "python": platform.python_version(), "numpy": np.__version__,
            "seconds": round(time.time() - t0, 1)}
-    Path(__file__).with_name("check-output.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(out, indent=2))
+    Path(__file__).with_name("check-output.json").write_text(json.dumps(out, indent=2, default=lambda o: o.item()) + "\n", encoding="utf-8")
+    print(json.dumps(out, indent=2, default=lambda o: o.item()))
     return 0 if ok else 1
 
 

@@ -1,0 +1,7 @@
+eps 0.001 delta 10.0 cycles 241804367 nontrivial 81701360 failures 0 min_c 9.954e-05 time 358s
+eps 0.01 delta 0.02 cycles 241804367 nontrivial 81701360 failures 0 min_c 9.926e-02 time 356s
+eps 0.09 delta 0.1 cycles 241804367 nontrivial 81701360 failures 0 min_c 1.041e-01 time 355s
+eps 0.25 delta 0.5 cycles 241804367 nontrivial 81701360 failures 0 min_c 8.105e-02 time 227s
+eps 0.32 delta 0.5 cycles 241804367 nontrivial 81701360 failures 0 min_c 8.162e-02 time 354s
+eps 0.6 delta 2.0 cycles 241804367 nontrivial 81701360 failures 0 min_c 3.545e-02 time 354s
+eps 0.74 delta 3.0 cycles 241804367 nontrivial 81701360 failures 0 min_c 2.332e-02 time 352s

@@ -1,6 +1,6 @@
 {
   "mode": "quick",
-  "reduction_validation": [
+  "lemma1_reduction_vs_brute_force": [
     {
       "eps": 0.25,
       "delta": 0.5,
@@ -14,7 +14,44 @@
       "mismatches": 0
     }
   ],
-  "random_search": [
+  "lemma2_pair_inequalities": [
+    {
+      "eps": 0.25,
+      "delta": 0.5,
+      "max_block": 2,
+      "directional_pairs": 63,
+      "min_r_minus_alpha": 0.125,
+      "min_gamma_minus_r": 0.25,
+      "pass": true
+    }
+  ],
+  "lemma3_cyclic_matrices": {
+    "matrices": 3000,
+    "near_singular_skipped": 0,
+    "min_normalized_coordinate": 1.877098460713059e-08,
+    "pass": true
+  },
+  "theorem2_hypothesis_test": [
+    {
+      "eps": 0.25,
+      "delta": 0.5,
+      "unions_with_all_H": 6,
+      "failures_with_all_H": 0,
+      "unions_with_some_H_false": 5934,
+      "failures_with_some_H_false": 4823,
+      "pass": true
+    },
+    {
+      "eps": 0.01,
+      "delta": 0.02,
+      "unions_with_all_H": 6,
+      "failures_with_all_H": 0,
+      "unions_with_some_H_false": 1806,
+      "failures_with_some_H_false": 1308,
+      "pass": true
+    }
+  ],
+  "theorem1_random_search": [
     {
       "eps": 0.25,
       "delta": 0.5,
@@ -35,7 +72,7 @@
     }
   ],
   "pass": true,
-  "python": "3.12.3",
+  "python": "3.13.18",
   "numpy": "2.5.5",
-  "seconds": 0.9
+  "seconds": 48.0
 }
