@@ -196,3 +196,18 @@ Case 1 holds and the decay is exponential. ∎
 4. *Lemma 1* is the lower half of the total-activity bound quoted in
    Curto–Morrison (2023, eq. (6)); it is proved here to keep the argument
    self-contained.
+5. *A shorter route, with no case split.* Lemma 5 and the two cases can be
+   replaced by one estimate, which is the argument the Lean proof follows.
+   For every t ≥ t₀ (with u > 0),
+
+     u'(u + w) - w'u ≤ -εu².                                   (3)
+
+   If y_j ≤ 0, then u' = -u and w' ≥ -w, so the left side is at most
+   -u(u + w) + wu = -u² ≤ -εu². If y_j > 0, then u' = -u + y_j and, by (★),
+   w' ≥ -w + y_i ≥ y_j + δw - (1 - ε)u, so the left side is at most
+   -εu² + w(y_j - (1 + δ)u) ≤ -εu² by Lemma 2(c). Dividing (3) by u² gives
+   (log u - w/u)' ≤ -ε, so log u(t) ≤ log u(t₀) - w(t₀)/u(t₀) - ε(t - t₀)
+   + w(t)/u(t). Splitting on whether w(t)/u(t) ≤ ε(t - t₀)/2, exactly as in
+   Case 2, gives u(t) ≤ max(u(t₀)e^{-ε(t - t₀)/2}, 2w̄/(ε(t - t₀))) for
+   t > t₀, so u → 0 at least as fast as O(1/t). This route does not give the
+   exponential rate of Case 1.

@@ -301,6 +301,7 @@ results/tree-committee-k3/).
 - **Why it matters.** The cap operation (the k most excited neurons fire) is the basic step of the assembly calculus, a leading formal model of how neuron assemblies compute. Convergence in realistic dimensions is what makes assemblies well defined.
 - **Lean.** Statable in Lean 4 now (first-pass reading, not a formalization).
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Work in progress since 2026-11-30: [results/cap-process-convergence/](../results/cap-process-convergence/).
 
 ## 18. Exact critical connectivity for global synchrony of Kuramoto oscillators
 
@@ -413,6 +414,7 @@ results/tree-committee-k3/).
 - **Lean.** Moderate statement and a good finite counterexample target: a directed adjacency relation, Finsets, real matrices, determinants, and coordinatewise max. No ODE solver or limiting probability is needed.
 - **Area.** Attractor and associative memory
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Work in progress since 2026-11-30: [results/ctln-directional-cycles/](../results/ctln-directional-cycles/).
 
 ## 27. Four-state inhibitory pulse coupling on every finite square grid
 
@@ -568,6 +570,7 @@ results/tree-committee-k3/).
 - **Test.** Prove the sufficiency implication in arbitrary finite dimension, or give a totally Hurwitz network satisfying the hypotheses for which the exponential estimate fails. The necessity direction is not the target.
 - **Why it matters.** This asks whether stability of every active linear subsystem controls trajectories that switch among subsystems. Uniqueness of the equilibrium alone does not answer it.
 - **Lean.** Moderate statement. Define Hurwitzness by complex roots of characteristic polynomials of principal submatrices. Quantify over differentiable trajectories and write the exponential estimate directly. Finite caps and ReLU can be separate cases.
+- **Result.** Disproved on 2026-11-30 with a 3-neuron counterexample: [results/total-hurwitz-ges/](../results/total-hurwitz-ges/).
 - **Area.** Threshold-linear networks and neural fields
 - **Data.** None needed; this is a mathematical statement.
 
@@ -782,6 +785,7 @@ results/tree-committee-k3/).
 - **Lean.** Low statement overhead: a finite type of Boolean truth tables, real coefficients indexed by subsets of size ≤2, Nat.choose, and Tendsto of a real ratio. No probability or algorithm model is needed.
 - **Area.** Perceptron capacity and learning
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Work in progress since 2026-11-30: [results/quadratic-threshold-count/](../results/quadratic-threshold-count/).
 
 ## 53. How much integer synaptic precision do typical threshold functions need?
 

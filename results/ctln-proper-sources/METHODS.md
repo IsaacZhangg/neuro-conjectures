@@ -41,6 +41,9 @@ inequalities, which divide by u²).
 
 ## Deviations from plan
 
-- No Lean formalization: the Lean toolchain could not be downloaded from this
-  session (the network proxy refused the download), so the verification mark
-  is ⬜.
+- The Lean toolchain could not be downloaded from this session (the network
+  proxy refused the download), so the Lean proof was written here and built
+  only by the repository's Lean workflow on GitHub. It passed on 2026-11-30,
+  axiom audit included, and the mark moved from ⬜ to ✅ (FORMALIZATION.md).
+  The Lean proof follows the shorter argument of PROOF.md Remark 5, found
+  while formalizing, rather than the two-case proof.

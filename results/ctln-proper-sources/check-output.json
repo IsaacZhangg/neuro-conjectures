@@ -3,96 +3,60 @@
     {
       "kind": "ctln",
       "n": 4,
-      "runs": 250,
-      "with_3cycle": 86,
-      "t_end": 2000.0,
+      "runs": 60,
+      "with_3cycle": 19,
+      "t_end": 1000.0,
       "max_source_activity_at_end": 1.24e-322,
       "pass": true
     },
     {
       "kind": "tln",
       "n": 4,
-      "runs": 250,
+      "runs": 60,
       "with_3cycle": 0,
-      "t_end": 2000.0,
+      "t_end": 1000.0,
       "max_source_activity_at_end": 1.24e-322,
       "pass": true
     },
     {
       "kind": "ctln",
       "n": 5,
-      "runs": 250,
-      "with_3cycle": 73,
-      "t_end": 2000.0,
+      "runs": 60,
+      "with_3cycle": 22,
+      "t_end": 1000.0,
       "max_source_activity_at_end": 1.24e-322,
       "pass": true
     },
     {
       "kind": "tln",
       "n": 5,
-      "runs": 250,
+      "runs": 60,
       "with_3cycle": 0,
-      "t_end": 2000.0,
+      "t_end": 1000.0,
       "max_source_activity_at_end": 1.24e-322,
       "pass": true
     },
     {
       "kind": "ctln",
       "n": 6,
-      "runs": 250,
-      "with_3cycle": 80,
-      "t_end": 2000.0,
+      "runs": 60,
+      "with_3cycle": 14,
+      "t_end": 1000.0,
       "max_source_activity_at_end": 1.24e-322,
       "pass": true
     },
     {
       "kind": "tln",
       "n": 6,
-      "runs": 250,
+      "runs": 60,
       "with_3cycle": 0,
-      "t_end": 2000.0,
-      "max_source_activity_at_end": 1.24e-322,
-      "pass": true
-    },
-    {
-      "kind": "ctln",
-      "n": 7,
-      "runs": 250,
-      "with_3cycle": 84,
-      "t_end": 2000.0,
-      "max_source_activity_at_end": 1.24e-322,
-      "pass": true
-    },
-    {
-      "kind": "tln",
-      "n": 7,
-      "runs": 250,
-      "with_3cycle": 0,
-      "t_end": 2000.0,
-      "max_source_activity_at_end": 1.24e-322,
-      "pass": true
-    },
-    {
-      "kind": "ctln",
-      "n": 8,
-      "runs": 250,
-      "with_3cycle": 73,
-      "t_end": 2000.0,
-      "max_source_activity_at_end": 1.24e-322,
-      "pass": true
-    },
-    {
-      "kind": "tln",
-      "n": 8,
-      "runs": 250,
-      "with_3cycle": 0,
-      "t_end": 2000.0,
+      "t_end": 1000.0,
       "max_source_activity_at_end": 1.24e-322,
       "pass": true
     }
   ],
   "pointwise": {
-    "states_checked": 157598,
+    "states_checked": 8936,
     "violations": {
       "L2a y_j = b-(1+d)w": 0,
       "L2b y_i >= b-(1-e)u": 0,
@@ -107,7 +71,7 @@
     }
   },
   "trajectory_lemmas": {
-    "states_checked": 2499919,
+    "states_checked": 179983,
     "violations": {
       "L2a y_j = b-(1+d)w": 0,
       "L2b y_i >= b-(1-e)u": 0,
@@ -123,9 +87,9 @@
   },
   "survey_threshold": 1e-06,
   "lemma1_floor_violations": 0,
-  "mode": "full",
+  "mode": "quick",
   "all_pass": true,
-  "seconds": 639.6,
-  "python": "3.13.18",
+  "seconds": 26.7,
+  "python": "3.12.3",
   "numpy": "2.5.5"
 }

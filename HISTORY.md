@@ -9,8 +9,64 @@ Matusevich & Shiu 2023, Appendix A.1), is realized by six explicit open
 polyhedra in ℝ³ and by no open convex sets in ℝ², so its minimal open
 embedding dimension is 3. Lean module `NeuroConjectures.FiveFac127` proves
 the realization; the ℝ² bound is a written proof using Jeffs' sunflower
-theorem. Ranked 7 in the README table, tied with the neuropeptide result.
+theorem. Ranked 8 in the README table, tied with the neuropeptide result; the three work-in-progress rows move from 9 to 10.
 Candidate 28 now links the result.
+
+## 2026-11-30: Dichotomies of a quadratic threshold neuron (work in progress)
+
+New folder [results/quadratic-threshold-count/](results/quadratic-threshold-count/),
+from target 52 in docs/candidates.md (Baldi and Vershynin, Conjecture 8.2 at
+degree two). Status Open, verification ⬜. It holds the novelty check and exact
+counts T₃ = 254 and T₄ = 57,574 (against Q₄ = 61,654). Nothing is claimed yet.
+Listed at rank 9 in the README Results table while the work goes on. Target 52
+gains a Result line; its wording is unchanged.
+
+## 2026-11-30: Cap process convergence in two or more dimensions (work in progress)
+
+New folder [results/cap-process-convergence/](results/cap-process-convergence/),
+from target 17 in docs/candidates.md (Reid and Vempala 2022). Status Open,
+verification ⬜. It holds the novelty check and 2D grid simulations with a
+Gaussian kernel, in which the energy never decreased and every start tested
+ended at a near-disk. Nothing is claimed yet. Listed at rank 9 in the README
+Results table while the work goes on. Target 17 gains a Result line; its
+wording is unchanged.
+
+## 2026-11-30: Gluing fixed points around directional cycles (work in progress)
+
+New folder [results/ctln-directional-cycles/](results/ctln-directional-cycles/),
+from target 26 in docs/candidates.md (Parmelee et al., Conjecture 1.6).
+Status Open, verification ⬜. It holds the novelty check, an exact reduction
+of the gluing test to an N × N linear system checked against brute force, and
+a random search with no counterexample so far. Nothing is claimed yet. Listed
+at rank 9 in the README Results table while the work goes on. Target 26 gains
+a Result line; its wording is unchanged.
+
+## 2026-11-30: Total Hurwitzness does not force global exponential stability (new result)
+
+New result [results/total-hurwitz-ges/](results/total-hurwitz-ges/), from
+target 37 in docs/candidates.md (Nozari and Cortés, Conjecture IV.10,
+sufficiency direction). Status Disproved, verification ⬜: an explicit
+3-neuron linear-threshold network with rational weights whose −I+W is totally
+Hurwitz and satisfies Assumption 1, and whose unique equilibrium is unstable,
+for ReLU and for caps 1. The proof is written, with a computer-assisted step
+(exact rational checks and an Arb ball-arithmetic certificate in check.py).
+It passed an independent agent review; it has not been checked by a person.
+Ranked 2 in the README Results table; the predictive coding and tree
+committee results move from 5 to 6 and the C. elegans result from 7 to 8.
+Target 37 in docs/candidates.md gains a Result line; its wording is
+unchanged.
+
+## 2026-11-30: Proper sources in threshold-linear networks verified in Lean
+
+[results/ctln-proper-sources/](results/ctln-proper-sources/) moves from ⬜ to
+✅. New module
+[lean/NeuroConjectures/CTLNProperSources.lean](lean/NeuroConjectures/CTLNProperSources.lean)
+proves that the activity of a proper source tends to zero in every CTLN with
+legal parameters, and the general threshold-linear theorem behind it, built
+and axiom-audited by the Lean workflow. It follows a shorter argument with a
+single Lyapunov function, added to PROOF.md as Remark 5. Solutions are taken
+as given and the decay rates are not formalized (FORMALIZATION.md). Status
+and claim unchanged.
 
 ## 2026-11-30: Strict saddles of the predictive coding energy (new result)
 
