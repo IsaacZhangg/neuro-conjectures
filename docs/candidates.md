@@ -589,6 +589,7 @@ results/tree-committee-k3/).
 - **Lean.** Moderate. Positive diagonal matrices, quadratic forms, coordinatewise min/max, and a finite-dimensional real ODE suffice. State attraction using Tendsto atTop and Lyapunov stability with ε–δ quantifiers relative to X.
 - **Area.** Threshold-linear networks and neural fields
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Work in progress since 2026-11-30: [results/diagonal-lyapunov-leaks/](../results/diagonal-lyapunov-leaks/).
 
 ## 39. Sharp number of stable memories in a symmetric threshold-linear network
 
