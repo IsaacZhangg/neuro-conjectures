@@ -1,5 +1,14 @@
 # History
 
+## 2026-11-30: Smoothed local Max-Cut on the complete graph (work in progress)
+
+New folder [results/smoothed-flip-long-paths/](results/smoothed-flip-long-paths/),
+from target 35 in docs/candidates.md (Angel–Bubeck–Peres–Wei Conjecture 1.7).
+Status Open, verification ⬜. It holds the novelty check (open: no proof,
+disproof or superlinear lower bound at φ = O(1) found). Nothing is claimed
+yet. Listed at rank 14 in the README Results table while the work goes on.
+Target 35 gains a Result line; its wording is unchanged.
+
 ## 2026-11-30: Diluted one-pattern Hopfield memory, near-retrieval (work in progress)
 
 New folder [results/diluted-hopfield-near-retrieval/](results/diluted-hopfield-near-retrieval/),

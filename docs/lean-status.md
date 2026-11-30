@@ -190,3 +190,8 @@ Empirical claim; not a Lean target. [Result](../results/celegans-neuropeptides/)
 
 Model claim checked by simulation; not a Lean target.
 [Result](../results/hopfield-capacity/)
+
+## Long improving paths for smoothed local Max-Cut on the complete graph
+
+Work in progress. No Lean formalization yet.
+[Result](../results/smoothed-flip-long-paths/)

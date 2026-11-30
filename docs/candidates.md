@@ -549,6 +549,7 @@ results/tree-committee-k3/).
 - **Lean.** Moderate statement: finite sign configurations and paths, independent real random variables with bounded densities, and an asymptotic probability. Strict energy descent makes the maximum path length finite.
 - **Area.** Attractor and associative memory
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Work in progress since 2026-11-30: [results/smoothed-flip-long-paths/](../results/smoothed-flip-long-paths/).
 
 ## 36. Uniqueness of the unstable fixed point near a separated pattern polytope
 
