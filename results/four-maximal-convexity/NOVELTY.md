@@ -67,3 +67,17 @@ so a proof of it is off the table and re-checking the counterexamples would be
 verification. New and open: the convexity classification of non-minimal L25
 and L26 codes (and further non-minimal L24 families), including whether the
 conjecture's equivalence holds there. This result works on that.
+
+## After the work (2026-11-30)
+
+- New: the convexity classification of the two superset families (Theorems
+  A and B), the codes in them that have a wheel but no sprocket and no wire
+  wheel, the L25 codes whose status depends on how "no wheels" is read, and
+  the exact dimension 3 of C₂₅ ∪ {abd}. We found none of these in the papers
+  above.
+- Not new: the segment argument behind Lemma 2 is order-forcing (Jeffs,
+  Lienkaemper and Youngs 2020). Lemma 4 is a case of Prabhakar's Lemma 8.1.
+  A four-maximal code of embedding dimension 3 was already known (Prabhakar's
+  B0 code in L28).
+- Verdict: new result on an open part of the problem. It does not settle
+  the conjecture, which is already claimed false in L28.

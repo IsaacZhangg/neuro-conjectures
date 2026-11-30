@@ -1,0 +1,2 @@
+# check.py and fourmax.py need only the Python standard library (3.12 tested).
+# The exploratory scripts in tools/ need python-sat and numpy; see tools/README.md.

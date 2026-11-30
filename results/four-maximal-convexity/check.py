@@ -137,7 +137,8 @@ for tau in sorted(D25, key=lambda f: (len(f), sorted(f))):
 info['L25 D1 link realizations'] = tau_ok
 ok('L25: every link code of D1 has a convex relative realization',
    all(v is True or v == 'facet' for v in tau_ok.values()))
-# reading (2): every singleton is a rim of a tuple with P(i) and P(ii)
+# reading (2): every singleton is a rim of a tuple with P(i) and P(ii) at Dmax
+# (downward closed, so this holds for every non-convex code of the family)
 Ddelta = [f for f in D25]
 rims = set()
 for s1 in Ddelta:
@@ -146,14 +147,15 @@ for s1 in Ddelta:
             u = s1 | s2 | s3
             if u not in D25:
                 continue
-            tu = trunk(D1, u)
-            if not (trunk(D1, s1 | s2) == tu and trunk(D1, s1 | s3) == tu and trunk(D1, s2 | s3) == tu):
+            tu = trunk(Dmax25, u)
+            if not (trunk(Dmax25, s1 | s2) == tu and trunk(Dmax25, s1 | s3) == tu
+                    and trunk(Dmax25, s2 | s3) == tu):
                 continue
             for t in Ddelta:
                 if len(t) == 1 and (u | t) not in D25:
                     rims.add(t)
-info['L25 D1 singleton rims of P(i)+P(ii) tuples'] = sorted(show(t) for t in rims)
-ok('L25: in D1 every singleton is the rim of a tuple with P(i) and P(ii)',
+info['L25 Dmax singleton rims of P(i)+P(ii) tuples'] = sorted(show(t) for t in rims)
+ok('L25: in Dmax every singleton is the rim of a tuple with P(i) and P(ii)',
    rims == {W(x) for x in 'abcdef'})
 
 # L25, C u {abd}: no planar realization (Radon)

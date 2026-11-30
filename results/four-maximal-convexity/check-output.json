@@ -70,7 +70,7 @@
       "abcd": "facet",
       "acef": "facet"
     },
-    "L25 D1 singleton rims of P(i)+P(ii) tuples": [
+    "L25 Dmax singleton rims of P(i)+P(ii) tuples": [
       "a",
       "b",
       "c",
@@ -104,7 +104,7 @@
     "L25: Dmax minus {aef} has a cut wheel": true,
     "L25: D1 = C u {aef} has no partial wheel": true,
     "L25: every link code of D1 has a convex relative realization": true,
-    "L25: in D1 every singleton is the rim of a tuple with P(i) and P(ii)": true,
+    "L25: in Dmax every singleton is the rim of a tuple with P(i) and P(ii)": true,
     "L25: Radon obstruction in R^2 for Delta minus {b, ace, acf, aef} (contains abd)": true,
     "L25: the same Radon test does not obstruct once aef is added": true,
     "L26 brute force: every code avoiding c, abd, abe has a cut wheel": true,
@@ -112,5 +112,5 @@
   },
   "all_pass": true,
   "python": "3.13.18",
-  "seconds": 57.8
+  "seconds": 58.9
 }
