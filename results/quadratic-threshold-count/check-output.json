@@ -1,28 +1,93 @@
 {
   "mode": "quick",
-  "exact_counts": [
-    {
-      "n": 3,
-      "points": 8,
-      "m": 7,
-      "T_n": 254,
-      "Q_n": 254,
+  "checks": {
+    "zaslavsky_n3": {
+      "pass": true,
+      "T": 254,
+      "Q": 254,
       "ratio": 1.0,
-      "smallest_dependent_set": 8,
-      "matches_recorded": true
+      "smallest_dependent_set": 8
     },
-    {
-      "n": 4,
-      "points": 16,
-      "m": 11,
-      "T_n": 57574,
-      "Q_n": 61654,
+    "zaslavsky_n4": {
+      "pass": true,
+      "T": 57574,
+      "Q": 61654,
       "ratio": 0.93382424498005,
-      "smallest_dependent_set": 8,
-      "matches_recorded": true
+      "smallest_dependent_set": 8
+    },
+    "c_program_n3": {
+      "pass": true,
+      "T": 254,
+      "shuffled_order_agrees": true
+    },
+    "c_program_n4": {
+      "pass": true,
+      "T": 57574,
+      "shuffled_order_agrees": true
+    },
+    "c_program_n5_subtrees": {
+      "pass": true,
+      "recomputed": 4,
+      "mismatches": []
+    },
+    "n5_face_numbers": {
+      "pass": true,
+      "T5": 1414120376,
+      "Q5": 2147483648,
+      "ratio": 0.6585011146962643,
+      "f": [
+        1,
+        32,
+        496,
+        4960,
+        35960,
+        201376,
+        906192,
+        3365596,
+        10511800,
+        27969600,
+        63889760,
+        125495602,
+        210501832,
+        295072970,
+        328255960,
+        254950052,
+        92958187
+      ],
+      "q": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.999901,
+        0.999209,
+        0.996381,
+        0.98761,
+        0.964813,
+        0.912758,
+        0.806117,
+        0.610869,
+        0.309304
+      ],
+      "q_top": 0.3093036756697386,
+      "theorem_A_bounds": [
+        0.08125839109767782,
+        0.6906963243302614
+      ],
+      "broken_circuits_of_size_7": 260,
+      "generalized_3_cubes": 260
+    },
+    "monte_carlo_n5": {
+      "pass": true,
+      "estimate": 0.3085816666666667,
+      "se": 0.016579706806776267,
+      "exact": 0.3093036756697386
     }
-  ],
+  },
   "pass": true,
-  "python": "3.12.3",
-  "seconds": 7.1
+  "python": "3.13.18",
+  "seconds": 15.3
 }
