@@ -16,9 +16,11 @@ Tₙ is the number of regions of the central arrangement with normals
   ranks taken mod p = 2⁶¹ − 1. Every minor of a ±1 matrix of size at most 11
   is below 2²¹ in absolute value (Hadamard), so mod-p ranks equal rational
   ranks.
-- **Linear programs, n = 4.** Each of the 2¹⁶ sign patterns s was tested for
-  strict realizability by the linear program sᵢ⟨c, φ(xᵢ)⟩ ≥ 1 (HiGHS through
-  SciPy); 57,574 patterns are feasible, the same as Zaslavsky's formula.
+- **Linear programs, n = 4 and 5.** [lp_check.py](lp_check.py) tests each of
+  the 2¹⁶ sign patterns s for n = 4 for strict realizability by the linear
+  program sᵢ⟨c, φ(xᵢ)⟩ ≥ 1 (HiGHS through SciPy), and 20,000 random patterns
+  for n = 5. Output in [lp-check-output.json](lp-check-output.json). It
+  takes several minutes, so it is separate from check.py.
 - **NBC recursion, n ≤ 5.** [count_regions.c](count_regions.c) walks the
   points in a fixed order and adds a point to the current set S only while no
   later point lies in the span of S; the leaves are exactly the NBC sets for
@@ -27,10 +29,8 @@ Tₙ is the number of regions of the central arrangement with normals
   tree was split into 256 subtrees by the first 8 decisions; their recorded
   outputs are [t5_jobs.txt](t5_jobs.txt) and sum to
   T₅ = 1,414,120,376 with face numbers fₖ given in check-output.json.
-  check.py recomputes four of the subtrees (all 256 with `--full`), reruns
-  n = 3 and n = 4 in the natural order and in a shuffled order, and checks
-  T₅ against 20,000 random linear programs (0.3317 ± 0.0033 infeasible,
-  against 1 − T₅/2³² = 0.32925).
+  check.py recomputes four of the subtrees (all 256 with `--full`) and reruns
+  n = 3 and n = 4 in the natural order and in a shuffled order.
 
 Results: T₃ = Q₃ = 254; T₄ = 57,574 against Q₄ = 61,654 (ratio 0.9338);
 T₅ = 1,414,120,376 against Q₅ = 2³¹ (ratio 0.6585). At n = 5 the face
@@ -49,8 +49,9 @@ dependency is recorded only when both primes find it, so an error needs both
 primes to divide the same nonzero minor. The probability over the random
 order that no extra point is the minimum of its circuit is computed exactly
 when there is one extra point and by 4,000 random orders when there are
-several. At n = 5 the estimates agree with the exact face numbers to within
-1.3 standard errors (check.py).
+several. check.py tests the estimator at n = 5, level k = m − 1, against the
+exact value (tolerance 4 standard errors); the recorded runs in mc_data agree
+with the exact q₁₂ to q₁₅ to within 1.3 standard errors.
 
 [mc_summary.py](mc_summary.py) collects the runs in [mc_data](mc_data/) into
 [mc_results.json](mc_results.json). Each row gives 1 − qₖ with its standard

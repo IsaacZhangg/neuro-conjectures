@@ -1,6 +1,6 @@
 # Proof
 
-Notation. Fix n ≥ 5. E = {−1,+1}ⁿ, N = |E| = 2ⁿ, m = mₙ = 1 + n + C(n,2),
+Notation. Fix n ≥ 1. E = {−1,+1}ⁿ, N = |E| = 2ⁿ, m = mₙ = 1 + n + C(n,2),
 and φ(x) = (1, x₁, …, xₙ, x₁x₂, …, xₙ₋₁xₙ) ∈ Rᵐ. M = Mₙ is the matroid on E
 represented by the vectors φ(x) over R. A coefficient vector c ∈ Rᵐ defines
 the polynomial p_c(x) = ⟨c, φ(x)⟩.
@@ -56,7 +56,7 @@ flats, and does not depend on the order), and let
 
   qₙ = μₙ / C(N − 1, m − 1),   ρₙ = (m − 1)/(N − m + 1).
 
-**Theorem A.** For n ≥ 5, (1 − ρₙ)(1 − qₙ) ≤ 1 − Tₙ/Qₙ ≤ 1 − qₙ. Since
+**Theorem A.** For every n, (1 − ρₙ)(1 − qₙ) ≤ 1 − Tₙ/Qₙ ≤ 1 − qₙ. Since
 ρₙ → 0, Tₙ/Qₙ → 1 if and only if μₙ / C(2ⁿ − 1, mₙ − 1) → 1.
 
 *Proof.* By (2) and the formula for Qₙ,
@@ -64,10 +64,19 @@ Tₙ/Qₙ = Σ_{k<m} wₖ qₖ with weights wₖ = C(N−1, k) / Σ_{j<m} C(N−
 qₖ ≥ q_{m−1} = qₙ by Section 2, which gives the upper bound on 1 − Tₙ/Qₙ.
 For the lower bound, 1 − Tₙ/Qₙ = Σ wₖ (1 − qₖ) ≥ w_{m−1}(1 − qₙ). For k ≤ m−1,
 C(N−1, k−1)/C(N−1, k) = k/(N − k) ≤ ρₙ, so Σ_{j<m} C(N−1, j) ≤
-C(N−1, m−1)/(1 − ρₙ) and w_{m−1} ≥ 1 − ρₙ. (ρₙ < 1 for n ≥ 5.) ∎
+C(N−1, m−1)/(1 − ρₙ) and w_{m−1} ≥ 1 − ρₙ when ρₙ < 1, which holds exactly
+for n ≥ 5 (ρ₅ = 15/17). When ρₙ ≥ 1 the lower bound is trivial, because
+Tₙ ≤ Qₙ. ∎
 
-So the conjecture is equivalent to: a uniformly random m-subset of the cube
-through a fixed point is an NBC basis with probability tending to 1.
+So the conjecture is equivalent to: for an order whose minimum is a fixed
+point e₀, a uniformly random m-subset of the cube containing e₀ is an NBC
+basis with probability tending to 1.
+
+Sections 1 and 2 are standard: the NBC sets avoiding the minimum form the
+reduced broken circuit complex, and (2) is the identity χ(t) = (t − 1)χ̄(t)
+for a central arrangement (Brylawski 1977; Björner 1992; Orlik and Terao).
+Theorem A is a short observation from (2) and the local LYM inequality; we
+did not find it stated for this matroid.
 
 ## 4. Probabilistic form
 
@@ -77,20 +86,30 @@ random (m−1)-subset of E ∖ {e₀} and an independent uniform order. For
 independent S write cl(S) for its closure (the cube points x with φ(x) in the
 span of φ(S)), X(S) = cl(S) ∖ S (the extra points: further zeros on E of the
 quadric through S), and for e ∈ X(S) let C_e ⊆ S ∪ {e} be the unique circuit
-through e. Exactly as in Section 2, S ∪ {e₀} is an NBC basis iff it is a basis
-and no extra point e ∈ X(S) is the minimum of C_e. Given S, the events
+through e. A basis B is NBC iff no e ∉ B is the minimum of its fundamental
+circuit C(e, B) (the external-activity description of NBC bases; see
+Björner 1992). For B = S ∪ {e₀}, a circuit
+C(e, B) that contains e₀ has minimum e₀, so only the e with C(e, B) ⊆ S ∪ {e},
+that is e ∈ X(S), can be the minimum. Hence S ∪ {e₀} is an NBC basis iff it
+is a basis and no extra point e ∈ X(S) is the minimum of C_e. Given S, the events
 "e = min C_e" each have probability 1/|C_e| under the random order. Hence
 
   1 − qₙ = P(S ∪ {e₀} not a basis) + E[ 1{basis} · P_σ(∃ e ∈ X(S): e = min C_e) ],
 
-and the last conditional probability lies between max_e 1/|C_e| and
-min(1, Σ_e 1/|C_e|).
+and, when X(S) is nonempty, the last conditional probability lies between
+max_e 1/|C_e| and min(1, Σ_e 1/|C_e|); it is 0 when X(S) is empty.
 
 **Corollary B (sufficient condition).** If P(m uniformly random distinct cube
 points have linearly dependent feature vectors) = o(2⁻ⁿ), then the conjecture
-holds. Indeed P(not a basis) is at most that probability, and
-E[Σ_e 1/|C_e|] ≤ E|X(S)| / 8 ≤ (N − m) P(m random points dependent) / 8 by
-exchangeability and Lemma C. (The condition asks for a singularity bound well below 1/N. The dependent
+holds. Write p for that probability. A sign flip x ↦ a ⊙ x acts on φ by a
+diagonal ±1 matrix, so it is an automorphism of Mₙ, and these flips act
+transitively on E. Hence every m-set has the same chance of being dependent
+whether or not it is required to contain a given point: P(S ∪ {e₀} is
+dependent) = p, and for each e ≠ e₀, P(e ∉ S and S ∪ {e} dependent) ≤ p. So
+P(not a basis) = p and, using Lemma C (|C_e| ≥ 8),
+E[1{basis} Σ_{e ∈ X(S)} 1/|C_e|] ≤ E[1{S independent} |X(S)|] / 8
+≤ (N − m) p / 8. Together, 1 − qₙ ≤ (1 + (N − m)/8) p, which is o(1) when
+p = o(2⁻ⁿ). (The condition asks for a singularity bound well below 1/N. The dependent
 m-sets that are easiest to find contain a generalized 3-cube, and there are
 about 8ⁿ/48 of those, which gives a probability near (8ⁿ/48)(m/N)⁸; this is
 o(1/N). No bound of this kind is proved here; see Section 5.)
@@ -114,12 +133,14 @@ point obtained by flipping the blocks in J ⊆ {1, 2, 3} the weight (−1)^|J|.
 For a character χ_T the weighted sum factors as χ_T(base) Π_{i=1}^{3}
 (1 − (−1)^{|T ∩ Bᵢ|}), which vanishes as soon as some block meets T in an even
 number of coordinates; that holds when |T| ≤ 2. So the 8 points are dependent,
-and by the first part every proper subset is independent. ∎ (Lean: `support_lower_bound`,
-`circuit_card_ge_eight`.)
+and by the first part every proper subset is independent. ∎ (Lean proves the
+support bound, `support_lower_bound` and `circuit_card_ge_eight`, stated for
+functions orthogonal to the characters; the 3-cube part is not in Lean.)
 
 **Proposition D (exact small values).** T₃ = Q₃ = 254 (the 8 points of
 {±1}³ form one circuit, and only the two parity functions ±x₁x₂x₃ are lost;
-Lean: `parity_not_quadratic_threshold`), T₄ = 57,574 (Q₄ = 61,654) and
+Lean proves that x₁x₂x₃ is not one, `parity_not_quadratic_threshold`, and
+−x₁x₂x₃ follows by negating p), T₄ = 57,574 (Q₄ = 61,654) and
 T₅ = 1,414,120,376 (Q₅ = 2,147,483,648, ratio 0.6585). These are computer
 results; see METHODS.md for the methods and cross-checks.
 
@@ -131,9 +152,8 @@ probability is proved here. Proving qₙ → 1 needs P(S ∪ {e₀} is not a bas
 singularity estimate for a random m × m matrix whose rows φ(x) carry only n
 random bits each. Bounds of this kind are known for matrices with independent
 ±1 entries (Komlós; Kahn, Komlós and Szemerédi; Tikhomirov), which is how the
-degree-one case reduces, but not for this structured ensemble. Over F₂ the
-analogous square matrices are singular with probability bounded away from 0,
-so F₂ arguments stop at sizes m − O(n).
+degree-one case reduces (Odlyzko 1988, used by Zuev 1989 for the degree-one
+count, shows that random ±1 spans contain few other cube points), but not for this structured ensemble.
 
 ## 6. Conjectured rate
 
@@ -143,8 +163,10 @@ point with a circuit of size 8, so 1 − qₙ ≥ E[1{Y ≥ 1}] / 8 by Section 4
 (the not-a-basis case counts fully). There are
 Kₙ = 2^{n−3}(4ⁿ − 3·3ⁿ + 3·2ⁿ − 1)/6 generalized 3-cubes, and
 E[Y] = (Kₙ − 8Kₙ/N)·8·C(N − 9, m − 8)/C(N − 1, m − 1) ∼ (8ⁿ/48)·8·(m/N)⁷.
-We conjecture, from the Monte Carlo study in METHODS.md, that these cubes are
-the main term:
+Showing P(Y ≥ 1) ∼ E[Y] would need a second-moment estimate, which we do not
+attempt. We conjecture, from the Monte Carlo study in METHODS.md (where the
+observed 1 − qₙ is compared with the exact E[Y]/8, not with its asymptotic
+form), that these cubes are the main term:
 
   1 − Tₙ/Qₙ ∼ E[Y]/8 ∼ (8ⁿ/48)(m/N)⁷ ∼ n¹⁴ / (6144 · 16ⁿ).
 

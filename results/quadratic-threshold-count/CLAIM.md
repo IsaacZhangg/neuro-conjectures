@@ -16,8 +16,9 @@ lim_{n→∞} Tₙ/Qₙ = 1.
 1. *Reduction (Theorem A).* Let μₙ be the number of NBC bases of the matroid
    of the vectors φ(x), x ∈ {−1,+1}ⁿ (equivalently |χ(0)| for its
    characteristic polynomial χ), qₙ = μₙ / C(2ⁿ − 1, mₙ − 1) and
-   ρₙ = (mₙ − 1)/(2ⁿ − mₙ + 1). For n ≥ 5,
-   (1 − ρₙ)(1 − qₙ) ≤ 1 − Tₙ/Qₙ ≤ 1 − qₙ. Hence the conjecture holds if and
+   ρₙ = (mₙ − 1)/(2ⁿ − mₙ + 1). For every n,
+   (1 − ρₙ)(1 − qₙ) ≤ 1 − Tₙ/Qₙ ≤ 1 − qₙ (the lower bound has content once
+   ρₙ < 1, that is n ≥ 5). Hence the conjecture holds if and
    only if μₙ ∼ C(2ⁿ − 1, mₙ − 1).
 2. *Sufficient condition (Corollary B).* If mₙ distinct uniformly random
    points of {−1,+1}ⁿ have linearly dependent vectors φ(x) with probability
@@ -28,8 +29,10 @@ lim_{n→∞} Tₙ/Qₙ = 1.
 4. *Exact values (Proposition D, computer-assisted).* T₃ = Q₃ = 254,
    T₄ = 57,574 (Q₄ = 61,654) and T₅ = 1,414,120,376 (Q₅ = 2³¹).
 
-Monte Carlo estimates of qₙ for 6 ≤ n ≤ 13 ([METHODS.md](METHODS.md)) fit
-the rate 1 − Tₙ/Qₙ ∼ n¹⁴/(6144 · 16ⁿ) predicted by generalized 3-cubes. That
+Monte Carlo estimates of qₙ for 6 ≤ n ≤ 13 ([METHODS.md](METHODS.md)) approach
+the generalized-3-cube prediction E[Y]/8 of PROOF.md, Section 6 (ratio 2.4 at
+n = 8, 1.2 at n = 10, 1.1 to 1.2 at n = 11 to 13), whose asymptotic form is
+n¹⁴/(6144 · 16ⁿ). That
 rate, and with it the conjecture, is stated as a conjecture (PROOF.md,
 Section 6), not proved.
 

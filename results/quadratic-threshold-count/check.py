@@ -6,7 +6,7 @@ arrangement in R^m (m = 1 + n + C(n,2)) with normals phi(x) = (1, x_i, x_i x_j),
 and also the number of NBC sets of the matroid of these vectors.
 Q_n = 2 sum_{j<m} C(2^n - 1, j).
 
-Quick mode (about a minute):
+Quick mode (about 15 seconds):
   1. T_3 and T_4 by Zaslavsky's formula over all subsets (pure Python, ranks mod
      2^61 - 1, exact by Hadamard's bound), and the smallest dependent set (8).
   2. If a C compiler is available: count_regions.c for n = 3, 4 in two orders,

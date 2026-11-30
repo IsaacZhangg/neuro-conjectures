@@ -33,3 +33,11 @@ Checked 2026-11-30.
   Singularity of random Bernoulli matrices. Ann. of Math. 191 (2020)
   593–634. Singularity bounds for independent entries, cited in PROOF.md,
   Section 5, as the kind of estimate that is missing here.
+- T. Brylawski. The broken-circuit complex. Trans. Amer. Math. Soc. 234
+  (1977) 417–433; A. Björner. The homology and shellability of matroids and
+  geometric lattices. In Matroid Applications, Cambridge (1992); P. Orlik and
+  H. Terao. Arrangements of Hyperplanes. Springer (1992). The reduced broken
+  circuit complex and the external-activity description of NBC bases.
+- A. M. Odlyzko. On subspaces spanned by random selections of ±1 vectors.
+  J. Combin. Theory Ser. A 47 (1988) 124–133. The degree-one analogue of the
+  route in PROOF.md, Section 4.
