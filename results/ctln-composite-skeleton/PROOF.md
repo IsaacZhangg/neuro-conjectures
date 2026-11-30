@@ -54,7 +54,9 @@ only if the N × N system
 
 has a solution with X > 0. The map x ↦ (Σ_{k∈τ_i} x_k)_i is a bijection from
 solutions of (I - W)x = θ1 to solutions of (★); in particular I - W is
-invertible if and only if D - Ŵ is.
+invertible if and only if D - Ŵ is (a square system has exactly one solution
+exactly when its matrix is invertible, and the bijection preserves the number
+of solutions).
 
 *Proof.* Let x solve (I - W)x = θ1 and put X_i = Σ_{k∈τ_i} x_k. For k ∈ τ_i,
 
@@ -145,9 +147,13 @@ if δ² > p(2δ + ε).
 
 If p ≥ δ²/(2δ + ε), every solution has X_3 ≤ 0 when X_0 > 0, so no solution of
 (★) is positive and the composite is not permitted (this direction uses only
-that I - W_C is invertible).
+that I - W_C is invertible, which Lemma 1 needs). The range
+[δ²/(2δ + ε), δ) contains one point, p* = δ²(2δ + 4 - ε)/(2δ² + 4δ + ε), where
+D - Ŵ is singular; there (★) may have many solutions, but none is positive by
+the same argument. I₂ has p = δ/2 < p*.
 
-If p < δ²/(2δ + ε), all four X_i have the sign of X_0, and row 2 gives
+If p < δ²/(2δ + ε), row 2 together with the row differences above is
+equivalent to (★). All four X_i have the sign of X_0, and row 2 gives
 X_0[(1 + δ)κ - (2δ + ε)] = θ with κ = S/X_0 = (4δ + ε)/δ - ε/(δ - p). From
 δ - p > δ(δ + ε)/(2δ + ε) we get κ > (4δ + 3ε)/(δ + ε) > 3, so
 (1 + δ)κ > 3 + 3δ > 2δ + ε and X_0 > 0. Hence X > 0 and the composite is
@@ -194,7 +200,8 @@ numerator and denominator have a fixed sign on the box.
 
 ## Corollary 6 (smallest counterexample)
 
-Every counterexample to the backward direction has at least 5 vertices, so
+At nondegenerate parameters (so every I - W_i is invertible), every
+counterexample to the backward direction has at least 5 vertices, so
 Theorem 3 is a smallest one. A counterexample needs N ≥ 4 skeleton vertices
 (Theorem 5), and at least one component with two or more vertices (if every
 component is a single vertex, G is Ĥ).
@@ -213,6 +220,8 @@ conjecture exactly, and every failure already appears with a single I₂.
 ## What is not proved
 
 - Proposition 7 is a finite computation at one parameter point; the 8 failures
-  are not checked symbolically for all parameters (Theorem 3 is).
+  are not checked symbolically for all parameters here (Theorem 3 is). The
+  independent review (REVIEW.md) found that 7 of the 8 hold symbolically on the
+  whole legal region; that check is not in check.py.
 - For N ≥ 5 we give no classification. Lemma 1 reduces any instance to an
   N × N system; the corner condition is a sufficient test for a skeleton.
