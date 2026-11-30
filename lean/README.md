@@ -39,6 +39,9 @@ monotonicity step of
 `NeuroConjectures/MajorityDynamics.lean` proves the deterministic step lemmas
 (Lemma 1, monotonicity, oddness, locality) of
 [results/diluted-hopfield-near-retrieval/](../results/diluted-hopfield-near-retrieval/).
+`NeuroConjectures/SphericalExpEnergy.lean` proves the energy descent, the
+energy bound near the pattern, the invariant ball and the slope bound of
+[results/spherical-exp-basin/](../results/spherical-exp-basin/).
 `NeuroConjectures/Basic.lean` states no result; it only checks that the
 toolchain and Mathlib build.
 

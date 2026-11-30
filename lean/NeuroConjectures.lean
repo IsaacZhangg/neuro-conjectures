@@ -17,3 +17,4 @@ import NeuroConjectures.FeedbackAlignment
 import NeuroConjectures.WillshawDecoder
 import NeuroConjectures.SmoothedFlip
 import NeuroConjectures.MajorityDynamics
+import NeuroConjectures.SphericalExpEnergy
