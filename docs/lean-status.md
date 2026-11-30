@@ -58,6 +58,13 @@ No Lean formalization. Written proofs with constants certified by exact
 rational arithmetic, cross-checked with Arb (computer-assisted part).
 [Result](../results/hopfield-rigorous-bound/)
 
+## Total Hurwitzness does not force global exponential stability
+
+No Lean formalization. Written proof with a computer-assisted step: exact
+rational checks and an Arb ball-arithmetic certificate in check.py, which the
+proof depends on.
+[Result](../results/total-hurwitz-ges/)
+
 ## Tree committee machine capacity, K = 3
 
 No Lean formalization. Written proof with Arb-certified constants

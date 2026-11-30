@@ -1,5 +1,20 @@
 # History
 
+## 2026-11-30: Total Hurwitzness does not force global exponential stability (new result)
+
+New result [results/total-hurwitz-ges/](results/total-hurwitz-ges/), from
+target 37 in docs/candidates.md (Nozari and Cortés, Conjecture IV.10,
+sufficiency direction). Status Disproved, verification ⬜: an explicit
+3-neuron linear-threshold network with rational weights whose −I+W is totally
+Hurwitz and satisfies Assumption 1, and whose unique equilibrium is unstable,
+for ReLU and for caps 1. The proof is written, with a computer-assisted step
+(exact rational checks and an Arb ball-arithmetic certificate in check.py).
+It passed an independent agent review; it has not been checked by a person.
+Ranked 2 in the README Results table; the predictive coding and tree
+committee results move from 5 to 6 and the C. elegans result from 7 to 8.
+Target 37 in docs/candidates.md gains a Result line; its wording is
+unchanged.
+
 ## 2026-11-30: Proper sources in threshold-linear networks verified in Lean
 
 [results/ctln-proper-sources/](results/ctln-proper-sources/) moves from ⬜ to
