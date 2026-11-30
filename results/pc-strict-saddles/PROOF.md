@@ -35,10 +35,16 @@ P = W_L Γ,  S = I + W_L A W_Lᵀ,  (0.1)
 because W_{L:ℓ} = W_L W_{L−1:ℓ} for 2 ≤ ℓ ≤ L − 1 and W_{L:L} = W_L. Write
 B = Γ Σxx Γᵀ ⪰ 0 and U = range(W_L) ⊆ R^{d_y}.
 
-**Definitions** (as in the source). A critical point is a θ with ∇F*(θ) = 0.
-A saddle is a critical point that is neither a local minimum nor a local
-maximum. A saddle is strict if the Hessian ∇²F*(θ) has a negative eigenvalue,
-and non-strict otherwise (Hessian positive semidefinite).
+**Definitions.** A critical point is a θ with ∇F*(θ) = 0. We call a critical
+point that is neither a local minimum nor a local maximum a saddle. It is
+strict if the Hessian ∇²F*(θ) has a negative eigenvalue, and non-strict
+otherwise (Hessian positive semidefinite). The source's Definition 1 is
+slightly different: it calls any critical point with a negative Hessian
+eigenvalue a strict saddle (this includes local maxima), and a critical point
+with a positive semidefinite Hessian and an escape direction at higher order a
+non-strict saddle. The counterexamples below are non-strict saddles under both
+readings, and the positive results (negative eigenvalue at every critical
+point that is not a global minimum) are strict under both.
 
 **Fact 0.1** (residual floor). Let Π_X = Xᵀ(XXᵀ)⁺X, the orthogonal projection
 onto the row space of X, and Σ_res = Y(I − Π_X)Yᵀ/N = Σyy − Σyx Σxx⁺ Σxy.
@@ -156,7 +162,16 @@ So F* ≤ tr M / (2(1 + c²)) → 0 as c → ∞. ∎
 N ≥ d_x + d_y, so Theorem 2 covers typical noisy regression data. It says more
 than the conjecture asks: for such data the equilibrated energy has no local
 minima at all, and when the last hidden layer is at least as wide as the
-output its infimum 0 is approached only as ‖W_L‖ → ∞ and ‖W_{L−1}‖ → 0.
+output its infimum 0 is approached only along weight paths that leave every
+bounded set, since F* has no minimiser. For L = 2 the proof's path has
+‖W_L‖ → ∞; for L ≥ 3 other paths work too, some with ‖W_L‖ bounded.
+
+*Remark (a claim in the source).* Innocenti et al., Appendix A.3.3, state that
+W_L = 0 is a necessary condition for the gradient of F* to vanish. That is not
+true for all data: with realizable data there are critical points with
+W_L ≠ 0, including the global minima the source itself describes in A.3.7.
+Lemma 1 and Theorem 2(a) give the correct version: W_L = 0 at every critical
+point when Σ_res ≻ 0.
 
 ## 3. Theorem 3 (an explicit non-strict saddle)
 
@@ -189,29 +204,42 @@ and averaging over the two samples gives F*. The third derivative is
 differentiation.
 
 *Remark.* On the line w_2 = 0 every point is critical with F* = ½. The points
-with |w_1| < 1 are strict saddles, the points with |w_1| = 1 are non-strict
-saddles, and the points with |w_1| > 1 are non-strict local minima that are
-not global (F* − ½ ≥ 0 nearby, while inf F* = 0, approached as w_1 → 0,
-w_2 → ∞). So this example also has spurious local minima.
+with |w_1| < 1 are local maxima (F* − ½ ≤ 0 nearby) with a negative Hessian
+eigenvalue, the points with |w_1| = 1 are non-strict saddles, and the points
+with |w_1| > 1 are non-strict local minima that are not global (F* − ½ ≥ 0
+nearby, while inf F* = 0, approached as w_1 → 0, w_2 → ∞). So this example
+also has spurious local minima.
+
+*Remark (relation to the squared-error loss).* With Σxy = 0 the squared-error
+loss ½ tr(Σyy − 2PΣxy + PΣxxPᵀ) = ½ tr Σyy + ½ tr(PΣxxPᵀ) is minimised by
+P = 0. So θ* is a global minimiser of the loss, and the non-strict saddle is
+created by the equilibration rather than inherited from a saddle of the loss.
+The source's motivating picture, that saddles of the loss become strict in F*,
+is about different points. The data here satisfy the source's standing
+assumption Σyy ≻ 0 (its Section 3.2).
 
 ## 4. Theorem 4 (non-strict saddles for every depth)
 
-**Theorem 4.** Assume Σxy = 0, Σxx ≻ 0 and Σyy ≠ 0, and
+**Theorem 4.** Assume Σxy = 0 (that is, XYᵀ = 0) and Σyy ≠ 0, and let
+r = rank X = rank Σxx. If
 
-n_{L−1} ≤ min(d_x, n_1, …, n_{L−2})  (for L = 2 this reads n_1 ≤ d_x).
+n_{L−1} ≤ min(r, n_1, …, n_{L−2})  (for L = 2 this reads n_1 ≤ r),
 
-Then F* has a non-strict saddle.
+then F* has a non-strict saddle.
 
 *Proof.* Let m = n_{L−1}. For 2 ≤ ℓ ≤ L − 1 let W_ℓ be the n_ℓ × n_{ℓ−1}
 matrix with I_m in its top-left block and zeros elsewhere (allowed since m ≤
 n_ℓ and m ≤ n_{ℓ−1}). Then K := W_{L−1:2} = [I_m 0] ∈ R^{m × n_1} (K = I_m if
 L = 2), which has full row rank, and A is fixed and positive definite (it
 depends only on W_2, …, W_{L−1}). Let λ = λ_max(Σyy) > 0. Choose
-V ∈ R^{m × d_x} with VVᵀ = I_m (possible since m ≤ d_x) and put
+V ∈ R^{m × d_x} with VVᵀ = I_m whose rows lie in range(Σxx) (possible since
+m ≤ r), let Σxx^{+1/2} be the square root of the pseudo-inverse, and put
 
-Γ_0 = (λA)^{1/2} V Σxx^{−1/2},  W_1 = Kᵀ(KKᵀ)⁻¹ Γ_0,  W_L = 0.
+Γ_0 = (λA)^{1/2} V Σxx^{+1/2},  W_1 = Kᵀ(KKᵀ)⁻¹ Γ_0,  W_L = 0.
 
-Then Γ = K W_1 = Γ_0 and B = Γ Σxx Γᵀ = λA. Call this point θ_0.
+Then Γ = K W_1 = Γ_0, and since Σxx^{+1/2} Σxx Σxx^{+1/2} is the orthogonal
+projection onto range(Σxx), which fixes the rows of V,
+B = Γ Σxx Γᵀ = (λA)^{1/2} VVᵀ (λA)^{1/2} = λA. Call this point θ_0.
 
 *Critical:* W_L = 0 and ΓΣxy = 0 because Σxy = 0, so θ_0 is critical by
 Fact 0.4, with F*(θ_0) = ½ tr Σyy.
@@ -283,13 +311,14 @@ hᵀΓX = 0; then c = 0 and φ″(0) = −μ hᵀ(A⁻¹ + W_LᵀW_L)⁻¹h < 0.
 
 ## 6. Corollary 6 (wide last hidden layer: true for all data)
 
-**Corollary 6.** If n_{L−1} > min(d_x, n_1, …, n_{L−2}) (for L = 2: n_1 > d_x),
+**Corollary 6.** If n_{L−1} > min(rank X, n_1, …, n_{L−2}) (for L = 2:
+n_1 > rank X; in particular whenever n_{L−1} > min(d_x, n_1, …, n_{L−2})),
 then for every data set (X, Y), every critical point of F* is either a global
 minimum with F* = 0 or has a Hessian with a negative eigenvalue. In particular
 every saddle is strict, and the conjecture holds for these architectures.
 
-*Proof.* Γ = W_{L−1}⋯W_1 factors through spaces of dimension d_x, n_1, …,
-n_{L−2}, so rank(ΓX) ≤ rank Γ ≤ min(d_x, n_1, …, n_{L−2}) < n_{L−1}. At a
+*Proof.* Γ = W_{L−1}⋯W_1 factors through spaces of dimension n_1, …,
+n_{L−2}, so rank(ΓX) ≤ min(rank X, n_1, …, n_{L−2}) < n_{L−1}. At a
 critical point with M ≠ 0, Proposition 5 gives a negative eigenvalue. At a
 critical point with M = 0, F* = 0 = min F*. ∎
 
@@ -297,14 +326,14 @@ critical point with M = 0, F* = 0 = min F*. ∎
 
 - The conjecture as stated ("all the saddles of the equilibrated energy are
   strict") is false: Theorems 3 and 4.
-- For uncorrelated data (Σxy = 0, Σxx ≻ 0, Σyy ≠ 0) Theorem 4 and
-  Corollary 6 give an exact architectural dichotomy: a non-strict saddle exists
-  if and only if n_{L−1} ≤ min(d_x, n_1, …, n_{L−2}).
+- For data with XYᵀ = 0 and Σyy ≠ 0, Theorem 4 and Corollary 6 give an
+  architectural dichotomy: a non-strict saddle exists if and only if
+  n_{L−1} ≤ min(rank X, n_1, …, n_{L−2}).
 - For data with Σ_res ≻ 0 and Σxy ≠ 0 (generic noisy data) the conjecture is
   true for every architecture (Theorem 2), and there are no local minima.
 - For architectures with a wide last hidden layer the conjecture is true for
   every data set (Corollary 6).
 - Not settled: data with Σxy ≠ 0 and singular Σ_res (for example exactly
-  realizable data Y = TX with N ≥ d_x) when n_{L−1} ≤ min(d_x, n_1, …,
+  realizable data Y = TX with N ≥ d_x) when n_{L−1} ≤ min(rank X, n_1, …,
   n_{L−2}). Random searches in check.py found only strict saddles there.
 - Nonlinear networks are not treated.

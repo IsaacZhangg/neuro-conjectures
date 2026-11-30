@@ -43,7 +43,7 @@ theorem energy_sub_F (w₁ w₂ z₁ z₂ : ℝ) :
         (4 * (1 + w₂ ^ 2)) := by
   have hb : (1 + w₂ ^ 2) ≠ 0 := by positivity
   unfold energy F
-  first | (field_simp; ring) | field_simp
+  field_simp; ring
 
 /-- `F` is the energy minimised over the hidden activities: the equilibrated
 energy. -/
@@ -54,9 +54,9 @@ theorem F_isLeast (w₁ w₂ : ℝ) :
   · show energy w₁ w₂ ((w₁ + w₂) / (1 + w₂ ^ 2)) ((w₂ - w₁) / (1 + w₂ ^ 2)) = F w₁ w₂
     have h := energy_sub_F w₁ w₂ ((w₁ + w₂) / (1 + w₂ ^ 2)) ((w₂ - w₁) / (1 + w₂ ^ 2))
     have e1 : (1 + w₂ ^ 2) * ((w₁ + w₂) / (1 + w₂ ^ 2)) - (w₁ + w₂) = 0 := by
-      first | (field_simp; ring) | field_simp
+      field_simp; ring
     have e2 : (1 + w₂ ^ 2) * ((w₂ - w₁) / (1 + w₂ ^ 2)) - (w₂ - w₁) = 0 := by
-      first | (field_simp; ring) | field_simp
+      field_simp; ring
     rw [e1, e2] at h
     have h0 : ((0 : ℝ) ^ 2 + 0 ^ 2) / (4 * (1 + w₂ ^ 2)) = 0 := by simp
     exact sub_eq_zero.mp (h.trans h0)
@@ -71,7 +71,7 @@ theorem F_isLeast (w₁ w₂ : ℝ) :
 theorem F_sub_half (a b : ℝ) : F a b - 1 / 2 = b ^ 2 * (a ^ 2 - 1) / (2 * (1 + b ^ 2)) := by
   have hb : (1 + b ^ 2) ≠ 0 := by positivity
   unfold F
-  first | (field_simp; ring) | field_simp
+  field_simp; ring
 
 theorem F_one_zero : F 1 0 = 1 / 2 := by
   unfold F
@@ -96,7 +96,7 @@ theorem hasDerivAt_fst (a b : ℝ) :
     refine (((hasDerivAt_pow 2 a).mul_const (b ^ 2)).const_add 1).congr_deriv ?_
     norm_num
   refine (hn.div_const (2 * (1 + b ^ 2))).congr_deriv ?_
-  first | (field_simp; ring) | field_simp
+  field_simp
 
 /-- Partial derivative in `w₂`. -/
 theorem hasDerivAt_snd (a b : ℝ) :
@@ -109,7 +109,7 @@ theorem hasDerivAt_snd (a b : ℝ) :
     refine (((hasDerivAt_pow 2 b).const_add 1).const_mul 2).congr_deriv ?_
     norm_num
   refine (hn.div hd (show (2 : ℝ) * (1 + b ^ 2) ≠ 0 by positivity)).congr_deriv ?_
-  first | (field_simp; ring) | field_simp
+  field_simp; ring
 
 theorem deriv_fst (a b : ℝ) : deriv (fun x => F x b) a = a * b ^ 2 / (1 + b ^ 2) :=
   (hasDerivAt_fst a b).deriv
@@ -154,7 +154,7 @@ theorem not_isLocalMin : ¬ IsLocalMin (fun p : ℝ × ℝ => F p.1 p.2) ((1, 0)
   have h' : ∀ᶠ p in 𝓝 ((1, 0) : ℝ × ℝ), F 1 0 ≤ F p.1 p.2 := h
   have hc : Continuous (fun t : ℝ => ((1 - t, t) : ℝ × ℝ)) := by fun_prop
   have hT : Tendsto (fun t : ℝ => ((1 - t, t) : ℝ × ℝ)) (𝓝[>] 0) (𝓝 ((1, 0) : ℝ × ℝ)) := by
-    have := (hc.tendsto 0).mono_left nhdsWithin_le_nhds
+    have := (hc.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0))
     simpa using this
   have h1 : ∀ᶠ t in 𝓝[>] (0 : ℝ), F 1 0 ≤ F (1 - t) t := hT.eventually h'
   have h2 : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t := self_mem_nhdsWithin
@@ -176,7 +176,7 @@ theorem not_isLocalMax : ¬ IsLocalMax (fun p : ℝ × ℝ => F p.1 p.2) ((1, 0)
   have h' : ∀ᶠ p in 𝓝 ((1, 0) : ℝ × ℝ), F p.1 p.2 ≤ F 1 0 := h
   have hc : Continuous (fun t : ℝ => ((1 + t, t) : ℝ × ℝ)) := by fun_prop
   have hT : Tendsto (fun t : ℝ => ((1 + t, t) : ℝ × ℝ)) (𝓝[>] 0) (𝓝 ((1, 0) : ℝ × ℝ)) := by
-    have := (hc.tendsto 0).mono_left nhdsWithin_le_nhds
+    have := (hc.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0))
     simpa using this
   have h1 : ∀ᶠ t in 𝓝[>] (0 : ℝ), F (1 + t) t ≤ F 1 0 := hT.eventually h'
   have h2 : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t := self_mem_nhdsWithin
