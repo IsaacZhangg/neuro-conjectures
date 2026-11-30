@@ -33,6 +33,9 @@ the restriction step and the collapse certificates of
 `NeuroConjectures/FeedbackAlignment.lean` proves the error-decay,
 frozen-readout and sign-flip steps of
 [results/feedback-alignment-deep/](../results/feedback-alignment-deep/).
+`NeuroConjectures/WillshawDecoder.lean` proves the decoder reduction and the
+monotonicity step of
+[results/willshaw-fixed-weight-erasure/](../results/willshaw-fixed-weight-erasure/).
 `NeuroConjectures/Basic.lean` states no result; it only checks that the
 toolchain and Mathlib build.
 

@@ -503,7 +503,7 @@ results/tree-committee-k3/).
 - **Lean.** Moderate statement: uniform probability on fixed-cardinality Finsets and their erased subsets, Boolean incidence matrices, maxima, and a real limit. No continuous dynamics are needed.
 - **Area.** Attractor and associative memory
 - **Data.** None needed; this is a mathematical statement.
-- **Result.** Work in progress since 2026-11-30: [results/willshaw-fixed-weight-erasure/](../results/willshaw-fixed-weight-erasure/).
+- **Result.** Proved (both limits, plus a Poisson law and no limit at α_ρ), 2026-11-30: [results/willshaw-fixed-weight-erasure/](../results/willshaw-fixed-weight-erasure/).
 
 ## 33. Spherical exponential memory: is the one-step angle the eventual basin boundary?
 

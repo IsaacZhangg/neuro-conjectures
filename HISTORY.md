@@ -1,5 +1,23 @@
 # History
 
+## 2026-11-30: Fixed-activity Willshaw memory, one-step erasure threshold (new result, Proved)
+
+[results/willshaw-fixed-weight-erasure/](results/willshaw-fixed-weight-erasure/)
+moves from Open to Proved, verification ⬜ to 🟡. Theorem A proves the
+threshold that Gripon, Heusel, Löwe and Vermet expected in their Remark 4.4:
+with messages of exactly c = ⌊log N⌋ active neurons and ⌊ρc⌋ erasures,
+one-step retrieval succeeds with probability → 1 below α_ρ and → 0 above it,
+for every 0 ≤ ρ < 1. Theorem B gives the success probability as
+exp(−ν_N) + o(1) with a Poisson limit for the spurious neurons, and
+Corollary C shows there is no limit at α = α_ρ. New Lean module
+WillshawDecoder (decoder reduction and monotonicity; axiom audit passed).
+check.py: brute-force decoder, exact inclusion–exclusion to N = 10³⁰, Monte
+Carlo at N = 10⁴. An independent agent review found no error; its points
+(erasure-rule wording, the order of choices in the no-limit argument,
+notation, loose check tolerances) are fixed and recorded in REVIEW.md.
+README rank 10; the 13-rank group moves to 14. Target 32's Result line is
+updated; its wording is unchanged.
+
 ## 2026-11-30: Spherical exponential memory basin boundary (work in progress)
 
 New folder [results/spherical-exp-basin/](results/spherical-exp-basin/),
