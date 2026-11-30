@@ -30,6 +30,9 @@ open Set Metric
 
 namespace NeuroConjectures.SevenNeuronCodes
 
+-- Some `decide` checks below unfold nested `Finset` literals.
+set_option maxRecDepth 10000
+
 /-- The code of a family of sets: all `σ` such that some point lies in exactly
 the sets indexed by `σ`. -/
 def code {X : Type*} (U : Fin 7 → Set X) : Set (Finset (Fin 7)) :=
@@ -51,12 +54,16 @@ lemma K_F0 : ∀ σ ∈ K, (0 : Fin 7) ∈ σ → (1 : Fin 7) ∈ σ → (2 : Fi
 /-- (F1) Every codeword containing 2 and 3 contains 1 or 6. -/
 lemma K_F1 : ∀ σ ∈ K, (1 : Fin 7) ∈ σ → (2 : Fin 7) ∈ σ →
     (0 : Fin 7) ∈ σ ∨ (5 : Fin 7) ∈ σ := by
-  decide
+  intro σ hσ
+  simp only [K, Finset.mem_insert, Finset.mem_singleton] at hσ
+  rcases hσ with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 /-- (F2) Every codeword containing 1 and 2 contains 3 or 7. -/
 lemma K_F2 : ∀ σ ∈ K, (0 : Fin 7) ∈ σ → (1 : Fin 7) ∈ σ →
     (2 : Fin 7) ∈ σ ∨ (6 : Fin 7) ∈ σ := by
-  decide
+  intro σ hσ
+  simp only [K, Finset.mem_insert, Finset.mem_singleton] at hσ
+  rcases hσ with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 /-- (F3) No codeword contains 1, 2, 3, 6 and 7. -/
 lemma K_F3 : ∀ σ ∈ K, (0 : Fin 7) ∈ σ → (1 : Fin 7) ∈ σ → (2 : Fin 7) ∈ σ →
@@ -254,8 +261,10 @@ def C4 : Finset (Finset (Fin 5)) :=
 /-- Neurons 1..5 of the write-up, as a map `Fin 5 → Fin 7`. -/
 def ι5 (i : Fin 5) : Fin 7 := ⟨i.val, by have := i.isLt; omega⟩
 
-lemma restrict_K : ∀ σ ∈ K, (Finset.univ.filter fun i : Fin 5 => ι5 i ∈ σ) ∈ C4 := by
-  decide
+lemma restrict_K : ∀ σ ∈ K, ∃ τ ∈ C4, (Finset.univ.filter fun i : Fin 5 => ι5 i ∈ σ) = τ := by
+  intro σ hσ
+  simp only [K, Finset.mem_insert, Finset.mem_singleton] at hσ
+  rcases hσ with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 lemma lift_C4 : ∀ τ ∈ C4, ∃ σ ∈ K, (Finset.univ.filter fun i : Fin 5 => ι5 i ∈ σ) = τ := by
   decide
@@ -273,8 +282,9 @@ theorem code_restrict {X : Type*} (U : Fin 7 → Set X)
       ext i
       rw [Finset.mem_filter, ← hx i]
       simp [hz]
-    rw [hτ]
-    exact Finset.mem_coe.2 (restrict_K σ hσ)
+    obtain ⟨τ', hτ', hττ'⟩ := restrict_K σ hσ
+    rw [hτ, hττ']
+    exact Finset.mem_coe.2 hτ'
   · intro hτ
     obtain ⟨σ, hσ, hστ⟩ := lift_C4 τ (Finset.mem_coe.1 hτ)
     obtain ⟨x, hx⟩ := exists_point h σ hσ
@@ -292,7 +302,7 @@ theorem open_convex_restrict {E : Type*} [TopologicalSpace E] [AddCommGroup E] [
     (h : code U = (K : Set (Finset (Fin 7)))) :
     ∃ V : Fin 5 → Set E, (∀ i, IsOpen (V i)) ∧ (∀ i, Convex ℝ (V i)) ∧
       code5 V = (C4 : Set (Finset (Fin 5))) :=
-  ⟨fun i => U (ι5 i), fun i => ho _, fun i => hv _, code_restrict U h⟩
+  ⟨fun i => U (ι5 i), fun _ => ho _, fun _ => hv _, code_restrict U h⟩
 
 /-! ### Theorem 3: local goodness certificate (finite checks)
 
@@ -309,7 +319,27 @@ def Kmask : List Nat := [62, 39, 71, 75, 89, 7, 67, 73, 38, 10, 24, 2, 8, 0]
 
 /-- `Kmask` lists exactly the bitmasks of the codewords of `K`. -/
 theorem Kmask_spec : (∀ σ ∈ K, toMask σ ∈ Kmask) ∧ (∀ m ∈ Kmask, ∃ σ ∈ K, toMask σ = m) := by
-  decide
+  refine ⟨?_, ?_⟩
+  · intro σ hσ
+    simp only [K, Finset.mem_insert, Finset.mem_singleton] at hσ
+    rcases hσ with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  · intro m hm
+    simp [Kmask] at hm
+    rcases hm with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact ⟨{1, 2, 3, 4, 5}, by decide, by decide⟩
+    · exact ⟨{0, 1, 2, 5}, by decide, by decide⟩
+    · exact ⟨{0, 1, 2, 6}, by decide, by decide⟩
+    · exact ⟨{0, 1, 3, 6}, by decide, by decide⟩
+    · exact ⟨{0, 3, 4, 6}, by decide, by decide⟩
+    · exact ⟨{0, 1, 2}, by decide, by decide⟩
+    · exact ⟨{0, 1, 6}, by decide, by decide⟩
+    · exact ⟨{0, 3, 6}, by decide, by decide⟩
+    · exact ⟨{1, 2, 5}, by decide, by decide⟩
+    · exact ⟨{1, 3}, by decide, by decide⟩
+    · exact ⟨{3, 4}, by decide, by decide⟩
+    · exact ⟨{1}, by decide, by decide⟩
+    · exact ⟨{3}, by decide, by decide⟩
+    · exact ⟨∅, by decide, by decide⟩
 
 /-- `a ⊆ b` for bitmasks. -/
 def subB (a b : Nat) : Bool := a &&& b == a
