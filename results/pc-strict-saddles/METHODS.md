@@ -11,7 +11,7 @@ against the closed form.
 ## How the results were found
 
 1. **Numerical search (exploratory).** For several architectures and data
-   types (noisy regression data, exactly realizable data, uncorrelated data),
+   types (noisy regression data, exactly realizable data, data with XYᵀ = 0),
    critical points of F* were found by minimising ‖∇F*‖² with
    Levenberg–Marquardt from many random and sparse starting points (jax for
    exact gradients and Hessians in float64, scipy least_squares). A point was

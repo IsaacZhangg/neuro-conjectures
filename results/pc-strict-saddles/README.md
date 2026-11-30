@@ -22,9 +22,9 @@ F* − ½ = w_2²(w_1² − 1)/(2(1 + w_2²)) takes both signs in every
 neighbourhood. So (1, 0) is a saddle whose Hessian has no negative
 eigenvalue.
 
-**Every depth (Theorem 4).** The same happens for any depth whenever the
-inputs and targets are uncorrelated (Σxy = 0, Σxx ≻ 0, Σyy ≠ 0) and the last
-hidden layer is no wider than the input and every earlier hidden layer.
+**Every depth (Theorem 4).** The same happens for any depth whenever
+XYᵀ = 0 (Σxy = 0) and Σyy ≠ 0, and the last hidden layer is no wider than
+rank X and every earlier hidden layer.
 
 **Where the conjecture is true.**
 
@@ -36,8 +36,8 @@ hidden layer is no wider than the input and every earlier hidden layer.
   earlier hidden layer: every critical point is a global minimum or has a
   negative Hessian eigenvalue (Corollary 6).
 
-For uncorrelated data the two results meet exactly: a non-strict saddle
-exists if and only if n_{L−1} ≤ min(d_x, n_1, …, n_{L−2}).
+For data with XYᵀ = 0 and Σyy ≠ 0 the two results meet: a non-strict saddle
+exists if and only if n_{L−1} ≤ min(rank X, n_1, …, n_{L−2}).
 
 ## Files
 
@@ -54,10 +54,15 @@ exists if and only if n_{L−1} ≤ min(d_x, n_1, …, n_{L−2}).
 
 ## Scope and limits
 
-- The counterexamples need Σxy = 0, inputs and targets with zero
-  cross-covariance. They are not robust: any small change of the data that
-  makes Σxy ≠ 0 and Σ_res ≻ 0 leaves only strict saddles (Theorem 2). So the
-  conjecture is false as stated but true for generic noisy data.
+- The counterexamples need degenerate data, XYᵀ = 0. For such data the
+  non-strict saddles sit at global minimisers of the squared-error loss
+  (P = 0), so they are created by the equilibration and do not bear on the
+  source's motivating picture, that saddles of the loss become strict in the
+  equilibrated energy. The data do satisfy the source's standing assumption
+  Σyy ≻ 0, and the conjecture as written has no data condition.
+- They are not robust: any small change of the data that makes Σxy ≠ 0 and
+  Σ_res ≻ 0 leaves only strict saddles (Theorem 2). So the conjecture is false
+  as stated but true for generic noisy data.
 - Not settled: data with Σxy ≠ 0 and singular Σ_res (for example exactly
   realizable targets Y = TX) when the last hidden layer is narrow. Numerical
   searches found only strict saddles there.

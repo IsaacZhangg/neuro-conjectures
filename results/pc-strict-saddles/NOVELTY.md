@@ -22,6 +22,11 @@ Figure 6).
 
 - The two theorems above (origin, zero-rank saddles with W_L = 0). Nothing
   else about the critical points of F* is proved in the source.
+- The source's Appendix A.3.3 asserts that W_L = 0 is a necessary condition
+  for a critical point, for all data. That is not true in general (it fails
+  for realizable data, including the global minima of its own A.3.7). Lemma 1
+  and Theorem 2(a) in PROOF.md give the correct version, under Σ_res ≻ 0.
+  (Added 2026-11-30, from the agent review.)
 - The MSE loss of deep linear networks has non-strict saddles (Kawaguchi 2016;
   Achour, Malgouyres & Gerchinovitz 2021). That is the contrast the conjecture
   is about; it says nothing about F*.
