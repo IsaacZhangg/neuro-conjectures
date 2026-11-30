@@ -186,8 +186,11 @@ theorem tln_decay {n : ℕ} (W : Fin n → Fin n → ℝ) (θ : Fin n → ℝ) (
   have hTder : ∀ t, 0 ≤ t →
       HasDerivWithinAt T (∑ k, (-x t k + max (Y k t) 0)) (Ici 0) t := by
     intro t ht
+    have h := HasDerivWithinAt.sum (u := Finset.univ) (fun k _ => hder k t ht)
     rw [hT]
-    exact HasDerivWithinAt.sum (fun k _ => hder k t ht)
+    convert h using 1
+    ext s
+    rw [Finset.sum_apply]
   have hTlow : ∀ t, 0 ≤ t → (n : ℝ) * θ j - (1 + (1 + δ) * ((n : ℝ) - 1)) * T t
       ≤ ∑ k, (-x t k + max (Y k t) 0) := by
     intro t ht
@@ -267,12 +270,13 @@ theorem tln_decay {n : ℕ} (W : Fin n → Fin n → ℝ) (θ : Fin n → ℝ) (
             linarith) t ht
       have e0 : exp ((0 : ℝ) * 1) = 1 := by simp
       rw [e0, mul_one] at h
-      have hE : t * 1 + 1 ≤ exp (t * 1) := Real.add_one_le_exp _
+      have hE : t + 1 ≤ exp t := Real.add_one_le_exp t
       by_cases hd : x t i - θ i ≤ 0
       · have := le_max_right (x 0 i - θ i) 0
         linarith
       · push_neg at hd
         have h3 := mul_le_mul_of_nonneg_left hE hd.le
+        have h4 := mul_nonneg hd.le ht
         have := le_max_left (x 0 i - θ i) 0
         nlinarith
   -- Step 5: the source is either zero from t0 on, or positive from t0 on.
