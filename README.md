@@ -35,7 +35,7 @@ medical advice.
 | **2.** [Rigorous Hopfield energy-barrier bound, α ≥ 0.1295 for ±1 patterns](results/hopfield-rigorous-bound/) | Theorem | ⬜ |
 | **2.** [Total Hurwitzness does not force global exponential stability (Nozari–Cortés Conjecture IV.10 disproved)](results/total-hurwitz-ges/) | Theorem | ⬜ |
 | **2.** [Every union of local fixed points glues around a directional cycle (Parmelee et al. Conjecture 1.6 proved)](results/ctln-directional-cycles/) | Theorem | 🟡 |
-| **2.** [Linear-threshold networks with unequal leak rates: Lyapunov diagonal stability gives global stability (Betteti et al. Conjecture 1 proved)](results/diagonal-lyapunov-leaks/) | Theorem | 🟡 |
+| **2.** [Linear-threshold networks with unequal leak rates: Lyapunov diagonal stability gives global stability (Retnaraj et al. Conjecture 1 proved)](results/diagonal-lyapunov-leaks/) | Theorem | 🟡 |
 | **8.** [Strict-saddle conjecture for predictive coding energy is false (explicit non-strict saddle)](results/pc-strict-saddles/) | Theorem | 🟡 |
 | **8.** [Tree committee machine, K = 3: capacity at least 1.55 (new proved lower bound)](results/tree-committee-k3/) | Theorem | ⬜ |
 | **10.** [Six-neuron code FiveFac127 is open convex, with minimal dimension 3](results/fivefac127-convex/) | Theorem | ✅ |

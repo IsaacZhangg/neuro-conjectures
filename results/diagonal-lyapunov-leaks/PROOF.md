@@ -24,8 +24,10 @@ No relation between D and P, and no commutation of D with W, is assumed.
 3. x* is Lyapunov stable relative to X, and every solution starting in X
    converges to x*.
 
-So Conjecture 1 of Betteti et al. (arXiv:2512.05252) holds, for every
-positive diagonal D.
+So Conjecture 1 of Retnaraj et al. (arXiv:2604.16710) holds, for every
+positive diagonal D. This is the clip (saturation) case of Conjecture 1
+of Betteti et al. (arXiv:2512.05252); their general form, with any
+activation meeting their Assumption 3, is not covered.
 
 ## Change of variables
 
