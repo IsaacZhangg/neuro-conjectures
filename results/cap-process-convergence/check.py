@@ -10,8 +10,14 @@ scattered blobs), and checks that
     (Theorem A of the planned proof), and
 (2) every orbit stops at a set whose symmetric difference with the disk of the
     same area centred at its centroid is small (deficit below 0.05).
+It also
+(3) computes, by adaptive quadrature, the energies of the band and of a disk of
+    area 1/2 on the torus R^2/Z^2 with the periodized Gaussian, sigma = 0.05
+    (PROOF.md Section 6), and checks E(band) - E(disk) > 1e-4; and
+(4) runs the process with a Mexican-hat kernel from a disk and records that the
+    disk breaks into several pieces (PROOF.md Section 7, not a claim).
 
-Exit 0 if both hold for every start, 1 otherwise. Writes check-output.json.
+Exit 0 if (1) to (3) hold, 1 otherwise. Writes check-output.json.
 
     python check.py --quick    # under a minute, 256 x 256 grid
     python check.py            # a few minutes, 512 x 512 grid
@@ -26,16 +32,19 @@ from pathlib import Path
 
 import numpy as np
 from numpy.fft import irfft2, rfft2
+from scipy import integrate
+from scipy.ndimage import label
 
 
-def setup(N, L, sigma):
+def setup(N, L, sigma, kernel=None):
     h = 2 * L / N
     x = (np.arange(N) - N / 2 + 0.5) * h
     X, Y = np.meshgrid(x, x, indexing="ij")
     k = np.arange(2 * N)
     k = np.where(k < N, k, k - 2 * N) * h
     KX, KY = np.meshgrid(k, k, indexing="ij")
-    g = np.exp(-(KX**2 + KY**2) / (2 * sigma**2))
+    R2 = KX**2 + KY**2
+    g = np.exp(-R2 / (2 * sigma**2)) if kernel is None else kernel(np.sqrt(R2))
     return dict(N=N, h=h, X=X, Y=Y, G=rfft2(g) * h * h)
 
 
@@ -86,6 +95,37 @@ def starts(S, R, rng):
     return out
 
 
+def torus_energies(sigma=0.05, alpha=0.5, tol=1e-13):
+    """Energies of the band of width alpha and of a disk of area alpha on
+    R^2/Z^2 with g(x) = sum_k exp(-|x+k|^2/(2 sigma^2))."""
+    G1 = lambda u: np.exp(-u * u / (2 * sigma**2))
+    Z = np.sqrt(2 * np.pi) * sigma
+    e1 = sum(integrate.quad(lambda u: G1(u + k) * (alpha - abs(u)), -alpha, alpha,
+                            points=[0.0], epsabs=tol, epsrel=tol, limit=200)[0]
+             for k in range(-3, 4))
+    band = Z * e1
+    r = np.sqrt(alpha / np.pi)
+
+    def lens(d):
+        if d >= 2 * r:
+            return 0.0
+        return 2 * r * r * np.arccos(d / (2 * r)) - d / 2 * np.sqrt(4 * r * r - d * d)
+
+    own = 2 * np.pi * integrate.quad(
+        lambda p: p * np.exp(-p * p / (2 * sigma**2)) * lens(p), 0, 2 * r,
+        points=[10 * sigma], epsabs=tol, epsrel=tol, limit=400)[0]
+    images = 0.0
+    for kx in range(-2, 3):
+        for ky in range(-2, 3):
+            if kx == 0 and ky == 0:
+                continue
+            f = lambda th, p: p * lens(p) * np.exp(
+                -((p * np.cos(th) + kx) ** 2 + (p * np.sin(th) + ky) ** 2) / (2 * sigma**2))
+            images += integrate.dblquad(f, 0, 2 * r, 0, 2 * np.pi,
+                                        epsabs=1e-15, epsrel=1e-10)[0]
+    return band, own + images, 2 * np.pi * sigma**2
+
+
 def main(quick):
     t0 = time.time()
     N = 256 if quick else 512
@@ -104,18 +144,39 @@ def main(quick):
             if (B == A).all():
                 break
             A = B
-        mono = all(b >= a - 1e-9 * abs(a) for a, b in zip(energies, energies[1:]))
+        mono = bool(all(b >= a - 1e-9 * abs(a) for a, b in zip(energies, energies[1:])))
         dfc = deficit(S, A)
-        good = mono and dfc < 0.05
-        ok &= good
+        good = bool(mono and dfc < 0.05)
+        ok &= bool(good)
         rows.append(dict(start=name, steps=steps, energy_monotone=mono,
                          final_energy=energies[-1], final_disk_deficit=dfc,
                          passed=good))
         print(f"{name:12s} steps={steps:3d} monotone={mono} "
               f"E={energies[-1]:.3f} deficit={dfc:.4f} {'ok' if good else 'FAIL'}")
+    band, dsk, gl1 = torus_energies()
+    gap = band - dsk
+    band, dsk, gap = float(band), float(dsk), float(band - dsk)
+    torus_ok = bool(gap > 1e-4)
+    ok &= torus_ok
+    print(f"torus sigma=0.05: E(band)={band:.12f} E(disk)={dsk:.12f} "
+          f"gap={gap:.3e} delta={gap / (4 * gl1):.4f} {'ok' if torus_ok else 'FAIL'}")
+    # Mexican hat (not radially decreasing, not positive definite): observation only
+    Sm = setup(N, L, sigma, kernel=lambda r: np.exp(-r**2 / 2) - 0.6 * np.exp(-r**2 / 8))
+    A, _ = cap(Sm, disk(Sm, 0, 0, R).astype(float), K)
+    for msteps in range(1, 400):
+        B, _ = cap(Sm, A.astype(float), K)
+        if (B == A).all():
+            break
+        A = B
+    pieces = int(label(A)[1])
+    print(f"mexican hat from a disk: stopped after {msteps} steps in {pieces} pieces")
     out = dict(mode="quick" if quick else "full", grid=N, half_width=L,
-               sigma=sigma, ball_radius=R, cells=K, results=rows, all_passed=ok,
-               python=platform.python_version(), numpy=np.__version__,
+               sigma=sigma, ball_radius=R, cells=K, results=rows,
+               torus=dict(sigma=0.05, alpha=0.5, energy_band=band, energy_disk=dsk,
+                          gap=gap, g_l1=gl1, delta=gap / (4 * gl1), passed=torus_ok),
+               mexican_hat_from_disk=dict(steps=msteps, pieces=pieces),
+               all_passed=ok,
+               python=platform.python_version(), numpy=np.__version__, scipy=__import__('scipy').__version__,
                seconds=round(time.time() - t0, 1))
     Path(__file__).with_name("check-output.json").write_text(
         json.dumps(out, indent=2) + "\n")
