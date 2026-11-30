@@ -39,6 +39,9 @@ def OrthBelow (n d : ℕ) (f : Finset ℕ → ℝ) : Prop :=
 noncomputable def supp (n : ℕ) (f : Finset ℕ → ℝ) : Finset (Finset ℕ) :=
   (range n).powerset.filter (fun S => f S ≠ 0)
 
+lemma range_succ' (n : ℕ) : range (n + 1) = insert n (range n) := by
+  ext x; simp only [mem_range, mem_insert]; omega
+
 lemma inter_insert_eq {T S : Finset ℕ} {a : ℕ} (ha : a ∉ T) :
     T ∩ insert a S = T ∩ S := by
   ext x
@@ -76,12 +79,12 @@ lemma card_supp_succ (n : ℕ) (f : Finset ℕ → ℝ) :
       (supp n f).card + (supp n (fun S => f (insert n S))).card := by
   unfold supp
   simp only [card_filter]
-  rw [range_succ, sum_powerset_insert notMem_range_self]
+  rw [range_succ', sum_powerset_insert notMem_range_self]
 
 lemma sum_succ (n : ℕ) (F : Finset ℕ → ℝ) :
     ∑ S ∈ (range (n + 1)).powerset, F S =
       ∑ S ∈ (range n).powerset, (F S + F (insert n S)) := by
-  rw [range_succ, sum_powerset_insert notMem_range_self, sum_add_distrib]
+  rw [range_succ', sum_powerset_insert notMem_range_self, sum_add_distrib]
 
 lemma not_mem_of_mem_powerset_range {n : ℕ} {S : Finset ℕ}
     (hS : S ∈ (range n).powerset) : n ∉ S := by
@@ -144,7 +147,7 @@ theorem support_lower_bound :
           intro T hT hTd
           have hnT : n ∉ T := fun h => by simpa using hT h
           have hT' : insert n T ⊆ range (n + 1) := by
-            rw [range_succ]; exact insert_subset_insert n hT
+            rw [range_succ']; exact insert_subset_insert n hT
           have hcard : (insert n T).card < d + 1 := by
             rw [card_insert_of_notMem hnT]; omega
           have := hf (insert n T) hT' hcard
@@ -160,7 +163,7 @@ theorem support_lower_bound :
             intro S hS
             have a := hh0 S hS; have b := hneg S hS
             simp only [hh] at a; linarith
-          rw [range_succ, powerset_insert, mem_union] at hS
+          rw [range_succ', powerset_insert, mem_union] at hS
           rcases hS with hS | hS
           · exact key S hS
           · obtain ⟨U, hU, rfl⟩ := mem_image.1 hS
