@@ -4,10 +4,11 @@ Audit date: 2026-11-29, before any proof or search work. Done by an AI agent
 (Firecrawl paper search and citation graph, full-text queries of the PDFs
 below; Exa was unavailable).
 
-## Verdict: open
+## Verdict: open (before the work); new counterexample (after)
 
 No proof or counterexample of the sufficiency direction was found. Target 37
-in `docs/candidates.md` is still open as of this date.
+in `docs/candidates.md` is still open as of this date. See the addendum at
+the end for the check made after the counterexample was found.
 
 ## Target
 
@@ -45,3 +46,23 @@ and input d for which the exponential estimate fails.
 Known easy part, not claimed as new: for n = 2, a 2×2 matrix with all
 principal minors of the right sign is Lyapunov diagonally stable, and LDS
 gives GES. Any n = 2 write-up here is a check, not a result.
+
+## Addendum, 2026-11-30: check after the counterexample
+
+After finding the counterexample in PROOF.md we searched again for any
+published totally Hurwitz linear-threshold network without a globally stable
+equilibrium: Firecrawl paper search for "linear-threshold network oscillations
+limit cycle with totally Hurwitz weight matrix, unique unstable equilibrium"
+and "piecewise linear continuous switched system all modes Hurwitz unstable
+focus ReLU recurrent neural network counterexample", and a full-text query of
+Nozari, Planas and Cortés, arXiv:2103.00134. That paper builds oscillations
+from switching regions whose coefficient matrix is not Hurwitz (for E–I pairs,
+a > d + 2), so its networks are not totally Hurwitz. Nothing found refutes
+Conjecture IV.10.
+
+The mechanism (two Hurwitz modes glued continuously, unstable origin) is
+classical for general bimodal systems (Carmona, Freire, Ponce and Torres
+2005–2006), and is not claimed as new. What is new, as far as we found, is a
+totally Hurwitz linear-threshold network, satisfying Assumption 1, whose
+unique equilibrium is unstable, which disproves the sufficiency direction of
+Conjecture IV.10.
