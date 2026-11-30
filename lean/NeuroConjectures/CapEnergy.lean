@@ -67,16 +67,25 @@ lemma ind_injective {A B : Finset ι} (h : ind A = ind B) : A = B := by
   have := congrFun h i
   by_cases ha : i ∈ A <;> by_cases hb : i ∈ B <;> simp_all [ind]
 
+lemma sum_split {M : Type*} [AddCommMonoid M] (A B : Finset ι) (f : ι → M) :
+    ∑ i ∈ A, f i = ∑ i ∈ A ∩ B, f i + ∑ i ∈ A \ B, f i := by
+  rw [← Finset.sum_union (Finset.disjoint_left.mpr fun x hx hx' =>
+    (Finset.mem_sdiff.mp hx').2 (Finset.mem_inter.mp hx).2)]
+  congr 1
+  ext x
+  by_cases hx : x ∈ B <;> simp [hx]
+
 /-- Swapping the neurons of `A \ B` for those of `B \ A` cannot lower the
 total of a function that is larger on `B` than off it. -/
 lemma cap_sum_ge (f : ι → ℝ) (A B : Finset ι) (hcard : B.card = A.card)
     (htop : ∀ a ∈ B, ∀ b ∉ B, f b ≤ f a) : ∑ i ∈ A, f i ≤ ∑ i ∈ B, f i := by
-  have hA := Finset.sum_inter_add_sum_diff A B f
-  have hB := Finset.sum_inter_add_sum_diff B A f
+  have hA := sum_split A B f
+  have hB := sum_split B A f
   rw [Finset.inter_comm] at hB
   have hc : (A \ B).card = (B \ A).card := by
-    have h1 := Finset.card_sdiff_add_card_inter A B
-    have h2 := Finset.card_sdiff_add_card_inter B A
+    have h1 := sum_split A B (fun _ => (1 : ℕ))
+    have h2 := sum_split B A (fun _ => (1 : ℕ))
+    simp only [Finset.sum_const, smul_eq_mul, mul_one] at h1 h2
     rw [Finset.inter_comm] at h2
     omega
   suffices h : ∑ i ∈ A \ B, f i ≤ ∑ i ∈ B \ A, f i by linarith
