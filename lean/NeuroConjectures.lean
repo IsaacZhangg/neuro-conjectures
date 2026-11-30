@@ -18,3 +18,4 @@ import NeuroConjectures.WillshawDecoder
 import NeuroConjectures.SmoothedFlip
 import NeuroConjectures.MajorityDynamics
 import NeuroConjectures.SphericalExpEnergy
+import NeuroConjectures.SymmetricTLNStable
