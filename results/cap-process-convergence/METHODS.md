@@ -18,6 +18,25 @@ ever decreased (it never did) and the final disk deficit
 |A Δ D| / |A|, with D the disk of the same area at the centroid of A.
 Quick mode uses N = 256, L = 12; full mode N = 512, L = 20.
 
+## Torus quadratures
+
+For PROOF.md Section 6, check.py computes on R²/Z² with the periodized
+Gaussian of σ = 0.05 the energy of the band of width 1/2 (a one-dimensional
+integral against the triangle function, summed over images |k| ≤ 3) and of a
+disk of area 1/2 (the lens area of two overlapping disks against the Gaussian,
+summed over images |k_x|, |k_y| ≤ 2), with scipy's adaptive quadrature at
+tolerances 1e-10 to 1e-13. The values agree to about 15 digits with an
+independent 30-digit mpmath computation done while drafting:
+E(band) = 0.0072273245653, E(disk) = 0.0070701320778. Images farther out
+contribute below exp(−200).
+
+## Mexican-hat run
+
+With g(r) = exp(−r²/2) − 0.6 exp(−r²/8) (neither radially decreasing nor
+positive definite) the disk start breaks up and stops at nine pieces. This is
+an observation recorded to show that the hypotheses of Theorems B and C
+matter; it is not a claim.
+
 ## Grid effects
 
 The discrete process can stall at sets that are not disks, because a grid
