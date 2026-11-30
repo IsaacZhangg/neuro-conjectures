@@ -134,6 +134,11 @@ computer checks. Details in
 Work in progress. No Lean formalization yet.
 [Result](../results/feedback-alignment-deep/)
 
+## Diagonal Lyapunov stability with unequal leak rates
+
+Work in progress. No Lean formalization yet.
+[Result](../results/diagonal-lyapunov-leaks/)
+
 ## Neuropeptide links and C. elegans signal propagation
 
 Empirical claim; not a Lean target. [Result](../results/celegans-neuropeptides/)

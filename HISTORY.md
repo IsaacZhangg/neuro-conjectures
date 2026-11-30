@@ -10,11 +10,21 @@ conjecture is not settled. Theorem A shows (1 − ρₙ)(1 − qₙ) ≤ 1 − T
 divided by C(2ⁿ − 1, mₙ − 1), so the conjecture holds iff that ratio tends
 to 1; a singularity bound o(2⁻ⁿ) for random point sets would suffice; every
 circuit has at least 8 points. New exact value T₅ = 1,414,120,376 (ratio
-0.659), from an NBC counter in C. Monte Carlo up to n = 13 fits the
-conjectured rate 1 − Tₙ/Qₙ ∼ n¹⁴/(6144 · 16ⁿ) from generalized 3-cubes.
+0.659), from an NBC counter in C. Monte Carlo up to n = 13 approaches the
+generalized-3-cube prediction behind the conjectured rate
+1 − Tₙ/Qₙ ∼ n¹⁴/(6144 · 16ⁿ). An independent agent review was applied.
 Lean module QuadraticThreshold proves the circuit bound, the parity case and
 the face-fraction step. Stays at rank 12 in the README Results table; target
 52's Result line is updated and its wording is unchanged.
+
+## 2026-11-30: Diagonal Lyapunov stability with unequal leak rates (work in progress)
+
+New folder [results/diagonal-lyapunov-leaks/](results/diagonal-lyapunov-leaks/),
+from target 38 in docs/candidates.md (Betteti et al., Conjecture 1). Status
+Open, verification ⬜. The novelty check finds the conjecture still open: it
+is proved when D and W commute (so for D ∝ I), and only limiting systems are
+treated for general D. Ranked 12 in the README Results table as work in
+progress. Target 38 gains a Result line; its wording is unchanged.
 
 ## 2026-11-30: Feedback alignment in wide deep ReLU networks (work in progress)
 
