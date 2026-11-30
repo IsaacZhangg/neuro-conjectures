@@ -15,17 +15,22 @@ Verification: 🟡 Partially Lean-verified: the no-cycle theorem is proved in Le
 
 ## Result
 
-**No cycles (Theorem A).** If g is positive definite, the energy
+**No cycles (Theorem A).** If g is integrable, bounded, even and positive
+definite, the energy
 E(A) = ⟨1_A, g * 1_A⟩ never decreases along the cap process, because
 E(A') − E(A) = 2(∫_{A'} g * 1_A − ∫_A g * 1_A) + ‖1_{A'} − 1_A‖_g², and both
 terms are ≥ 0. When ĝ > 0 a.e. it strictly increases unless A' = A, so every
 periodic orbit is a fixed point.
 
-**Fixed points are balls (Theorem B).** For g = φ(|x|) with φ' < 0 and
-g, ∇g integrable, every set with S = {g * 1_S ≥ C} is a ball (moving planes).
+**Fixed points are balls (Theorem B).** For g = φ(|x|) with φ positive,
+continuous, φ' < 0 on (0, ∞) and g, ∇g integrable, every set with
+S = {g * 1_S ≥ C} is a ball. The proof is the method of moving planes; the
+statement is close to known symmetry results for nonlocal overdetermined
+problems (Bucur and Fragalà 2022 and others, see NOVELTY.md), and what is new
+here is its use for the cap process.
 
 **Convergence (Theorem C).** For Gaussian kernels and Gaussian scale
-mixtures, in every dimension: every orbit that stays tight up to translations
+mixtures with scales in a compact subset of (0, ∞), in every dimension: every orbit that stays tight up to translations
 converges in shape to a ball, and there is ε_0 > 0 such that every start with
 energy above e(α) − ε_0 (in particular every start close enough in measure to
 a ball) gives such an orbit.
@@ -54,8 +59,9 @@ of the same area, so starts near the band never approach any disk.
 - Theorem C gives convergence in shape, modulo translation; convergence of
   the centre is supported by a linear stability computation and by the
   simulations but not proved.
-- Theorem C needs Gaussian-type kernels (positive definite, real-analytic);
-  Theorem B needs only radial strict decrease.
+- Theorem C needs Gaussian scale mixtures with compact scale set (used for
+  positive definiteness and for analyticity of g * f); Theorem B needs only
+  radial strict decrease.
 - The torus number E(band) − E(disk) ≈ 1.57 × 10⁻⁴ comes from adaptive
   quadrature, not interval arithmetic.
 - Agent-drafted; one independent agent review; not checked by a person.

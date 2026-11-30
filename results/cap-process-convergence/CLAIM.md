@@ -24,13 +24,12 @@ ball of measure α in measure.
 
 Partial answer (PROOF.md):
 
-- **Theorem A (no cycles).** For every positive definite kernel, in every
-  dimension, the energy ⟨1_A, g * 1_A⟩ never decreases along the cap process,
+- **Theorem A (no cycles).** For every integrable, bounded, even, positive
+  definite kernel, in every dimension, the energy ⟨1_A, g * 1_A⟩ never decreases along the cap process,
   and strictly increases at every step that changes the set when ĝ > 0 a.e.
   So the process has no periodic orbits other than fixed points.
-- **Theorem B (fixed points).** For every radial kernel g = φ(|x|) with
-  φ' < 0 and g, ∇g ∈ L^1, every fixed point (with a null level set at the
-  threshold) is a ball, in every dimension.
+- **Theorem B (fixed points).** For every radial kernel g = φ(|x|) with φ
+  positive and continuous, φ' < 0 and g, ∇g ∈ L^1, every fixed point is a ball, in every dimension.
 - **Theorem C (convergence).** For Gaussian kernels, and Gaussian scale
   mixtures with scales in a compact subset of (0, ∞), in every dimension:
   every orbit that stays tight up to translations converges in shape to a

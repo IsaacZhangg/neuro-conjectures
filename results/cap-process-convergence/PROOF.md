@@ -1,7 +1,8 @@
 # Proof
 
-Agent-drafted. Theorems A, B and C below are proved in full here; the torus
-proposition (Section 6) has one numerical input, recorded by check.py.
+Agent-drafted. Theorems A, B and C below are proved in full here, with the
+three gaps found by the agent review (REVIEW.md) closed in this version; the
+torus proposition (Section 6) has one numerical input, recorded by check.py.
 Global convergence from every start in R^d, d ≥ 2, is not proved
 (Section 7).
 
@@ -23,18 +24,23 @@ Kernel hypotheses, used in different combinations:
   φ' < 0 on (0, ∞), and g, ∇g ∈ L^1(R^d).
 - **(P)** g is positive definite: its Fourier transform ĝ is ≥ 0. **(P+)**:
   ĝ > 0 almost everywhere and ĝ ∈ L^1.
-- **(A)** g is real-analytic.
+- **(A)** for every f ∈ L^∞ with 0 ≤ f ≤ 1 and ∫ f < ∞, f ≠ 0, the function
+  g * f is real-analytic on R^d.
 
-The class **G** of kernels satisfying (R), (P+) and (A) contains every
-Gaussian exp(−|x|²/(2σ²)) and every Gaussian scale mixture
-∫ exp(−|x|²/(2s²)) dμ(s) with μ a finite positive measure on a compact subset
-of (0, ∞).
+The class **G** used in Theorem C is the Gaussian scale mixtures
+g(x) = ∫ exp(−|x|²/(2s²)) dμ(s), μ a nonzero finite positive measure on a
+compact interval [a, b] ⊂ (0, ∞); a single Gaussian is the case of a point
+mass. These satisfy (R) and (P+) (ĝ is a positive mixture of Gaussians). They
+satisfy (A): for z = x + iy ∈ C^d, |exp(−(z − w)²/(2s²))| ≤
+exp(|y|²/(2a²)) exp(−|x − w|²/(2b²)) for w ∈ R^d and s ∈ [a, b], so
+g * f(z) = ∫ g(z − w) f(w) dw converges locally uniformly on C^d and is
+entire. (Real-analyticity of g alone would not be enough.)
 
 Facts used throughout. Under (R), F_A is C^1, ∇F_A = (∇g) * 1_A, F_A > 0
 everywhere and F_A(x) → 0 as |x| → ∞ (g ∈ L^1, 1_A ∈ L^1 ∩ L^∞). Hence the
 cap threshold satisfies 0 < C_A ≤ sup F_A, and every cap is bounded up to a
-null set. Under (A), F_A = g * 1_A is real-analytic and not constant, so all
-its level sets are null; then C_A is unique and T(A) is well defined.
+null set. Under (A), F_A = g * 1_A is real-analytic and not constant (it is
+positive and tends to 0), so all its level sets are null; then C_A is unique and T(A) is well defined.
 
 ## 2. Theorem A: the energy never decreases, so the process never cycles
 
@@ -59,18 +65,19 @@ increments. ∎
 
 *Lean.* The same statement for the discrete cap process on a finite set of
 neurons with a symmetric positive (semi)definite weight matrix is proved in
-Lean (FORMALIZATION.md). A Gaussian kernel sampled at finitely many points is
-such a matrix, so this covers the grid simulations of check.py.
+Lean (FORMALIZATION.md). A Gaussian kernel sampled at finitely many distinct
+points is such a matrix, so this covers the grid simulations of check.py.
 
 *Remark.* For an even kernel that is not positive definite (for example a
 Mexican hat), the Goles-type functional L_t = ⟨1_{A_{t+1}}, g * 1_{A_t}⟩ is
-still nondecreasing, by the same bathtub step, which allows periodic orbits of
-period at most 2 only. We use positive definiteness to exclude those too.
+still nondecreasing, by the same bathtub step; when the caps are unique (null
+level sets) this allows periodic orbits of period at most 2 only. We use positive definiteness to exclude those too.
 
 ## 3. Theorem B: every fixed point is a ball
 
 **Theorem B.** Assume (R). Let S have |S| = α and S = {F_S ≥ C} up to a null
-set for some C, with {F_S = C} null (automatic under (A)). Then S is, up to a
+set for some C. (If ties at the threshold are allowed, a fixed point satisfies
+this whenever {F_S = C} is null, which is automatic under (A).) Then S is, up to a
 null set, a closed ball of measure α. Conversely every ball of measure α is a
 fixed point.
 
@@ -137,7 +144,8 @@ with C its boundary value. ∎
 
 ## 4. Theorem C: convergence of every tight orbit, and of every start near a ball
 
-From here on g ∈ **G**. Then T is defined everywhere, and:
+From here on g ∈ **G** (Gaussian scale mixtures with compact scale set). Then
+T is defined everywhere, and:
 
 - **E is Lipschitz in measure**: |E(A) − E(B)| ≤ 2‖g‖_1 |A Δ B|, since
   E(A) − E(B) = ⟨1_A − 1_B, g * (1_A + 1_B)⟩.
@@ -185,7 +193,8 @@ the claim. ∎
 *Proof of (ii).* Suppose E(A_t) ≥ E(A_0) =: E_0 > 0 for all t (Theorem A).
 
 *A floor for the threshold.* For any A and R,
-F_A(x) ≤ g(0) |A ∩ B(x, R)| + φ(R) α. Choose R_0 with α² φ(R_0) ≤ E_0/2.
+F_A(x) ≤ g(0) |A ∩ B(x, R)| + φ(R) α. Take R_0 = R_0(E_0) the least R ≥ 0
+with α² φ(R) ≤ E_0/2 (so R_0 decreases as E_0 grows).
 Since E(A_t) ≤ α sup F_{A_t}, some x has
 |A_t ∩ B(x, R_0)| ≥ η_0 := E_0/(2α g(0)). Let ρ_0 be the radius of the ball
 of measure 2α. On B(x, ρ_0), F_{A_t} ≥ η_0 φ(ρ_0 + R_0) =: c_0, a set of
@@ -197,28 +206,36 @@ r_1 chosen so that α φ(r_1) = c_0/4, this gives
 |A_t ∩ B(y, r_1)| ≥ η_2 := c_0/(4 g(0)) for every y ∈ A_t, t > t_0.
 
 *Concentration compactness.* If the orbit is not tight up to translations,
-Lions' lemma (Lions 1984, Lemma I.1) applied to a subsequence that has no
-tight sub-subsequence gives a further subsequence with either vanishing,
-sup_x |A_t ∩ B(x, R)| → 0 for every R, or dichotomy: A_t = A_t^1 ∪ A_t^2 ∪ N_t
-with |A_t^1| → β ∈ (0, α), |A_t^2| → α − β, |N_t| → 0, A_t^1 ⊂ B(y_t, R),
-A_t^2 outside B(y_t, R_t), R_t − R → ∞, and N_t the part in between.
+there is a subsequence with no tight sub-subsequence (each single set is
+tight). Lions' lemma (Lions 1984, Lemma I.1) gives a further subsequence with
+either vanishing, sup_x |A_t ∩ B(x, R)| → 0 for every R, or dichotomy: there
+is β ∈ (0, α) such that for every ε > 0 there are R = R(ε), points y_t, radii
+R_t with R_t − R → ∞, and a splitting A_t = A_t^1 ∪ A_t^2 ∪ N_t with
+A_t^1 ⊂ B(y_t, R), A_t^2 outside B(y_t, R_t), N_t the part in between, and,
+for t large, ||A_t^1| − β| ≤ ε, ||A_t^2| − (α − β)| ≤ ε, |N_t| ≤ ε.
 
-- Vanishing forces E(A_t) ≤ α (g(0) sup_x |A_t ∩ B(x, R)| + φ(R) α) → 0,
-  against E(A_t) ≥ E_0.
-- Under dichotomy, a point of A_t^1 has its r_1-ball inside
-  B(y_t, R + r_1), so η_2 ≤ |A_t^1| + |N_t|, and likewise for A_t^2. So
-  β ∈ [η_2, α − η_2]. By Riesz, and since the cross term between A_t^1 and
-  A_t^2 is at most α² φ(R_t − R),
-  E(A_t) ≤ e(|A_t^1|) + e(|A_t^2|) + 2α² φ(R_t − R) + 2‖g‖_1 |N_t|,
-  so E_0 ≤ Θ(E_0) := max_{β ∈ [η_2, α − η_2]} [e(β) + e(α − β)].
+- Vanishing forces E(A_t) ≤ α (g(0) sup_x |A_t ∩ B(x, R)| + φ(R) α) → 0
+  as t → ∞ and then R → ∞, against E(A_t) ≥ E_0.
+- Under dichotomy, fix ε. For large t, R_t > R + 2r_1, so a point of A_t^1
+  has its r_1-ball inside B(y_t, R + r_1) and meets only A_t^1 ∪ N_t; hence
+  η_2 ≤ |A_t^1| + ε, and likewise η_2 ≤ |A_t^2| + ε. So
+  β ∈ [η_2 − 2ε, α − η_2 + 2ε]. By Riesz, and since the cross term between
+  A_t^1 and A_t^2 is at most α² φ(R_t − R),
+  E(A_t) ≤ e(|A_t^1|) + e(|A_t^2|) + 2α² φ(R_t − R) + 4‖g‖_1 ε,
+  so E_0 ≤ e(β) + e(α − β) + 4‖g‖_1 ε + (2‖g‖_1 + 2α g(0)) ε by continuity of e
+  (|e(m) − e(m')| ≤ 2‖g‖_1 |m − m'|). Letting ε → 0:
+  β ∈ [η_2, α − η_2] and E_0 ≤ Θ(E_0) := max_{β ∈ [η_2, α − η_2]} [e(β) + e(α − β)].
+  If η_2 > α/2 this interval is empty and dichotomy is excluded outright.
 
 Θ(E_0) < e(α): for each β, two disjoint balls of measures β and α − β have
 energy strictly above e(β) + e(α − β) (the cross term is positive since g > 0)
 and at most e(α) (Riesz); the maximum over the compact β-interval is
-attained. η_2 increases with E_0, so Θ is nonincreasing in E_0. Fix any
-E_1 < e(α) and put ε_0 = e(α) − max(E_1, Θ(E_1)) > 0. If E_0 > e(α) − ε_0,
-then E_0 > Θ(E_1) ≥ Θ(E_0), so neither vanishing nor dichotomy can occur, and
-the orbit is tight. Part (i) finishes. ∎
+attained. With R_0 chosen as above, η_0, c_0 and η_2 increase with E_0, so the
+interval shrinks and Θ is nonincreasing in E_0. Fix any E_1 ∈ (0, e(α)) and
+put ε_0 = e(α) − max(E_1, Θ(E_1)) > 0 (take Θ(E_1) = −∞ for an empty
+interval). If E_0 > e(α) − ε_0, then E_0 > E_1 and E_0 > Θ(E_1) ≥ Θ(E_0), so
+neither vanishing nor dichotomy can occur, and the orbit is tight. Part (i)
+finishes. ∎
 
 *What (i) and (ii) do not give.* Convergence is in shape, modulo
 translation: the theorem does not say the centre of A_t converges. The

@@ -31,8 +31,8 @@ of A) and `cap_energy_strict` (positive definite K: strict when A ≠ B).
   the Lean statement is the finite model, a cap on finitely many neurons
   (as in the assembly calculus on a finite graph, and as in the grid
   simulations of check.py). Positive definiteness is a hypothesis on the
-  matrix; that a Gaussian kernel matrix is positive definite is not
-  formalized.
+  matrix; that a Gaussian kernel matrix at distinct points is positive
+  definite is not formalized.
 
 ## What stays outside Lean
 
