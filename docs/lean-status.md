@@ -164,6 +164,11 @@ Work in progress. No Lean formalization yet.
 Work in progress. No Lean formalization yet.
 [Result](../results/willshaw-fixed-weight-erasure/)
 
+## Spherical exponential memory, eventual basin boundary
+
+Work in progress. No Lean formalization yet.
+[Result](../results/spherical-exp-basin/)
+
 ## Neuropeptide links and C. elegans signal propagation
 
 Empirical claim; not a Lean target. [Result](../results/celegans-neuropeptides/)

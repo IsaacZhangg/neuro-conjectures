@@ -1,5 +1,13 @@
 # History
 
+## 2026-11-30: Spherical exponential memory basin boundary (work in progress)
+
+New folder [results/spherical-exp-basin/](results/spherical-exp-basin/),
+from target 33 in docs/candidates.md (Lucibello–Mézard basin conjecture).
+Status Open, verification ⬜. It holds the novelty check (open: no
+trajectory-level result on either side of the one-step boundary found).
+Nothing is claimed yet. Listed at rank 13 in the README Results table while
+the work goes on. Target 33 gains a Result line; its wording is unchanged.
 ## 2026-11-30: Feedback alignment in wide deep ReLU networks (new result, Partial)
 
 [results/feedback-alignment-deep/](results/feedback-alignment-deep/) moves

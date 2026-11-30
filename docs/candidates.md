@@ -519,6 +519,7 @@ results/tree-committee-k3/).
 - **Related.** Related to #30 (same dense-memory family, different question: basin boundary, not capacity).
 - **Area.** Attractor and associative memory
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Work in progress since 2026-11-30: [results/spherical-exp-basin/](../results/spherical-exp-basin/).
 
 ## 34. Diluted one-pattern Hopfield memory: near-retrieval at every diverging mean degree
 
