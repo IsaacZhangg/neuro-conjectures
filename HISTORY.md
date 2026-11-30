@@ -1,5 +1,15 @@
 # History
 
+## 2026-11-30: Cross-entropy actor with an exact critic (work in progress)
+
+New folder [results/cross-entropy-actor/](results/cross-entropy-actor/),
+from target 29 in docs/candidates.md (Laroche & Tachet des Combes, U_CE).
+Status Open, verification ⬜. It holds the novelty check (open; with two
+actions per state the update equals their proved modified update) and a
+placeholder numerical check. Nothing is claimed yet. Listed at rank 15 in the
+README Results table while the work goes on. Target 29 gains a Result line;
+its wording is unchanged.
+
 ## 2026-11-30: Spherical exponential memory basin boundary, Lean (⬜ to 🟡)
 
 [results/spherical-exp-basin/](results/spherical-exp-basin/) gets the Lean

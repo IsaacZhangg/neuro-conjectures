@@ -461,6 +461,7 @@ results/tree-committee-k3/).
 - **Lean.** Moderate and entirely deterministic: finite sums, exponentials, a tie-broken maximum and the unique discounted Bellman solution for each policy. No martingale formalization is needed.
 - **Area.** Reinforcement learning (TD and actor-critic)
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Work in progress since 2026-11-30: [results/cross-entropy-actor/](../results/cross-entropy-actor/).
 
 ## 30. A forbidden interval for optimal Poisson input levels
 

@@ -225,3 +225,8 @@ construction itself (partition, means, path), Hoeffding's inequality and the
 union bound (Lemma D), the parameter choice and the final count.
 [Result](../results/smoothed-flip-long-paths/) ·
 [Formalization](../results/smoothed-flip-long-paths/FORMALIZATION.md)
+
+## Cross-entropy actor with an exact critic
+
+Work in progress. No Lean formalization yet.
+[Result](../results/cross-entropy-actor/)
