@@ -65,10 +65,10 @@ theorem energy_flip (X : Fin n → Fin n → ℝ) (hsymm : ∀ i j, X i j = X j 
         + (2 * σ v) ^ 2 * (if i = v then (if j = v then X v v else 0) else 0) := by
     intro i j
     by_cases hi : i = v <;> by_cases hj : j = v
-    · subst hi; subst hj; simp only [flip, if_pos rfl]; ring
-    · subst hi; simp only [flip, if_pos rfl, if_neg hj]; ring
-    · subst hj; simp only [flip, if_pos rfl, if_neg hi]; ring
-    · simp only [flip, if_neg hi, if_neg hj]; ring
+    · subst hi; subst hj; simp [flip] <;> ring
+    · subst hi; simp [flip, hj] <;> ring
+    · subst hj; simp [flip, hi] <;> ring
+    · simp [flip, hi, hj]
   have h1 : ∑ i, ∑ j, (if i = v then X v j * σ j else (0 : ℝ)) = field X σ v := by
     rw [Finset.sum_comm]
     simp [field]
