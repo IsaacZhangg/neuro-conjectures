@@ -38,9 +38,11 @@ from fractions import Fraction as F
 from itertools import combinations
 from math import gcd
 
+for _v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'):
+    os.environ.setdefault(_v, '1')
 import numpy as np
 from scipy.optimize import linprog
-from scipy.spatial import ConvexHull, QhullError
+from scipy.spatial import ConvexHull, HalfspaceIntersection, QhullError
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -120,9 +122,12 @@ class Model:
         self.m = len(self.labels)
         self.ext = [frozenset() for _ in range(self.m)]
         self.cuts = [[] for _ in range(6)]
+        self.parent = [None] * 6   # derived neuron: U_j = U_parent cap own cuts
         self.T = regular_simplex(d)
         self.eps = eps
-        self.offsets = [self.new_offset() for _ in range(self.m)]
+        self.rot = [random_rotation(d, rng) for _ in range(self.m)]
+        self.rad = [eps] * self.m
+        self.offsets = [self.make_offset(k) for k in range(self.m)]
         self.centers = np.round(rng.uniform(0, 1, size=(self.m, d)) * G) / G
         self.fixed_samples = np.zeros((0, d))
         self.nin = 500 if d <= 3 else 700
@@ -133,19 +138,71 @@ class Model:
         self.loc = dirs * (eps * rng.uniform(0.3, 3.0, size=(self.m, 120, 1)))
         self.local_fixed = [np.zeros((0, d)) for _ in range(self.m)]
         self.fw = rng.dirichlet(np.ones(d), size=4)
+        self.refine_thr = 1e18
+        self.tab_r_w = rng.dirichlet(0.6 * np.ones(d + 1), size=120)
+        self.tab_r_idx = rng.random(size=(120, d + 1))
 
     # state handling for annealing
     def state(self):
         return (self.centers.copy(), list(self.offsets), list(self.ext),
-                [list(c) for c in self.cuts])
+                [list(c) for c in self.cuts], list(self.rot), list(self.rad), list(self.parent))
 
     def restore(self, st):
         self.centers, self.offsets, self.ext, self.cuts = st[0].copy(), list(st[1]), list(st[2]), \
             [list(c) for c in st[3]]
+        self.rot, self.rad, self.parent = list(st[4]), list(st[5]), list(st[6])
 
-    def new_offset(self):
-        R = random_rotation(self.d, self.rng)
-        return np.round(self.eps * (self.T @ R.T) * self.G) / self.G
+    def make_offset(self, k):
+        return np.round(self.rad[k] * (self.T @ self.rot[k].T) * self.G) / self.G
+
+    def new_offset(self, k=None):
+        if k is None:
+            R = random_rotation(self.d, self.rng)
+            return np.round(self.eps * (self.T @ R.T) * self.G) / self.G
+        self.rot[k] = random_rotation(self.d, self.rng)
+        return self.make_offset(k)
+
+    def sunflower_seed(self):
+        """Detect sunflowers: a codeword c and petals P subset c (|P| >= 2,
+        |P| <= d+1) such that every codeword containing two petals contains c.
+        Give the c-cluster a big simplex W and put the clusters of codewords
+        containing petal p just beyond the facet F_p of W (each beyond exactly
+        one facet), as in the hand construction of FiveFac127."""
+        rng, d, G = self.rng, self.d, self.G
+        opts = []
+        for c in set(self.code):
+            if len(c) < 2:
+                continue
+            el = sorted(c)
+            for r in range(min(len(el), d + 1), 1, -1):
+                for P in combinations(el, r):
+                    if all(all(c <= c2 for c2 in self.code if {p, q} <= c2)
+                           for p, q in combinations(P, 2)):
+                        opts.append((c, P))
+                if opts and len(opts[-1][1]) == r and opts[-1][0] == c:
+                    break
+        if not opts:
+            return False
+        mx = max(len(P) for _, P in opts)
+        opts = [o for o in opts if len(o[1]) == mx]
+        c, P = opts[int(rng.integers(len(opts)))]
+        kc = [k for k in range(self.m) if self.labels[k] == c][0]
+        rW = float(rng.uniform(0.15, 0.35))
+        self.rad[kc] = rW
+        self.offsets[kc] = self.make_offset(kc)
+        self.centers[kc] = np.round(rng.uniform(0.35, 0.65, size=d) * G) / G
+        Rk = self.rot[kc]
+        facets = list(rng.permutation(d + 1))[:len(P)]
+        for p, q in zip(P, facets):
+            nrm = -(self.T[q] @ Rk.T)  # outward normal of facet opposite vertex q
+            for k in range(self.m):
+                if k == kc or p not in self.labels[k] or self.labels[k] >= c:
+                    continue
+                t = rW / d + rng.uniform(0.03, 0.25)
+                lat = rng.normal(size=d) * rW * 0.15
+                lat -= (lat @ nrm) * nrm
+                self.centers[k] = np.round((self.centers[kc] + nrm * t + lat) * G) / G
+        return True
 
     def members(self, i):
         return [k for k in range(self.m) if (i + 1) in self.labels[k] or (i + 1) in self.ext[k]]
@@ -153,8 +210,30 @@ class Model:
     def verts(self, i):
         return np.concatenate([self.centers[k] + self.offsets[k] for k in self.members(i)])
 
+    def root(self, i):
+        seen = 0
+        while self.parent[i] is not None and seen < 7:
+            i = self.parent[i]
+            seen += 1
+        return i
+
+    def chain_cuts(self, i):
+        out = list(self.cuts[i])
+        seen = 0
+        while self.parent[i] is not None and seen < 7:
+            i = self.parent[i]
+            out += self.cuts[i]
+            seen += 1
+        return out
+
     def hulls(self):
-        return [ConvexHull(self.verts(i)) for i in range(6)]
+        H = [None] * 6
+        for i in range(6):
+            r = self.root(i)
+            if H[r] is None:
+                H[r] = ConvexHull(self.verts(r))
+            H[i] = H[r]
+        return H
 
     def rows(self, H):
         """closed facet rows (A, b) with unit normals, including cuts."""
@@ -162,9 +241,10 @@ class Model:
         for i, h in enumerate(H):
             eq = h.equations
             A, b = eq[:, :-1], -eq[:, -1]
-            if self.cuts[i]:
-                ca = np.array([a for a, _ in self.cuts[i]], float)
-                cb = np.array([bb for _, bb in self.cuts[i]], float)
+            cc = self.chain_cuts(i)
+            if cc:
+                ca = np.array([a for a, _ in cc], float)
+                cb = np.array([bb for _, bb in cc], float)
                 nr = np.linalg.norm(ca, axis=1)
                 A = np.vstack([A, ca / nr[:, None]])
                 b = np.concatenate([b, cb / nr])
@@ -215,18 +295,159 @@ class Model:
         bad = ~self.isC[pat]
         L = float(bad.sum())
         Dc = D[:self.m]
-        for k in range(self.m):
-            c = self.labels[k]
-            out = [j for j in range(6) if (j + 1) not in c]
-            inn = [j for j in range(6) if (j + 1) in c]
-            L += 5.0 * (np.maximum(Dc[k, out], 0).sum() + np.maximum(-Dc[k, inn], 0).sum()) / self.eps
         present = np.zeros(64, bool)
         present[np.unique(pat)] = True
         miss = [c for c in self.code if not present[sum(1 << (i - 1) for i in c)]]
-        L += 3.0 * len(miss)
+        L += 25.0 * len(miss)
+        for k in range(self.m):
+            c = self.labels[k]
+            if c not in miss:
+                continue  # codeword already realised somewhere: no guidance needed
+            out = [j for j in range(6) if (j + 1) not in c]
+            inn = [j for j in range(6) if (j + 1) in c]
+            L += 20.0 * (np.maximum(Dc[k, out], 0).sum() + np.maximum(-Dc[k, inn], 0).sum()) / self.eps
+        if L < self.refine_thr:
+            Xr = self.intersection_samples(R, X, D)
+            if Xr is not None and len(Xr):
+                Dr = self.depth(Xr, R)
+                pr = (Dr > TOL) @ (1 << np.arange(6))
+                br = ~self.isC[pr]
+                L += float(br.sum())
+                if detail:
+                    X = np.concatenate([X, Xr])
+                    pat = np.concatenate([pat, pr])
+                    bad = np.concatenate([bad, br])
         if detail:
             return L, (H, X, pat, bad, miss)
         return L, H
+
+    def intersection_samples(self, R, X, D):
+        """Samples spread over every pairwise and triple intersection
+        cap_{i in s} U_i that some cheap sample already hits (vertices of the
+        intersection polytope via qhull halfspace intersection)."""
+        inside = D > TOL
+        out = []
+        sets = [s for r in (2, 3) for s in combinations(range(6), r)]
+        for sset in sets:
+            cols = list(sset)
+            mask = inside[:, cols].all(axis=1)
+            if not mask.any():
+                continue
+            dep = D[mask][:, cols].min(axis=1)
+            q = np.argmax(dep)
+            if dep[q] < 1e-6:
+                continue
+            ip = X[mask][q]
+            A = np.vstack([R[i][0] for i in cols])
+            b = np.concatenate([R[i][1] for i in cols])
+            try:
+                hi = HalfspaceIntersection(np.hstack([A, -b[:, None]]), ip)
+                V = hi.intersections
+            except Exception:
+                continue
+            if len(V) < self.d + 1:
+                continue
+            nv = len(V)
+            idx = (self.tab_r_idx * nv).astype(int)
+            out.append(np.einsum('sk,skd->sd', self.tab_r_w, V[idx]))
+            out.append(V)
+            # points near the vertices (leaks are often thin wedges at corners)
+            out.append(0.9 * V + 0.1 * V[(np.arange(nv) * 7 + 3) % nv])
+        if not out:
+            return None
+        return np.concatenate(out)
+
+    def cover_seed(self):
+        """For each non-codeword face tau of the complex whose atom has to be
+        covered by >= 2 other sets, extend the tau-clusters into U_j for j in
+        a minimal hitting set J and give U_j a separating cut."""
+        rng = self.rng
+        faces = set()
+        for c in self.code:
+            for r in range(1, len(c)):
+                for t in combinations(sorted(c), r):
+                    faces.add(frozenset(t))
+        todo = [t for t in faces if t not in self.code]
+        rng.shuffle(todo)
+        for tau in todo:
+            S = [c - tau for c in self.code if tau < c]
+            if not S:
+                continue
+            cand = sorted(set().union(*S))
+            hs = None
+            for r in range(1, 4):
+                opts = [set(J) for J in combinations(cand, r) if all(set(J) & c for c in S)]
+                if opts:
+                    hs = opts[int(rng.integers(len(opts)))]
+                    break
+            if hs is None or len(hs) < 2:
+                continue
+            ks = [k for k in range(self.m) if tau <= self.labels[k]]
+            for j in hs:
+                for k in ks:
+                    if j not in self.labels[k]:
+                        self.ext[k] = self.ext[k] | {j}
+                if len(self.cuts[j - 1]) < self.MAXCUT:
+                    self.cuts[j - 1].append(self.smart_cut(j - 1))
+
+    def parents(self, j):
+        """neurons i != j contained in every codeword that contains j (U_j subset U_i forced)."""
+        cs = [c for c in self.code if j in c]
+        return [i for i in range(1, 7) if i != j and all(i in c for c in cs)]
+
+    def derive(self, j, i):
+        """Make neuron j derived from i: U_j = U_i cap (one max-margin cut).
+        (j, i are 1-based.)"""
+        x = i - 1
+        for _ in range(7):           # refuse cycles
+            if x == j - 1:
+                return
+            if self.parent[x] is None:
+                break
+            x = self.parent[x]
+        self.parent[j - 1] = i - 1
+        self.cuts[j - 1] = [self.smart_cut(j - 1)]
+
+    def derive_seed(self):
+        for j in self.rng.permutation(6) + 1:
+            ps = self.parents(int(j))
+            if ps and self.rng.random() < 0.5:
+                self.derive(int(j), ps[int(self.rng.integers(len(ps)))])
+
+    def smart_cut(self, i, jitter=0.0):
+        """Max-margin halfspace keeping the own clusters of neuron i (all simplex
+        vertices) and cutting off the centres of its extra-label clusters (or,
+        for a derived neuron, of the parent's clusters that lack i)."""
+        keep = [k for k in range(self.m) if (i + 1) in self.labels[k]]
+        if self.parent[i] is not None:
+            rem = [k for k in self.members(self.root(i)) if (i + 1) not in self.labels[k]]
+        else:
+            rem = [k for k in range(self.m) if (i + 1) in self.ext[k] and (i + 1) not in self.labels[k]]
+        if not rem or not keep:
+            return self.rand_cut(i)
+        d = self.d
+        Pk = np.concatenate([self.centers[k] + self.offsets[k] for k in keep])
+        Pr = self.centers[rem]
+        if jitter > 0:
+            Pr = Pr + self.rng.normal(size=Pr.shape) * jitter * 0.1
+        # variables a (d), b, g ; maximise g
+        A1 = np.hstack([Pk, -np.ones((len(Pk), 1)), np.ones((len(Pk), 1))])
+        A2 = np.hstack([-Pr, np.ones((len(Pr), 1)), np.ones((len(Pr), 1))])
+        c = np.zeros(d + 2)
+        c[-1] = -1
+        res = linprog(c, A_ub=np.vstack([A1, A2]), b_ub=np.zeros(len(Pk) + len(Pr)),
+                      bounds=[(-1, 1)] * d + [(None, None), (None, 1)], method='highs')
+        if res.status != 0 or res.x[-1] <= 1e-6:
+            a = Pr.mean(0) - Pk.mean(0)
+        else:
+            a = res.x[:d]
+        a = np.round(a / max(np.linalg.norm(a), 1e-9) * self.GN) / self.GN
+        if not np.any(a):
+            return self.rand_cut(i)
+        pk = (Pk @ a).max()
+        pr = (Pr @ a).min()
+        b = 0.5 * (pk + pr) if pr > pk else 0.5 * (pk + pr)
+        return (a, round(b * self.G) / self.G)
 
     def rand_cut(self, i):
         d = self.d
@@ -250,7 +471,11 @@ class Model:
             self.centers[k] = np.round((self.centers[k] + rng.normal(size=d) * s) * G) / G
         elif r < 0.67:
             k = int(rng.integers(self.m))
-            self.offsets[k] = self.new_offset()
+            if rng.random() < 0.5:
+                self.offsets[k] = self.new_offset(k)
+            else:
+                self.rad[k] = float(np.clip(self.rad[k] * np.exp(rng.normal() * 0.3), 0.015, 0.45))
+                self.offsets[k] = self.make_offset(k)
         elif r < 0.70:
             k = int(rng.integers(self.m))
             k2 = int(rng.integers(self.m))
@@ -259,11 +484,34 @@ class Model:
             # move a cluster towards the centroid of another neuron's clusters
             k = int(rng.integers(self.m))
             self.centers[k] = np.round((self.centers[k] + rng.normal(size=d) * s * 3) * G) / G
-        elif r < 0.83:
-            k = int(rng.integers(self.m))
-            choices = [j for j in range(1, 7) if j not in self.labels[k]]
-            j = choices[int(rng.integers(len(choices)))]
-            self.ext[k] = self.ext[k] ^ {j}
+        elif r < 0.80:
+            have = [(k, j) for k in range(self.m) for j in self.ext[k]]
+            if have and rng.random() < 0.6:
+                k, j = have[int(rng.integers(len(have)))]
+                self.ext[k] = self.ext[k] - {j}
+            else:
+                k = int(rng.integers(self.m))
+                choices = [j for j in range(1, 7) if j not in self.labels[k]]
+                j = choices[int(rng.integers(len(choices)))]
+                self.ext[k] = self.ext[k] ^ {j}
+        elif r < 0.845:
+            j = int(rng.integers(1, 7))
+            ps = self.parents(j)
+            if self.parent[j - 1] is not None and rng.random() < 0.3:
+                self.parent[j - 1] = None
+                self.cuts[j - 1] = []
+            elif ps:
+                self.derive(j, ps[int(rng.integers(len(ps)))])
+            elif rng.random() < 0.2:
+                # derive from any neuron sharing a codeword (cover structures)
+                others = [i for i in range(1, 7) if i != j and any({i, j} <= c for c in self.code)]
+                if others:
+                    self.derive(j, others[int(rng.integers(len(others)))])
+        elif r < 0.86:
+            i = int(rng.integers(6))
+            cs = self.cuts[i]
+            if cs:
+                cs[int(rng.integers(len(cs)))] = self.smart_cut(i, jitter=0.3 * rng.random())
         else:
             i = int(rng.integers(6))
             cs = self.cuts[i]
@@ -271,17 +519,33 @@ class Model:
                 cs.append(self.rand_cut(i))
             elif rng.random() < 0.08:
                 cs.pop(int(rng.integers(len(cs))))
-            else:
+            elif rng.random() < 0.12:
+                # share a cut exactly with another neuron (same or complementary side)
                 q = int(rng.integers(len(cs)))
                 a, b = cs[q]
+                j = int(rng.integers(6))
+                if j != i and len(self.cuts[j]) < self.MAXCUT:
+                    self.cuts[j].append((a, b) if rng.random() < 0.6 else (-a, -b))
+            else:
+                q = int(rng.integers(len(cs)))
+                a0, b0 = cs[q]
+                a, b = a0, b0
                 if rng.random() < 0.5:
                     a = a + rng.normal(size=d) * min(0.5, 2 * s)
                     a = np.round(a / max(np.linalg.norm(a), 1e-9) * self.GN) / self.GN
                     if not np.any(a):
-                        a = cs[q][0]
+                        a = a0
                 else:
                     b = round((b + rng.normal() * s) * G) / G
-                cs[q] = (a, b)
+                linked = rng.random() < 0.85
+                for j in range(6):
+                    for qq, (aa, bb) in enumerate(self.cuts[j]):
+                        if j == i and qq == q:
+                            self.cuts[j][qq] = (a, b)
+                        elif linked and bb == b0 and np.array_equal(aa, a0):
+                            self.cuts[j][qq] = (a, b)
+                        elif linked and bb == -b0 and np.array_equal(aa, -a0):
+                            self.cuts[j][qq] = (-a, -b)
 
     # ------------------------------------------------------------ export
     def rational_vertices(self, i):
@@ -295,7 +559,7 @@ class Model:
 
     def rational_cuts(self, i):
         out = []
-        for a, b in self.cuts[i]:
+        for a, b in self.chain_cuts(i):
             av = [F(int(round(x * self.GN)), self.GN) for x in a]
             bv = F(int(round(b * self.G)), self.G)
             den = 1
@@ -382,7 +646,7 @@ def model_to_entry(model, cid, fam):
     d = model.d
     U = {}
     for i in range(6):
-        V = model.rational_vertices(i)
+        V = model.rational_vertices(model.root(i))
         rows = exact_hrep(V)
         cuts = model.rational_cuts(i)
         rows = sorted(set(rows) | set(cuts))
@@ -422,10 +686,16 @@ def _lp(strict, nonstrict, d):
 
 def float_code(Hrows, d):
     """Hrows: list of (A, b) per neuron (closed facets a.x <= b).  Returns dict
-    sigma(frozenset 1..6) -> witness point for the float-LP code."""
+    sigma(frozenset 1..6) -> witness point for the float-LP code (same search
+    as verify.atom_witness, with HiGHS)."""
     n = len(Hrows)
     found = {}
     empty = set()
+
+    def inside(x, j):
+        A, b = Hrows[j]
+        return bool(np.all(A @ x < b - 1e-12))
+
     for k in range(n + 1):
         for sig in combinations(range(n), k):
             fs = frozenset(sig)
@@ -433,40 +703,44 @@ def float_code(Hrows, d):
                 empty.add(fs)
                 continue
             strict = [Hrows[i] for i in sig]
+            x0 = None
             if sig:
                 x0 = _lp(strict, [], d)
                 if x0 is None:
                     empty.add(fs)
                     continue
-            else:
-                x0 = None
-            J = [j for j in range(n) if j not in sig and _lp(strict + [Hrows[j]], [], d) is not None]
 
-            def inside(x, j):
-                A, b = Hrows[j]
-                return np.all(A @ x < b - 1e-12)
-
-            def dfs(chosen, rem, x):
-                if x is not None and all(not inside(x, j) for j in rem):
-                    return x
+            def dfs(chosen, remaining, x):
+                rem = [j for j in remaining
+                       if (x is not None and inside(x, j)) or _lp(strict + [Hrows[j]], chosen, d) is not None]
                 if not rem:
+                    return x if x is not None else np.zeros(d)
+                if x is not None and not any(inside(x, j) for j in rem):
                     return x
-                j = rem[0]
-                A, b = Hrows[j]
-                order = range(A.shape[0]) if x is None else np.argsort(-(A @ x - b))
-                for r in order:
-                    if x is not None and A[r] @ x >= b[r]:
-                        y = x
-                    else:
-                        y = _lp(strict, chosen + [(A[r], b[r])], d)
-                        if y is None:
+                best = None
+                for j in rem:
+                    A, b = Hrows[j]
+                    dom = []
+                    for r in range(A.shape[0]):
+                        if x is not None and A[r] @ x >= b[r]:
+                            dom.append(((A[r], b[r]), x))
                             continue
-                    z = dfs(chosen + [(A[r], b[r])], rem[1:], y)
+                        y = _lp(strict, chosen + [(A[r], b[r])], d)
+                        if y is not None:
+                            dom.append(((A[r], b[r]), y))
+                    if not dom:
+                        return None
+                    if best is None or len(dom) < len(best[1]):
+                        best = (j, dom)
+                j, dom = best
+                others = [q for q in rem if q != j]
+                for row, y in dom:
+                    z = dfs(chosen + [row], others, y)
                     if z is not None:
                         return z
                 return None
 
-            w = dfs([], J, x0) if J else (x0 if x0 is not None else np.full(d, 1e6))
+            w = dfs([], [j for j in range(n) if j not in sig], x0)
             if w is not None:
                 found[frozenset(i + 1 for i in sig)] = w
     return found
@@ -483,6 +757,12 @@ def hull_rows(H):
 # ------------------------------------------------------------ annealing
 def anneal(code, d, rng, iters=20000, kmax=1, eps=0.04, log=None, deadline=None, cuts=True):
     model = Model(code, d, rng, eps=eps, kmax=kmax, cuts=cuts)
+    if rng.random() < 0.65:
+        model.sunflower_seed()
+    if cuts and rng.random() < 0.7:
+        model.cover_seed()
+    if cuts and rng.random() < 0.5:
+        model.derive_seed()
     global LAST
     LAST = model
     L, _ = model.loss()
@@ -579,14 +859,128 @@ def worker(args):
     res = []
     for d in dims:
         t0 = time.time()
-        ej, info = try_code(e, fam, d, rng, budget, kmax=kmax)
+        try:
+            ej, info = try_code(e, fam, d, rng, budget, kmax=kmax)
+        except Exception as ex:  # never let one job kill the pool
+            ej, info = None, {'restarts': 0, 'zero_loss': 0, 'float_fail': 0, 'exact_fail': 0,
+                              'error': repr(ex)[:200]}
         res.append((d, ej, info, round(time.time() - t0, 1)))
         if ej is not None:
             break
     return fam, num, res
 
 
+METHOD_NOTES = """## Method
+
+**Model (search.py).** In R^d every non-empty codeword c gets a cluster: a centre p_c on the grid
+(1/1000)Z^d, fattened to a small rational simplex S_c (random rotation, adjustable radius). The
+simplex is shared exactly by every U_i with i in c. Then
+
+    U_i = int conv( S_c : i in c, plus "extra-label" clusters ) cap (0-2 rational cut halfspaces),
+
+and a neuron j may be *derived* from a neuron i (U_j = U_i cap cut); this realises forced
+containments U_j subset U_i and covers such as U_4 subset U_5 cup U_6. Seeds: sunflower detection
+(a codeword c and petals P subset c such that every codeword containing two petals contains c:
+c gets a big simplex W and the petal clusters go just beyond distinct facets of W, as in the hand
+construction of FiveFac127), cover seeding (hitting sets of the codewords above a non-codeword
+face) and derived-neuron seeding (forced containments).
+
+**Loss.** About 5-6k sample points: cluster centres, points around each cluster, random points in
+every hull, points on hull facets/edges/vertices and on cut planes (so lower-dimensional atoms are
+seen; "inside" means depth > 1e-9, so a point on a shared boundary plane is outside an open set),
+and points spread over every pairwise and triple intersection polytope (qhull halfspace
+intersection). Loss = number of sample points whose pattern is not a codeword + 25 per codeword
+not seen + guidance terms. Simulated annealing over centres, rotations, radii, extra labels, cuts
+(including exactly shared or complementary cuts) and derivations.
+
+**Acceptance.** Loss 0 triggers a floating-point LP search over all 64 atoms (HiGHS); agreement
+triggers the exact check (verify.verify_entry), which is the only acceptance criterion.
+
+**Exact verifier (verify.py).** Input: rational H-representations U_i = {x : a.x < b}. For each
+sigma, atom(sigma) is decided by a depth-first search over "one violated facet row per j not in
+sigma", with relevance pruning (drop j whose U_j misses the current region) and forward checking
+(branch on the neuron with fewest feasible rows). Each mixed strict/non-strict system is decided
+by an exact rational simplex method (Fractions, Bland's rule) on max t s.t. a.x + t <= b (strict
+rows), and every answer is certified: a rational witness point checked directly, or a
+Farkas/Motzkin vector y >= 0 with G^T y = e_t, h.y <= 0 (or a ray) checked directly. Every atom
+witness is re-checked by direct membership, stored witnesses are re-checked, and a floating-point
+Monte-Carlo cross-check (40k+ points) must find no point whose pattern lies outside the code.
+"""
+
+
+def write_summary():
+    """Regenerate summary.md from realizations.json and the search logs."""
+    real = json.load(open(os.path.join(HERE, 'realizations.json')))['realizations'] \
+        if os.path.exists(os.path.join(HERE, 'realizations.json')) else []
+
+    def readlog(name):
+        pth = os.path.join(HERE, name)
+        return [json.loads(x) for x in open(pth)] if os.path.exists(pth) else []
+    log = readlog('search_log.jsonl')
+    ctrl = readlog('controls_log.jsonl')
+    mic = readlog('sanity_log.jsonl')
+    fams = ['FiveFac', 'SixFac', 'SevenFac']
+    out = ['# Census unknowns: automated open-convex realization search', '',
+           f'Generated {time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())} by `search.py --summary`.', '',
+           'Every realization counted here passed `verify.py` (exact rational arithmetic: an exact witness',
+           'point for every codeword, an exact Farkas/Motzkin certificate for every empty atom search leaf,',
+           'all 64 atoms). Re-check with `python3 verify.py` (all) or `python3 verify.py --quick`.', '']
+    out += ['## Counts', '', '| family | census unknowns | Prabhakar non-convex | attacked | solved | d=2 | d=3 | d=4 |',
+            '| :-- | --: | --: | --: | --: | --: | --: | --: |']
+    unsolved = {}
+    for fam in fams:
+        try:
+            L = load_family(fam)
+        except Exception:
+            continue
+        unk = [e['num'] for e in L if e['unknown']]
+        att = sorted({r['num'] for r in log if r['family'] == fam})
+        sol = [e for e in real if e['family'] == fam]
+        byd = {dd: sum(1 for e in sol if e['d'] == dd) for dd in (2, 3, 4)}
+        out.append(f'| {fam} | {len(unk)} | {len(NEG_CONTROLS[fam])} | {len(set(att) | {int(e["id"][len(fam):]) for e in sol})} '
+                   f'| {len(sol)} | {byd[2]} | {byd[3]} | {byd[4]} |')
+        sol_ids = {int(e['id'][len(fam):]) for e in sol}
+        unsolved[fam] = [x for x in att if x not in sol_ids]
+    out += ['']
+    for fam in fams:
+        sol = sorted((int(e['id'][len(fam):]), e['d']) for e in real if e['family'] == fam)
+        if not sol and not unsolved.get(fam):
+            continue
+        out += [f'## {fam}', '', f'Solved ({len(sol)}): ' + ', '.join(f'{x} (d={dd})' for x, dd in sol), '']
+        if unsolved.get(fam):
+            rows = []
+            for x in unsolved[fam]:
+                rs = [r for r in log if r['family'] == fam and r['num'] == x]
+                tot = sum(r['secs'] for r in rs)
+                dims = sorted({r['d'] for r in rs})
+                rows.append(f'{x} (d={"/".join(map(str, dims))}, {tot / 60:.0f} min)')
+            out += [f'Attacked, not solved ({len(rows)}): ' + ', '.join(rows), '']
+    out += ['## Negative controls (Prabhakar 2026 non-convex codes)', '']
+    if ctrl:
+        acc = [r for r in ctrl if r['solved']]
+        out += [f'{len(ctrl)} runs on {len({(r["family"], r["num"]) for r in ctrl})} control codes, '
+                f'{sum(r["secs"] for r in ctrl) / 60:.0f} min of search in total; accepted: {len(acc)}'
+                + (' — **BUG ALERT**' if acc else ' (as it must be).'), '']
+        out += [', '.join(f'{r["family"]}{r["num"]} d={r["d"]}: zero-loss {r["zero_loss"]}, '
+                          f'float-reject {r["float_fail"]}, exact-reject {r["exact_fail"]}' for r in ctrl), '']
+    if mic:
+        out += ['## Sanity: max-intersection-complete census codes (known convex)', '',
+                ', '.join(f'{r["family"]}{r["num"]} d={r["d"]}: {"solved" if r["solved"] else "not solved"} '
+                          f'({r["secs"]:.0f}s)' for r in mic), '']
+    out += [METHOD_NOTES]
+    out += ['## Running log (search_log.jsonl, newest last)', '']
+    for r in log[-400:]:
+        out.append(f"- {r['time']} {r['family']}{r['num']} d={r['d']} {'SOLVED' if r['solved'] else 'no'} "
+                   f"({r['secs']:.0f}s, restarts {r['restarts']}, zero-loss {r['zero_loss']}, "
+                   f"float-reject {r['float_fail']}, exact-reject {r['exact_fail']})")
+    with open(os.path.join(HERE, 'summary.md'), 'w') as f:
+        f.write('\n'.join(out) + '\n')
+
+
 def main():
+    if '--summary' in sys.argv:
+        write_summary()
+        return
     ap = argparse.ArgumentParser()
     ap.add_argument('--family', default='FiveFac')
     ap.add_argument('--ids', type=str, default='')

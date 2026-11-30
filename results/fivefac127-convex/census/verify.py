@@ -193,7 +193,14 @@ def inside(x, rows):
 
 
 def atom_witness(sigma, U, d, stats):
-    """Exact: return a point of atom(sigma) or None."""
+    """Exact: return a point of atom(sigma) or None.
+
+    Search state: R = (cap_{i in sigma} U_i) cap {chosen closed halfspaces
+    a.x >= b}, and the neurons j not yet handled.  At every node: (1) a
+    neuron j with U_j cap R empty (certified) is dropped, since every point of
+    R is already outside U_j; (2) for each remaining j its 'domain' (rows of U_j
+    whose closed outer halfspace meets R, each certified) is computed; an
+    empty domain prunes the node; (3) branch on the smallest domain."""
     n = len(U)
     strict = [r for i in sigma for r in U[i]]
     if sigma:
@@ -202,42 +209,84 @@ def atom_witness(sigma, U, d, stats):
         if x0 is None:
             return None
     else:
-        x0 = [ZERO] * d
-    rest = [j for j in range(n) if j not in sigma]
-    # drop j with U_j disjoint from cap_sigma U_i
-    J = []
-    for j in rest:
-        stats['lp'] += 1
-        if mixed_feasible(strict + U[j], [], d) is not None:
-            J.append(j)
+        x0 = None
 
-    def dfs(chosen, remaining, xcur):
-        if xcur is not None:
-            if all(not inside(xcur, U[j]) for j in remaining):
-                return xcur
-        if not remaining:
-            return xcur
-        # pick next neuron: one already violated by xcur is free
-        j = remaining[0]
-        rows = U[j]
-        order = list(range(len(rows)))
-        if xcur is not None:
-            order.sort(key=lambda k: -(sum(a * v for a, v in zip(rows[k][0], xcur)) - rows[k][1]))
-        for k in order:
-            a, b = rows[k]
-            if xcur is not None and sum(ai * xi for ai, xi in zip(a, xcur)) >= b:
-                x = xcur
-            else:
-                stats['lp'] += 1
-                x = mixed_feasible(strict, chosen + [(a, b)], d)
-                if x is None:
+    def dot(a, x):
+        return sum(ai * xi for ai, xi in zip(a, x))
+
+    def dfs(chosen, remaining, x):
+        rem = []
+        for j in remaining:
+            if x is not None and inside(x, U[j]):
+                rem.append(j)
+                continue
+            stats['lp'] += 1
+            if mixed_feasible(strict + U[j], chosen, d) is not None:
+                rem.append(j)
+        if not rem:
+            return x if x is not None else [ZERO] * d
+        if x is not None and all(not inside(x, U[j]) for j in rem):
+            return x
+        best = None
+        for j in rem:
+            dom = []
+            for (a, b) in U[j]:
+                if x is not None and dot(a, x) >= b:
+                    dom.append(((a, b), x))
                     continue
-            r = dfs(chosen + [(a, b)], remaining[1:], x)
+                stats['lp'] += 1
+                y = mixed_feasible(strict, chosen + [(a, b)], d)
+                if y is not None:
+                    dom.append(((a, b), y))
+            if not dom:
+                return None
+            if best is None or len(dom) < len(best[1]):
+                best = (j, dom)
+        j, dom = best
+        others = [q for q in rem if q != j]
+        for row, y in dom:
+            r = dfs(chosen + [row], others, y)
             if r is not None:
                 return r
         return None
 
-    return dfs([], J, x0 if sigma else None) if J else x0
+    return dfs([], [j for j in range(n) if j not in sigma], x0)
+
+
+def monte_carlo_check(e, U, d, n, claimed, N=40000, seed=12345):
+    import random
+    pts = [[float(F(v)) for v in x] for i in range(n) for x in e["U"][str(i + 1)].get("vertices", [])]
+    pts += [[float(F(v)) for v in x] for x in e.get("witnesses", {}).values()]
+    if not pts:
+        return True
+    lo = [min(p[k] for p in pts) for k in range(d)]
+    hi = [max(p[k] for p in pts) for k in range(d)]
+    span = [h - l for l, h in zip(lo, hi)]
+    lo = [l - 0.1 * s for l, s in zip(lo, span)]
+    hi = [h + 0.1 * s for h, s in zip(hi, span)]
+    Uf = [[([float(a) for a in A], float(b), sum(float(a) ** 2 for a in A) ** 0.5) for A, b in rows] for rows in U]
+    rnd = random.Random(seed)
+    # include points near every vertex, where thin atoms live
+    base = [[rnd.uniform(l, h) for l, h in zip(lo, hi)] for _ in range(N)]
+    for p in pts:
+        for _ in range(20):
+            base.append([v + rnd.gauss(0, 0.02 * max(span)) for v in p])
+    for x in base:
+        mem = []
+        amb = False
+        for i in range(n):
+            mx = max((sum(a * v for a, v in zip(A, x)) - b) / nr for A, b, nr in Uf[i])
+            if abs(mx) < 1e-9:
+                amb = True
+                break
+            if mx < 0:
+                mem.append(i + 1)
+        if amb:
+            continue
+        if frozenset(mem) not in claimed:
+            print('  Monte-Carlo cross-check found a point with pattern', sorted(mem))
+            return False
+    return True
 
 
 def parse_rows(lst, d):
@@ -284,6 +333,10 @@ def verify_entry(e, verbose=True):
                 raise RuntimeError('final witness membership check failed')
     got = set(found)
     ok = got == claimed
+    # independent floating-point cross-check by random sampling (a safety net
+    # for the search logic; the proof is the exact computation above)
+    ok_mc = monte_carlo_check(e, U, d, n, claimed)
+    ok = ok and ok_mc
     # check the witnesses stored in the file, if any
     wit_ok = True
     for cw, pt in e.get('witnesses', {}).items():

@@ -1,0 +1,6 @@
+{"family": "FiveFac", "num": 499, "d": 3, "solved": false, "secs": 300.0, "which": "controls", "time": "2026-11-30 02:20:11", "restarts": 2, "zero_loss": 0, "float_fail": 0, "exact_fail": 0}
+{"family": "FiveFac", "num": 499, "d": 4, "solved": false, "secs": 300.0, "which": "controls", "time": "2026-11-30 02:20:11", "restarts": 1, "zero_loss": 0, "float_fail": 0, "exact_fail": 0}
+{"family": "FiveFac", "num": 505, "d": 3, "solved": false, "secs": 300.0, "which": "controls", "time": "2026-11-30 02:30:11", "restarts": 3, "zero_loss": 0, "float_fail": 0, "exact_fail": 0}
+{"family": "FiveFac", "num": 505, "d": 4, "solved": false, "secs": 300.1, "which": "controls", "time": "2026-11-30 02:30:11", "restarts": 2, "zero_loss": 0, "float_fail": 0, "exact_fail": 0}
+{"family": "FiveFac", "num": 511, "d": 3, "solved": false, "secs": 300.0, "which": "controls", "time": "2026-11-30 02:40:11", "restarts": 3, "zero_loss": 0, "float_fail": 0, "exact_fail": 0}
+{"family": "FiveFac", "num": 511, "d": 4, "solved": false, "secs": 300.0, "which": "controls", "time": "2026-11-30 02:40:11", "restarts": 1, "zero_loss": 0, "float_fail": 0, "exact_fail": 0}
