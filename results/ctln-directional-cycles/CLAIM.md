@@ -11,7 +11,16 @@ i ∈ [N].
 The forward direction is Theorem 1.5 of the same paper. The open part is the
 converse: if σi ∈ FP(G|τi) for every i, then σ1 ∪ ... ∪ σN ∈ FP(G).
 
-**Statement proved here.** None yet. Work in progress.
+**Statement proved here.** The conjecture, under the source's nondegeneracy
+condition (Theorem 1 of [PROOF.md](PROOF.md)): in a directional cycle with a
+simply-embedded partition {τ1 | ... | τN} and nondegenerate legal
+parameters, σ ∈ FP(G) if and only if σ ∩ τi ∈ FP(G|τi) for every i.
+
+The proof gives a more general statement (Theorem 2 of PROOF.md). Directionality
+can be replaced by two conditions on each adjacent pair: for a simply-embedded
+cycle of N ≥ 3 components with no edges between non-adjacent components, the
+union σ1 ∪ ... ∪ σN of local supports is in FP(G) whenever, for every i,
+σi ∉ FP(G|τi ∪ τ(i+1)) and σi ∪ σ(i+1) ∉ FP(G|τi ∪ τ(i+1)).
 
 ## Where it comes from
 
