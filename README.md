@@ -33,8 +33,9 @@ medical advice.
 | **2.** [Proper sources always die in threshold-linear networks (Curto–Morrison Open Question 13)](results/ctln-proper-sources/) | Theorem | ⬜ |
 | **2.** [SCS random network: silent state globally stable for g < 1/√2](results/scs-global-stability/) | Theorem | ⬜ |
 | **2.** [Rigorous Hopfield energy-barrier bound, α ≥ 0.1295 for ±1 patterns](results/hopfield-rigorous-bound/) | Theorem | ⬜ |
-| **5.** [Tree committee machine, K = 3: capacity at least 1.55 (new proved lower bound)](results/tree-committee-k3/) | Theorem | ⬜ |
-| **6.** [Neuropeptide links and C. elegans signal propagation](results/celegans-neuropeptides/) | Empirical claim | ⬜ |
+| **2.** [Total Hurwitzness does not force global exponential stability (Nozari–Cortés Conjecture IV.10 disproved)](results/total-hurwitz-ges/) | Theorem | ⬜ |
+| **6.** [Tree committee machine, K = 3: capacity at least 1.55 (new proved lower bound)](results/tree-committee-k3/) | Theorem | ⬜ |
+| **7.** [Neuropeptide links and C. elegans signal propagation](results/celegans-neuropeptides/) | Empirical claim | ⬜ |
 
 Numbers are approximate editorial importance ranks, based on how central the
 question is, how much of it the result settles and what follows from it, not on

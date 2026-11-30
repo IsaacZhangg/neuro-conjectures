@@ -99,9 +99,9 @@ Arb ball arithmetic at 200 bits (`cone_certificate.py`). For a piece, let
 Y be the ball of all y = u + s v with s in the piece.
 
 1. ON phase. Since w·y = 0, g(t) := w·e^{M_on t}y = t·h(t) with
-   h(t) = w·φ₁(M_on t)M_on y and φ₁(A) = Σ_{k≥0} A^k/(k+1)!; φ₁ is read
-   from the exponential of the 6×6 block matrix [[M_on t, tI], [0, 0]]. The
-   certificate encloses h over (0, a] by adaptive subdivision in t and shows
+   h(t) = w·φ₁(M_on t)M_on y and φ₁(A) = Σ_{k≥0} A^k/(k+1)!; φ₁(M_on t) is the
+   top-right block of the exponential of the 6×6 block matrix [[M_on t, I], [0, 0]]. The
+   certificate encloses h over [0, a] by adaptive subdivision in t and shows
    h > 0 there (this includes h(0) = w·M_on y > 0, so the trajectory enters
    the ON side). On the window [a, b] = [t_c − 1/2000, t_c + 1/2000] it shows
    g′(t) = w·M_on e^{M_on t}y < 0 for all t in the window and g(b) < 0. So g
@@ -122,7 +122,7 @@ Y be the ball of all y = u + s v with s in the piece.
 4. Every point of the plane w·y = 0 with positive second coordinate is
    λ(u + s′v) with λ = y₂,₂ / 2 and s′ = y₂,₃ / (5 y₂,₂). The certificate
    shows y₂,₂ > 0, λ > 13/10 and s′ strictly inside [1/100, 1/50] for every
-   piece. Recorded bounds: λ ≥ 1.3613, s′ ∈ [0.013194, 0.013313]. ∎
+   piece. Recorded bounds: λ ≥ 1.36126, s′ ∈ [0.013193, 0.013313]. ∎
 
 ## Step 4: growth along the homogeneous system
 
@@ -151,11 +151,15 @@ solution from x(0) is unique and x = x̃ on [0, t_e]. Hence
 
 1. The argument shows more than the failure of GES: x* is not even Lyapunov
    stable. It is proved for this one d only; the conjecture asks for GES for
-   every d, so one d suffices. Whether nearby d also fail is not proved.
-2. Simulations (`simulate.py`, guide only, not used above) show that every
-   random start in [0, 1]³ ends on the same periodic orbit, at distance about
-   0.112 from x*, with x₃ between 0.015 and 0.125. The caps are never reached
-   on it, so ReLU and caps give the same orbit. The network oscillates even
+   every d, so one d suffices. Whether nearby d also fail is not proved. Numerically they do: in the
+   independent review, shifting d₃ by ±0.02 or ±0.05 (which moves x* off the
+   threshold) still gave a sustained oscillation, so GES appears to fail on an
+   open set of inputs.
+2. Simulations (`simulate.py`, guide only, not used above) show that all 8
+   random starts in [0, 1]³ end on the same periodic orbit, at distance about
+   0.112 from x*, with x₃ between 0.015 and 0.125. The caps are not reached on
+   it, though narrowly (neuron 2's input peaks near 0.9994), so ReLU and caps
+   give the same orbit. The network oscillates even
    though every mode matrix −I + ΣW is Hurwitz and the equilibrium is unique.
 3. Nozari, Planas and Cortés (arXiv:2103.00134) use the lack of stable
    equilibria, judged from the stability of switching regions, as a proxy

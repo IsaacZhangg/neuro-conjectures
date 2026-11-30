@@ -566,6 +566,7 @@ results/tree-committee-k3/).
 - **Test.** Prove the sufficiency implication in arbitrary finite dimension, or give a totally Hurwitz network satisfying the hypotheses for which the exponential estimate fails. The necessity direction is not the target.
 - **Why it matters.** This asks whether stability of every active linear subsystem controls trajectories that switch among subsystems. Uniqueness of the equilibrium alone does not answer it.
 - **Lean.** Moderate statement. Define Hurwitzness by complex roots of characteristic polynomials of principal submatrices. Quantify over differentiable trajectories and write the exponential estimate directly. Finite caps and ReLU can be separate cases.
+- **Result.** Disproved on 2026-11-30 with a 3-neuron counterexample: [results/total-hurwitz-ges/](../results/total-hurwitz-ges/).
 - **Area.** Threshold-linear networks and neural fields
 - **Data.** None needed; this is a mathematical statement.
 
