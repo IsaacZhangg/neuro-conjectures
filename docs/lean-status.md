@@ -251,3 +251,8 @@ reduction lemma, the threshold, the N ≤ 3 theorem and the 4-vertex census
 rest on exact computer checks in check.py. Details in
 [FORMALIZATION.md](../results/ctln-composite-skeleton/FORMALIZATION.md).
 [Result](../results/ctln-composite-skeleton/)
+
+## Uniqueness of the unstable fixed point near a separated pattern polytope
+
+Work in progress. No Lean formalization yet.
+[Result](../results/hopfield-unstable-fixed-point/)

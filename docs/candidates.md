@@ -565,6 +565,7 @@ results/tree-committee-k3/).
 - **Lean.** Heavier geometry but no probability: Euclidean inner products, finite softmax sums, convex hulls, facets, orthogonal complements, Minkowski sums, and unique existence. The theorem is about fixed points of a map, so formalizing flow instability is unnecessary.
 - **Area.** Attractor and associative memory
 - **Data.** None needed; this is a mathematical statement.
+- **Result.** Work in progress since 2026-11-30: [results/hopfield-unstable-fixed-point/](../results/hopfield-unstable-fixed-point/).
 
 ## 37. Does total Hurwitzness force global exponential stability?
 

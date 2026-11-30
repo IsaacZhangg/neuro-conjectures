@@ -52,6 +52,7 @@ medical advice.
 | **16.** [Diluted one-pattern Hopfield memory: at every diverging degree a 1/√d bias is enough and near-retrieval needs ½ log n/log d steps (Benjamini et al. Conjecture 1.5, reduced; numerics suggest it may fail at slowly growing degree)](results/diluted-hopfield-near-retrieval/) | Theorem | 🟡 |
 | **16.** [Stable memories of a symmetric threshold-linear network: M(5) = 6, M(6) ≤ 11, M(7) ≤ 21, and the Sperner bound is never sharp for n ≥ 6 (Curto–Morrison question, pushed further)](results/symmetric-tln-stable-count/) | Theorem | 🟡 |
 | **16.** [Cross-entropy actor with an exact critic reaches the optimal value? (Laroche–Tachet des Combes conjecture, work in progress)](results/cross-entropy-actor/) | Theorem | ⬜ |
+| **16.** [Uniqueness of the unstable fixed point near a separated pattern polytope (Beise, work in progress)](results/hopfield-unstable-fixed-point/) | Theorem | ⬜ |
 
 Numbers are approximate editorial importance ranks, based on how central the
 question is, how much of it the result settles and what follows from it, not on

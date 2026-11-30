@@ -1,5 +1,14 @@
 # History
 
+## 2026-11-30: Uniqueness of the unstable fixed point near a pattern polytope (work in progress)
+
+New folder [results/hopfield-unstable-fixed-point/](results/hopfield-unstable-fixed-point/),
+from target 36 in docs/candidates.md (Beise, Theorem 3.1 and Section 5).
+Status Open, verification ⬜. It holds the novelty check (open as far as we
+found) and the claim. Nothing is claimed yet. Listed at rank 16 in the README
+Results table while the work goes on. Target 36 gains a Result line; its
+wording is unchanged.
+
 ## 2026-11-30: Stable memories in symmetric threshold-linear networks (new result, Partial)
 
 [results/symmetric-tln-stable-count/](results/symmetric-tln-stable-count/)
