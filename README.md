@@ -46,7 +46,7 @@ medical advice.
 | **14.** [Quadratic threshold neurons: Baldi–Vershynin Conjecture 8.2 at degree two reduced to counting NBC bases, T₅ computed](results/quadratic-threshold-count/) | Theorem | 🟡 |
 | **14.** [Feedback alignment reaches zero training loss in wide deep ReLU networks (NTK regime), through the readout alone; frozen-readout FA stalls](results/feedback-alignment-deep/) | Theorem | 🟡 |
 | **14.** [Diagonal Lyapunov stability with unequal leak rates (Betteti et al. Conjecture 1, work in progress)](results/diagonal-lyapunov-leaks/) | Theorem | ⬜ |
-| **14.** [Spherical exponential memory: is the one-step angle the eventual basin boundary? (Lucibello–Mézard, work in progress)](results/spherical-exp-basin/) | Theorem | ⬜ |
+| **14.** [Spherical exponential memory: the one-step angle is the eventual basin boundary from above always, and from both sides below condensation (Lucibello–Mézard conjecture, partly proved)](results/spherical-exp-basin/) | Theorem | ⬜ |
 | **14.** [Long improving paths for smoothed local Max-Cut on the complete graph (Angel–Bubeck–Peres–Wei Conjecture 1.7, work in progress)](results/smoothed-flip-long-paths/) | Theorem | ⬜ |
 | **14.** [Diluted one-pattern Hopfield memory: near-retrieval at every diverging mean degree (Benjamini et al. Conjecture 1.5, work in progress)](results/diluted-hopfield-near-retrieval/) | Theorem | ⬜ |
 

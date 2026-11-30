@@ -53,3 +53,10 @@ part of the retrieval phase, would be new. The above-boundary side is close
 to the one-step computation and would count as a rigorous version of it plus
 an invariance argument, not as a new idea; the below-boundary side is the
 real gap.
+
+## Verdict after the work (2026-11-30)
+
+New, partial. No proof of either side was found before the work. Theorem A
+(u > φ) is a short rigorous version of the source's one-step computation
+plus invariance of a ball around the pattern; Theorem B (u < φ on part of
+the regime) and its ray approximation are new as far as we found.

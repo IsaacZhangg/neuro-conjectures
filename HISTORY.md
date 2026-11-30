@@ -1,5 +1,19 @@
 # History
 
+## 2026-11-30: Spherical exponential memory basin boundary (new result, Partial)
+
+[results/spherical-exp-basin/](results/spherical-exp-basin/) moves from Open
+to Partial, verification ⬜. Target 33, the Lucibello–Mézard conjecture that
+the one-step angle φ is the eventual basin boundary. Theorem A: for every λ
+in the retrieval regime φ < 1, a typical start at cosine u > φ reaches the
+pattern and stays within 2√N e^{−cN} of it. Theorem B: a start at u < φ
+stays at distance η₀√N from the pattern forever when λ < min(1, λ_c), or
+1 ≤ λ < λ_c and 1 + log λ < 2α, with λ_c = b e^{2α} the condensation point.
+So the conjecture holds on that region, which for α < 0.2406 is the whole
+non-condensed retrieval regime. Open: u < φ for λ ≥ λ_c and in the window
+1 ≤ λ < λ_c, 1 + log λ ≥ 2α. Novelty: new. Rank 14 kept. Target 33's
+Result line updated; its wording is unchanged.
+
 ## 2026-11-30: Cap process check gives the same result on every machine (fix)
 
 [results/cap-process-convergence/](results/cap-process-convergence/): the

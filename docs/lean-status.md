@@ -174,7 +174,8 @@ exact and Monte Carlo checks. [Result](../results/willshaw-fixed-weight-erasure/
 
 ## Spherical exponential memory, eventual basin boundary
 
-Work in progress. No Lean formalization yet.
+No Lean formalization. Written proof, with numerical checks of the closed
+forms and inequalities it uses that the proof does not depend on.
 [Result](../results/spherical-exp-basin/)
 
 ## Diluted one-pattern Hopfield memory, near-retrieval
