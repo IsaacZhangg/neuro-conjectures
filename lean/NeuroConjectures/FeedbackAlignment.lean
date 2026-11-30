@@ -36,8 +36,8 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 /-- The quadratic form of an operator of norm at most `ε` is at most `ε ‖x‖²`
 in absolute value. -/
 theorem abs_inner_le_of_opNorm_le (H : F →L[ℝ] F) {ε : ℝ} (hH : ‖H‖ ≤ ε) (x : F) :
-    |⟪x, H x⟫_ℝ| ≤ ε * ‖x‖ ^ 2 := by
-  have h1 : |⟪x, H x⟫_ℝ| ≤ ‖x‖ * ‖H x‖ := abs_real_inner_le_norm x (H x)
+    |⟪x, H x⟫| ≤ ε * ‖x‖ ^ 2 := by
+  have h1 : |⟪x, H x⟫| ≤ ‖x‖ * ‖H x‖ := abs_real_inner_le_norm x (H x)
   have h2 : ‖H x‖ ≤ ε * ‖x‖ :=
     (H.le_opNorm x).trans (mul_le_mul_of_nonneg_right hH (norm_nonneg x))
   have h3 : ‖x‖ * ‖H x‖ ≤ ‖x‖ * (ε * ‖x‖) := mul_le_mul_of_nonneg_left h2 (norm_nonneg x)
@@ -45,17 +45,17 @@ theorem abs_inner_le_of_opNorm_le (H : F →L[ℝ] F) {ε : ℝ} (hH : ‖H‖ �
 
 /-- A coercive operator stays coercive after a small perturbation. -/
 theorem coercive_add (G H : F →L[ℝ] F) {lam ε : ℝ}
-    (hG : ∀ x, lam * ‖x‖ ^ 2 ≤ ⟪x, G x⟫_ℝ) (hH : ‖H‖ ≤ ε) (x : F) :
-    (lam - ε) * ‖x‖ ^ 2 ≤ ⟪x, (G + H) x⟫_ℝ := by
+    (hG : ∀ x, lam * ‖x‖ ^ 2 ≤ ⟪x, G x⟫) (hH : ‖H‖ ≤ ε) (x : F) :
+    (lam - ε) * ‖x‖ ^ 2 ≤ ⟪x, (G + H) x⟫ := by
   have h1 := abs_inner_le_of_opNorm_le H hH x
-  have h2 := neg_abs_le ⟪x, H x⟫_ℝ
+  have h2 := neg_abs_le ⟪x, H x⟫
   rw [ContinuousLinearMap.add_apply, inner_add_right]
   nlinarith [hG x, h1, h2]
 
 /-- The derivative of `exp(2κs) ‖e s‖²`. -/
 theorem hasDerivAt_weighted {e : ℝ → F} {e' : F} {κ s : ℝ} (he : HasDerivAt e e' s) :
     HasDerivAt (fun s => Real.exp (2 * κ * s) * ‖e s‖ ^ 2)
-      (2 * Real.exp (2 * κ * s) * (κ * ‖e s‖ ^ 2 + ⟪e s, e'⟫_ℝ)) s := by
+      (2 * Real.exp (2 * κ * s) * (κ * ‖e s‖ ^ 2 + ⟪e s, e'⟫)) s := by
   have h0 : HasDerivAt (fun s : ℝ => 2 * κ * s) (2 * κ) s := by
     simpa using (hasDerivAt_id s).const_mul (2 * κ)
   have h1 := h0.exp
@@ -66,7 +66,7 @@ theorem hasDerivAt_weighted {e : ℝ → F} {e' : F} {κ s : ℝ} (he : HasDeriv
 `⟪e, ė⟫ ≤ −κ ‖e‖²` on `[0, ∞)`. -/
 theorem norm_sq_decay {e e' : ℝ → F} {κ : ℝ}
     (he : ∀ t, 0 ≤ t → HasDerivAt e (e' t) t)
-    (hdiss : ∀ t, 0 ≤ t → ⟪e t, e' t⟫_ℝ ≤ -κ * ‖e t‖ ^ 2) {t : ℝ} (ht : 0 ≤ t) :
+    (hdiss : ∀ t, 0 ≤ t → ⟪e t, e' t⟫ ≤ -κ * ‖e t‖ ^ 2) {t : ℝ} (ht : 0 ≤ t) :
     ‖e t‖ ^ 2 ≤ Real.exp (-(2 * κ) * t) * ‖e 0‖ ^ 2 := by
   have hanti : AntitoneOn (fun s => Real.exp (2 * κ * s) * ‖e s‖ ^ 2) (Set.Ici 0) := by
     apply antitoneOn_of_deriv_nonpos (convex_Ici 0)
@@ -82,7 +82,7 @@ theorem norm_sq_decay {e e' : ℝ → F} {κ : ℝ}
       rw [(hasDerivAt_weighted (κ := κ) (he s hs0)).deriv]
       have hd := hdiss s hs0
       have hpos := Real.exp_pos (2 * κ * s)
-      have hm : 2 * Real.exp (2 * κ * s) * (κ * ‖e s‖ ^ 2 + ⟪e s, e' s⟫_ℝ) ≤
+      have hm : 2 * Real.exp (2 * κ * s) * (κ * ‖e s‖ ^ 2 + ⟪e s, e' s⟫) ≤
           2 * Real.exp (2 * κ * s) * 0 :=
         mul_le_mul_of_nonneg_left (by linarith) (by positivity)
       linarith
@@ -98,7 +98,7 @@ theorem norm_sq_decay {e e' : ℝ → F} {κ : ℝ}
 /-- Exponential lower bound on `‖e‖²` under `⟪e, ė⟫ ≥ −κ ‖e‖²` on `[0, ∞)`. -/
 theorem norm_sq_lower {e e' : ℝ → F} {κ : ℝ}
     (he : ∀ t, 0 ≤ t → HasDerivAt e (e' t) t)
-    (hgr : ∀ t, 0 ≤ t → -κ * ‖e t‖ ^ 2 ≤ ⟪e t, e' t⟫_ℝ) {t : ℝ} (ht : 0 ≤ t) :
+    (hgr : ∀ t, 0 ≤ t → -κ * ‖e t‖ ^ 2 ≤ ⟪e t, e' t⟫) {t : ℝ} (ht : 0 ≤ t) :
     Real.exp (-(2 * κ) * t) * ‖e 0‖ ^ 2 ≤ ‖e t‖ ^ 2 := by
   have hmono : MonotoneOn (fun s => Real.exp (2 * κ * s) * ‖e s‖ ^ 2) (Set.Ici 0) := by
     apply monotoneOn_of_deriv_nonneg (convex_Ici 0)
@@ -115,7 +115,7 @@ theorem norm_sq_lower {e e' : ℝ → F} {κ : ℝ}
       have hd := hgr s hs0
       have hpos := Real.exp_pos (2 * κ * s)
       have hm : 2 * Real.exp (2 * κ * s) * 0 ≤
-          2 * Real.exp (2 * κ * s) * (κ * ‖e s‖ ^ 2 + ⟪e s, e' s⟫_ℝ) :=
+          2 * Real.exp (2 * κ * s) * (κ * ‖e s‖ ^ 2 + ⟪e s, e' s⟫) :=
         mul_le_mul_of_nonneg_left (by linarith) (by positivity)
       linarith
   have hg := hmono (Set.mem_Ici.mpr le_rfl) (Set.mem_Ici.mpr ht) ht
@@ -133,7 +133,7 @@ theorem norm_sq_lower {e e' : ℝ → F} {κ : ℝ}
 `λ/8` for the λ there, which gives `ℓ(t) ≤ e^(−λt) ℓ(0)`. -/
 theorem error_decay (G H : ℝ → F →L[ℝ] F) {e : ℝ → F} {lam ε : ℝ}
     (he : ∀ t, 0 ≤ t → HasDerivAt e (-((G t + H t) (e t))) t)
-    (hG : ∀ t, 0 ≤ t → ∀ x, lam * ‖x‖ ^ 2 ≤ ⟪x, G t x⟫_ℝ)
+    (hG : ∀ t, 0 ≤ t → ∀ x, lam * ‖x‖ ^ 2 ≤ ⟪x, G t x⟫)
     (hH : ∀ t, 0 ≤ t → ‖H t‖ ≤ ε) {t : ℝ} (ht : 0 ≤ t) :
     ‖e t‖ ^ 2 ≤ Real.exp (-(2 * (lam - ε)) * t) * ‖e 0‖ ^ 2 := by
   refine norm_sq_decay he (fun s hs => ?_) ht
@@ -150,7 +150,7 @@ theorem frozen_error_lower (H : ℝ → F →L[ℝ] F) {e : ℝ → F} {ε : ℝ
   refine norm_sq_lower he (fun s hs => ?_) ht
   rw [inner_neg_right]
   have h := abs_inner_le_of_opNorm_le (H s) (hH s hs) (e s)
-  have h2 := le_abs_self ⟪e s, H s (e s)⟫_ℝ
+  have h2 := le_abs_self ⟪e s, H s (e s)⟫
   linarith
 
 /-- The loss form of Theorem B: `ℓ(t) ≥ (1 − 2εt) ℓ(0)`, so the loss stays
@@ -177,7 +177,7 @@ theorem flip_le {h d : ℝ} (hf : (0 < h ∧ h + d ≤ 0) ∨ (h ≤ 0 ∧ 0 < h
 
 /-- **Counting step of Lemma 5.** The units with `|h_k| ≤ |Δ_k|` number at
 most `#{k : |h_k| ≤ τ} + ‖Δ‖² / τ²`, for every `τ > 0`. -/
-theorem flip_count {ι : Type*} [Fintype ι] (h d : ι → ℝ) {τ : ℝ} (hτ : 0 < τ) :
+theorem flip_count {ι : Type*} [Fintype ι] [DecidableEq ι] (h d : ι → ℝ) {τ : ℝ} (hτ : 0 < τ) :
     ((Finset.univ.filter fun k => |h k| ≤ |d k|).card : ℝ) ≤
       ((Finset.univ.filter fun k => |h k| ≤ τ).card : ℝ) + (∑ k, d k ^ 2) / τ ^ 2 := by
   have hsub : (Finset.univ.filter fun k => |h k| ≤ |d k|) ⊆
