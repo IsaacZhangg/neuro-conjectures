@@ -42,10 +42,11 @@ def step (y : V → Bool) (v : V) : Bool :=
 theorem plus_add_minus (y : V → Bool) (v : V) :
     plusCount G y v + minusCount G y v = G.degree v := by
   unfold plusCount minusCount
-  rw [← SimpleGraph.card_neighborFinset_eq_degree]
-  have h := Finset.filter_card_add_filter_neg_card_eq_card
-    (s := G.neighborFinset v) (fun u => y u = true)
-  simpa using h
+  rw [← SimpleGraph.card_neighborFinset_eq_degree, Finset.card_filter, Finset.card_filter,
+    ← Finset.sum_add_distrib, Finset.card_eq_sum_ones]
+  apply Finset.sum_congr rfl
+  intro u _
+  rcases Bool.eq_false_or_eq_true (y u) with h | h <;> simp [h]
 
 /-- Lemma 1: a vertex that is `−1` after a step had at least half of its
 neighbours at `−1`. -/
@@ -102,15 +103,13 @@ theorem plus_neg (y : V → Bool) (v : V) :
     plusCount G (fun u => !y u) v = minusCount G y v := by
   unfold plusCount minusCount
   congr 1
-  ext u
-  simp
+  all_goals (ext u; simp)
 
 theorem minus_neg (y : V → Bool) (v : V) :
     minusCount G (fun u => !y u) v = plusCount G y v := by
   unfold plusCount minusCount
   congr 1
-  ext u
-  simp
+  all_goals (ext u; simp)
 
 /-- Oddness: flipping every value before a step flips every value after it. -/
 theorem step_neg (y : V → Bool) (v : V) :
@@ -164,6 +163,6 @@ theorem iterate_local (t : ℕ) :
       · exact le_of_eq (SimpleGraph.edist_eq_one_iff_adj.2 hadj)
     calc G.edist v w ≤ G.edist v u + G.edist u w := G.edist_triangle
       _ ≤ 1 + (t : ℕ∞) := add_le_add hvu hw
-      _ = ((t + 1 : ℕ) : ℕ∞) := by push_cast; ring
+      _ = ((t + 1 : ℕ) : ℕ∞) := by rw [Nat.cast_add, Nat.cast_one, add_comm]
 
 end NeuroConjectures.MajorityDynamics
