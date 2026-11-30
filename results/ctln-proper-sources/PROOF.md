@@ -30,9 +30,10 @@ Theorem 1 follows from a more general statement about TLNs.
 3. 0 < θ_j ≤ θ_k for every k.
 
 Then x_j(t) → 0 for every initial condition in the nonnegative orthant. More
-precisely, there are constants C, c > 0 depending on the initial condition and
-the parameters such that x_j(t) ≤ C/(1 + t) for all t ≥ 0, and x_j decays
-exponentially if x_i(t) < x_j(t) for all large t (Case 1 below).
+precisely, there is a constant C > 0 depending on the initial condition and
+the parameters such that x_j(t) ≤ C/(1 + t) for all t ≥ 0; and if
+x_i(t) < x_j(t) for all large t, then x_j decays exponentially, at rate
+c = δε/(ε + 2δ) (Case 1 below).
 
 *Theorem 2 implies Theorem 1.* In a CTLN, every off-diagonal weight lies in
 {-1 + ε, -1 - δ} ⊂ [-1 - δ, 0] because 0 < ε < 1. A proper source j has no
@@ -148,7 +149,7 @@ u(t) ≤ H(t) ≤ H(t₀) e^{-c(t - t₀)} → 0, exponentially.
   V = log u - ψ   on [t₁, ∞).
 
 On A, V' = -1 - ψ' ≤ -1. On B, V' = u'/u - ψ' ≤ δ - (δ + ε) = -ε. With
-γ = min(1, ε) = ε we get V' ≤ -γ, hence for t ≥ t₁
+γ = min(1, ε) = ε (recall ε ≤ 1) we get V' ≤ -γ, hence for t ≥ t₁
 
   log u(t) ≤ V(t₁) + ψ(t) - γ(t - t₁).                        (1)
 
@@ -158,7 +159,18 @@ Also ψ(t) = w(t)/u(t) and w ≤ w̄ := max(x_i(0), θ_i) by (P2), so
 
 For t > t₁ either ψ(t) ≤ γ(t - t₁)/2, and then (1) gives
 u(t) ≤ e^{V(t₁)} e^{-γ(t - t₁)/2}; or ψ(t) > γ(t - t₁)/2, and then (2) gives
-u(t) ≤ 2w̄/(γ(t - t₁)). Either way u(t) → 0, at least as fast as O(1/t). ∎
+u(t) ≤ 2w̄/(γ(t - t₁)). Either way u(t) → 0, at least as fast as O(1/t).
+
+*The constant C.* In Case 1, u(t) ≤ H(t₀)e^{-c(t - t₀)} for t ≥ t₀. In Case 2,
+for t ≥ t₁ + 1 the two bounds above give
+u(t) ≤ max(e^{V(t₁)} e^{-γ(t - t₁)/2}, 2w̄/(γ(t - t₁))). On the remaining
+bounded interval (up to t₀ or t₁ + 1), u ≤ max(u(0), θ_j) by (P2). Each of
+these is at most a constant times 1/(1 + t), so x_j(t) ≤ C/(1 + t) for all
+t ≥ 0, with C depending on t₀, t₁ and hence on the initial condition.
+
+*The exponential case.* If x_i(t) < x_j(t), that is ψ(t) < 1, for all large t,
+then Case 2 cannot occur, because Lemma 5 would give ψ ≥ 1 from t₁ on. So
+Case 1 holds and the decay is exponential. ∎
 
 ## Remarks
 
@@ -175,8 +187,12 @@ u(t) ≤ 2w̄/(γ(t - t₁)). Either way u(t) → 0, at least as fast as O(1/t).
    into j and into i: the strongest inhibition is uniform into j, j inhibits i
    at strength below 1, and j's input θ_j is minimal. The graph structure among
    the other nodes is never used. Nodes that are merely dominated (Curto,
-   Geneson, Morrison) receive weaker inhibition from some nodes, Lemma 2(c)
-   fails for them, and the proof does not extend to them as written.
+   Geneson, Morrison) receive weaker inhibition from some nodes, Lemma 2(a)
+   and (c) fail for them, and the proof does not extend to them as written.
+   Lemma 2(a) is used as an equality: in Lemma 4, u' is multiplied by w, so
+   an upper bound on y_j alone would not do. Hypothesis 2, on the other hand,
+   is used only through W_ij ≥ -1 + ε (Lemma 2(b)), so W_ij = -1 + ε may be
+   relaxed to W_ij ≥ -1 + ε with ε ∈ (0, 1].
 4. *Lemma 1* is the lower half of the total-activity bound quoted in
    Curto–Morrison (2023, eq. (6)); it is proved here to keep the argument
    self-contained.
