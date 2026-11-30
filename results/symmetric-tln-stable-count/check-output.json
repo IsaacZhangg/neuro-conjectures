@@ -1,0 +1,402 @@
+{
+ "quick": false,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "seconds": 141.8,
+ "all_ok": true,
+ "checks": {
+  "construction K23 pairs, n=5": {
+   "ok": true,
+   "count": 6,
+   "supports": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  "construction K33 pairs, n=6": {
+   "ok": true,
+   "count": 9,
+   "supports": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ]
+   ]
+  },
+  "construction circulant, n=7": {
+   "ok": true,
+   "count": 14,
+   "supports": [
+    [
+     0,
+     1,
+     4
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     0,
+     2,
+     5
+    ],
+    [
+     0,
+     3,
+     4
+    ],
+    [
+     0,
+     3,
+     5
+    ],
+    [
+     0,
+     3,
+     6
+    ],
+    [
+     1,
+     2,
+     5
+    ],
+    [
+     1,
+     3,
+     5
+    ],
+    [
+     1,
+     3,
+     6
+    ],
+    [
+     1,
+     4,
+     5
+    ],
+    [
+     1,
+     4,
+     6
+    ],
+    [
+     2,
+     3,
+     6
+    ],
+    [
+     2,
+     4,
+     6
+    ],
+    [
+     2,
+     5,
+     6
+    ]
+   ]
+  },
+  "exhaustive n=4 rules T+L2": {
+   "ok": true,
+   "maximum": 4,
+   "example": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   "seconds": 0.0
+  },
+  "exhaustive n=5 rules T+L2": {
+   "ok": true,
+   "maximum": 6,
+   "example": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "seconds": 0.0
+  },
+  "exhaustive n=5 rules T only": {
+   "ok": true,
+   "maximum": 7,
+   "example": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "seconds": 0.0
+  },
+  "exhaustive n=6 rules T+L2": {
+   "ok": true,
+   "maximum": 11,
+   "example": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     0,
+     2,
+     4
+    ],
+    [
+     1,
+     2,
+     4
+    ],
+    [
+     0,
+     3,
+     4
+    ],
+    [
+     1,
+     3,
+     4
+    ],
+    [
+     0,
+     2,
+     5
+    ],
+    [
+     1,
+     2,
+     5
+    ],
+    [
+     0,
+     3,
+     5
+    ],
+    [
+     1,
+     3,
+     5
+    ]
+   ],
+   "seconds": 8.7
+  },
+  "integer program n=6 rules T+L2": {
+   "ok": true,
+   "optimum": 11,
+   "status": 0,
+   "seconds": 1.7
+  },
+  "integer program n=7 rules T+L2": {
+   "ok": true,
+   "optimum": 21,
+   "status": 0,
+   "seconds": 58.0
+  },
+  "integer program n=6 rules T+L2 + e2f": {
+   "ok": true,
+   "optimum": 11,
+   "status": 0,
+   "seconds": 1.6
+  },
+  "integer program n=7 rules T+L2 + e2f": {
+   "ok": true,
+   "optimum": 21,
+   "status": 0,
+   "seconds": 69.7
+  },
+  "level bound below Sperner for n=4 and 6..200": {
+   "ok": true,
+   "small": {
+    "3": [
+     3,
+     3
+    ],
+    "4": [
+     5,
+     6
+    ],
+    "5": [
+     10,
+     10
+    ],
+    "6": [
+     17,
+     20
+    ],
+    "7": [
+     33,
+     35
+    ],
+    "8": [
+     61,
+     70
+    ],
+    "9": [
+     114,
+     126
+    ],
+    "10": [
+     224,
+     252
+    ],
+    "11": [
+     411,
+     462
+    ],
+    "12": [
+     790,
+     924
+    ]
+   },
+   "ratio_to_sperner_at_50_100_200": [
+    0.6442,
+    0.4911,
+    0.353
+   ]
+  },
+  "random networks seed 0": {
+   "ok": true,
+   "trials": 1500,
+   "largest_family": 5,
+   "lemma2_windows_tested": 524,
+   "violation": null
+  },
+  "random networks seed 1": {
+   "ok": true,
+   "trials": 1500,
+   "largest_family": 6,
+   "lemma2_windows_tested": 562,
+   "violation": null
+  },
+  "random networks seed 2": {
+   "ok": true,
+   "trials": 1500,
+   "largest_family": 6,
+   "lemma2_windows_tested": 513,
+   "violation": null
+  }
+ }
+}

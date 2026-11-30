@@ -609,7 +609,7 @@ results/tree-committee-k3/).
 - **Lean.** Moderate. Represent a support by Finset (Fin n) and count the family in the finite Boolean lattice. The sharp bound can be stated as two quantified propositions (upper bound and attainment), without taking a maximum over a matrix space.
 - **Area.** Threshold-linear networks and neural fields
 - **Data.** None needed; this is a mathematical statement.
-- **Result.** Work in progress since 2026-11-30: [results/symmetric-tln-stable-count/](../results/symmetric-tln-stable-count/).
+- **Result.** Partial (2026-11-30): M(5) = 6, 9 ≤ M(6) ≤ 11, 14 ≤ M(7) ≤ 21, and the Sperner bound is never sharp for n ≥ 6; see [results/symmetric-tln-stable-count/](../results/symmetric-tln-stable-count/).
 
 ## 40. A localized disk-and-ring equilibrium in a planar neural field
 

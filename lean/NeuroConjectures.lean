@@ -19,3 +19,4 @@ import NeuroConjectures.SmoothedFlip
 import NeuroConjectures.MajorityDynamics
 import NeuroConjectures.SphericalExpEnergy
 import NeuroConjectures.CTLNCompositeSkeleton
+import NeuroConjectures.SymmetricTLNStable

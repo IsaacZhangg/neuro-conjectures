@@ -11,14 +11,15 @@ prove, what they assume and where they differ from the source's statement.
 `scripts/check_catalogue.py` checks that the file exists and links Lean files
 that are present, and the Lean workflow builds them and audits their axioms.
 
-As of 2026-11-30 thirteen results have a Lean formalization: proper sources
+As of 2026-11-30 fourteen results have a Lean formalization: proper sources
 in threshold-linear networks (✅), composite CTLN skeletons (🟢), FiveFac127 is open convex (✅), strict
 saddles of the predictive coding energy (🟡), the cap process (🟡), gluing
 fixed points around directional cycles (🟡), the quadratic threshold count
 (🟡), the seven-neuron codes (🟡), feedback alignment (🟡), the
 fixed-activity Willshaw erasure threshold (🟡), long smoothed FLIP paths
 (🟡), diluted one-pattern Hopfield near-retrieval (🟡) and the spherical
-exponential memory basin boundary (🟡). Every other result is ⬜.
+exponential memory basin boundary (🟡) and stable memories in symmetric
+threshold-linear networks (🟡). Every other result is ⬜.
 
 ## All-pattern capacity of dense associative memory, Gaussian patterns
 
@@ -204,7 +205,15 @@ the written proof. See
 
 ## Stable memories in symmetric threshold-linear networks
 
-Work in progress. No Lean formalization yet.
+🟡 Lean proves the algebraic cores of the two exclusion rules: the
+co-neighbour rule (`NeuroConjectures.SymmetricTLNStable.co_neighbour`,
+`no_support_contains_pair`) from the stability conditions of a two-neuron
+support, and the sign and determinant steps of the three-facet rule
+(`offdiag_pos`, `det3_pos`, `no_three_facets`), in
+[SymmetricTLNStable.lean](../lean/NeuroConjectures/SymmetricTLNStable.lean).
+The reduction from stability to these conditions, the exhaustive searches and
+the counting bound stay in the written proof. See
+[FORMALIZATION.md](../results/symmetric-tln-stable-count/FORMALIZATION.md).
 [Result](../results/symmetric-tln-stable-count/)
 
 ## Neuropeptide links and C. elegans signal propagation

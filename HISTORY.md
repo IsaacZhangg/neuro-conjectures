@@ -1,5 +1,16 @@
 # History
 
+## 2026-11-30: Stable memories in symmetric threshold-linear networks (new result, Partial)
+
+[results/symmetric-tln-stable-count/](results/symmetric-tln-stable-count/)
+now holds the work on target 39 (Curto and Morrison 2016). Proved:
+M(4) = 4, M(5) = 6, 9 ≤ M(6) ≤ 11, 14 ≤ M(7) ≤ 21, and an upper bound below
+the Sperner bound for n = 4 and every n ≥ 6, smaller by a factor O(n^{−1/2}).
+The proofs use the no-triangle rule (Vickers and Cannings, reproved) and a
+new co-neighbour rule. New Lean module `NeuroConjectures/SymmetricTLNStable.lean`
+for the algebraic cores of both rules. Status Open to Partial, verification
+⬜ to 🟡, rank 16 kept. Target 39's Result line updated.
+
 ## 2026-11-30: Composite CTLN graphs with a permitted skeleton disproved
 
 [results/ctln-composite-skeleton/](results/ctln-composite-skeleton/) moves

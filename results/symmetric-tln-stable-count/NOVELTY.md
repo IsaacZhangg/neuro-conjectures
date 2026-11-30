@@ -57,3 +57,22 @@ would be new and in scope ("push the boundary"):
 
 The no-triangle rule and M(4) = 4 are not ours; we will credit them and give
 self-contained proofs in TLN language only where the argument needs them.
+
+## Outcome (added after the work)
+
+Items 1, 3 and 4 were reached and item 2 was not (PROOF.md):
+
+- M(5) = 6 with a complete proof for this model (exhaustive search under two
+  proved rules, plus an exact construction).
+- A new exclusion rule using the zero diagonal and uniform drive (Lemma 3,
+  the co-neighbour rule). We did not find it in the sources we read.
+- An upper bound below Sperner for n = 4 and every n ≥ 6, smaller by a factor
+  O(n^{−1/2}) (Theorem 2). It comes from counting the known no-triangle rule
+  against each level and the LYM inequality. We found no published bound
+  below Sperner, but we could read only the abstracts of Broom 2000 and
+  Broom–Cannings–Vickers 1993, which bound the number of ESSs by support
+  size. Our gain is polynomial, so it does not change the exponential rates
+  those papers study, but a level-wise count like (★) in PROOF.md may already
+  appear there. Until those two papers are read, treat the novelty of
+  Theorem 2 and of Lemma 3 as "not found", not as certain.
+- New bounds 9 ≤ M(6) ≤ 11 and 14 ≤ M(7) ≤ 21; the lower bounds are known.

@@ -50,7 +50,7 @@ medical advice.
 | **16.** [Diagonal Lyapunov stability with unequal leak rates (Betteti et al. Conjecture 1, work in progress)](results/diagonal-lyapunov-leaks/) | Theorem | ⬜ |
 | **16.** [Spherical exponential memory: the one-step angle is the eventual basin boundary from above always, and from both sides on part of the non-condensed regime (Lucibello–Mézard conjecture, partly proved)](results/spherical-exp-basin/) | Theorem | 🟡 |
 | **16.** [Diluted one-pattern Hopfield memory: at every diverging degree a 1/√d bias is enough and near-retrieval needs ½ log n/log d steps (Benjamini et al. Conjecture 1.5, reduced; numerics suggest it may fail at slowly growing degree)](results/diluted-hopfield-near-retrieval/) | Theorem | 🟡 |
-| **16.** [Sharp number of stable memories in a symmetric threshold-linear network (Curto–Morrison, work in progress)](results/symmetric-tln-stable-count/) | Theorem | ⬜ |
+| **16.** [Stable memories of a symmetric threshold-linear network: M(5) = 6, M(6) ≤ 11, M(7) ≤ 21, and the Sperner bound is never sharp for n ≥ 6 (Curto–Morrison question, pushed further)](results/symmetric-tln-stable-count/) | Theorem | 🟡 |
 | **16.** [Cross-entropy actor with an exact critic reaches the optimal value? (Laroche–Tachet des Combes conjecture, work in progress)](results/cross-entropy-actor/) | Theorem | ⬜ |
 
 Numbers are approximate editorial importance ranks, based on how central the

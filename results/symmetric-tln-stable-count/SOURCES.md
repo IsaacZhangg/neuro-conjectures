@@ -25,3 +25,7 @@
 - C. Curto, J. Geneson, K. Morrison, Stable fixed points of combinatorial
   threshold-linear networks, Adv. Appl. Math. 154 (2024); arXiv:1909.02947.
 - J. Geneson, arXiv:2607.21396 (2026).
+- Cauchy interlacing and Jacobi's complementary-minor identity
+  (det (A⁻¹)_I = det A_{Iᶜ} / det A): standard, e.g. Horn & Johnson, Matrix
+  Analysis, 2nd ed., §4.3 and §0.8.4.
+- LYM inequality (Lubell 1966; Yamamoto 1954; Meshalkin 1963).
