@@ -1,5 +1,15 @@
 # History
 
+## 2026-11-30: Stable memories in symmetric threshold-linear networks (work in progress)
+
+New folder [results/symmetric-tln-stable-count/](results/symmetric-tln-stable-count/),
+from target 39 in docs/candidates.md (Curto and Morrison 2016). Status Open,
+verification ⬜. It holds the novelty check: M(n) equals the largest number of
+ESSs of a zero-diagonal partnership game; values are known only for n ≤ 5,
+and no upper bound below Sperner is known in general. Nothing is claimed yet.
+Listed at rank 15 while the work goes on. Target 39 gains a Result line; its
+wording is unchanged.
+
 ## 2026-11-30: Diluted one-pattern Hopfield memory, near-retrieval (new result, Partial)
 
 [results/diluted-hopfield-near-retrieval/](results/diluted-hopfield-near-retrieval/)

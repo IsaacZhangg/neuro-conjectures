@@ -188,6 +188,11 @@ the written proof. See
 [FORMALIZATION.md](../results/diluted-hopfield-near-retrieval/FORMALIZATION.md).
 [Result](../results/diluted-hopfield-near-retrieval/)
 
+## Stable memories in symmetric threshold-linear networks
+
+Work in progress. No Lean formalization yet.
+[Result](../results/symmetric-tln-stable-count/)
+
 ## Neuropeptide links and C. elegans signal propagation
 
 Empirical claim; not a Lean target. [Result](../results/celegans-neuropeptides/)
