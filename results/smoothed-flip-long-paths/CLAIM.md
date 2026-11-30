@@ -17,23 +17,30 @@ E(σ) = Σ_{i<j} X_ij σ_i σ_j, the cut is (Σ_{i<j} X_ij − E(σ))/2, so a FL
 is exactly a strictly energy-lowering single-spin flip of the symmetric
 Hopfield network with couplings J = −X (target 35 in docs/candidates.md).
 
-Our reading (as in docs/candidates.md): let L_n be the length of the longest
-strictly improving single-flip path, over all starting configurations and all
-choices of improving vertex. The conjecture asserts a universal c > 0 such that
-Pr[L_n ≤ n(φ log n)^c] → 1 for every sequence of admissible laws. The laws
-need not be identically distributed; the paper says "one should think of X_e
-as the original edge weight w(e) plus some independent small noise".
+The paper's own definitions settle the reading. The model: "Let
+X = (X_e) ∈ [−1,1]^E be a random vector with independent entries. One should
+think of X_e as the original edge weight w(e) plus some independent small
+noise. We assume that X_e has a density f_e … and we denote
+φ = max_{e∈E} ‖f_e‖_∞." So the laws need not be identically distributed. An
+implementation: "An implementation of FLIP specifies how to choose the
+initial configuration and how to choose among the improving moves." So with
+L_n the longest strictly improving single-flip path, the conjecture asserts a
+universal c > 0 with Pr[L_n ≤ n(φ log n)^c] → 1 for every sequence of
+admissible laws.
 
 ## What is proved here
 
 **Theorem 1.** Fix φ > 1/2. There are c_φ > 0 and n_φ such that for every
 n ≥ n_φ there are independent edge laws on K_n, each uniform on an interval of
 length 1/φ inside [−1, 1] (so each density is exactly φ), for which, with
-probability at least 1 − 2/n, some strictly improving single-flip path has
-length at least c_φ n^{3/2}/√(log n).
+probability at least 1 − 2/n, some strictly improving single-flip path
+starting from the trivial cut (all spins +1) has length at least
+c_φ n^{3/2}/√(ln n), with c_φ = (2φ − 1)/(72√6).
 
 **Corollary 2.** Conjecture 1.7 is false: for every fixed φ > 1/2 and every
-c > 0, these laws give Pr[L_n ≤ n(φ log n)^c] → 0.
+c > 0, these laws give Pr[L_n ≤ n(φ log n)^c] ≤ 2/n → 0, even
+for the implementation that starts from the trivial cut. The same holds for
+φ = φ_n = n^{o(1)}.
 
 Status: **Disproved** (the conjecture as stated). Kind: Theorem.
 

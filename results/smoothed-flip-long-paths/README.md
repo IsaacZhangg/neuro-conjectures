@@ -10,13 +10,14 @@ at a time, each flip strictly lowering the energy.
 **Result: the conjecture is false.** For every fixed φ > 1/2 there are edge
 laws (each uniform on an interval of length 1/φ inside [−1, 1], so density
 exactly φ) under which, with probability at least 1 − 2/n, some strictly
-improving flip path has length at least c_φ n^{3/2}/√(log n). That is far
+improving flip path has length at least c_φ n^{3/2}/√(ln n). That is far
 beyond n(φ log n)^c for any c.
 
 Status: Disproved
 Kind: Theorem
-Verification: 🟡 Partially Lean-verified (the deterministic lemmas; the
-Hoeffding step is a written proof).
+Verification: 🟡 Partially Lean-verified (the one-flip energy identity,
+Lemma B, and the arithmetic of Lemmas A and C; the construction itself and
+the Hoeffding step are written proofs).
 
 ## The idea in one paragraph
 
@@ -33,8 +34,8 @@ The energy for all of it comes from the reservoir edges F–A.
 
 - Proved: the conjecture as stated, with independent but not identically
   distributed weights (the paper's smoothed model, "the original edge weight
-  plus some independent small noise"), for every fixed φ > 1/2, and also for
-  φ growing with n.
+  plus some independent small noise"), for every fixed φ > 1/2 (and for φ growing like
+  n^{o(1)}; not for φ ≥ n^δ).
 - Not proved: the i.i.d. Uniform[−1, 1] case (φ = 1/2, no adversarial means).
   Numerics here (reluctant descent, 4 seeds per size, fitted exponent 2.08)
   and in the physics literature (about 0.11 n² flips) suggest that the

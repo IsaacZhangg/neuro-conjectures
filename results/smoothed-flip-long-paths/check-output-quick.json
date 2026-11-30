@@ -8,7 +8,8 @@
    "block_size": "theorem",
    "s": 58,
    "m": 8,
-   "Lambda": 25.655,
+   "lambda_used": 25.655,
+   "theorem_bound": 1096.3,
    "steps": 4464,
    "steps_over_n": 2.976,
    "steps_over_n15_sqrtlog": 0.2078,
@@ -27,7 +28,8 @@
    "block_size": "theorem",
    "s": 58,
    "m": 8,
-   "Lambda": 25.655,
+   "lambda_used": 25.655,
+   "theorem_bound": 1096.3,
    "steps": 4464,
    "steps_over_n": 2.976,
    "steps_over_n15_sqrtlog": 0.2078,
@@ -46,7 +48,8 @@
    "block_size": "practical 5w*sqrt(n)/omega",
    "s": 130,
    "m": 2,
-   "Lambda": 48.412,
+   "lambda_used": 48.412,
+   "theorem_bound": null,
    "steps": 1260,
    "steps_over_n": 0.84,
    "steps_over_n15_sqrtlog": 0.0587,
@@ -65,7 +68,8 @@
    "block_size": "practical 5w*sqrt(n)/omega",
    "s": 130,
    "m": 2,
-   "Lambda": 48.412,
+   "lambda_used": 48.412,
+   "theorem_bound": null,
    "steps": 1260,
    "steps_over_n": 0.84,
    "steps_over_n15_sqrtlog": 0.0587,
@@ -108,7 +112,11 @@
    "energy_per_n15": -0.3839
   }
  ],
+ "theorem_runs_all_improving": true,
+ "theorem_runs_meet_length_bound": true,
+ "practical_runs_all_improving": true,
  "reluctant_fit_exponent": 2.141,
  "all_construction_steps_improving": true,
- "seconds": 0.5
+ "note": "Only the theorem runs use the parameters of PROOF.md; the practical runs use a smaller block size not covered by the union bound (every flip still checked) and are too small to show superlinear growth.",
+ "seconds": 0.3
 }

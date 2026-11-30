@@ -38,7 +38,10 @@ was not needed.
 
 ## Results (check-output.json)
 
-- Every flip of every run is strictly improving. The largest noise field seen
+- Every flip of every run is strictly improving (flags
+  `theorem_runs_all_improving` and `practical_runs_all_improving`), and every
+  theorem run is at least the proved length c_φ n^{3/2}/√ln n
+  (`theorem_runs_meet_length_bound`). The largest noise field seen
   is at most about 40% of Λ in the theorem-parameter runs, so the union bound
   is loose, as expected.
 - With theorem parameters the length grows faster than n. At φ = 5, length / n

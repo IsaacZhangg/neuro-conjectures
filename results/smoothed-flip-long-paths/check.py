@@ -39,6 +39,11 @@ def construction(n, phi, seed, practical=False):
     p = params(n, phi, practical)
     w, beta, omega, f, b, s, m = (p[k] for k in ("w", "beta", "omega", "f", "b", "s", "m"))
     assert m >= 2, "n too small for the construction"
+    if not practical:
+        # conditions (1) and the mean constraint of PROOF.md, Section 1
+        assert beta * f - omega * b > p["lam"], "condition (1) fails"
+        assert omega * s <= beta * f
+        assert p["lam"] >= omega
     # vertex layout: F = [0,f), B = [f, f+b), A_i = blocks after that, R = rest
     F = np.arange(0, f)
     B = np.arange(f, f + b)
@@ -85,7 +90,8 @@ def construction(n, phi, seed, practical=False):
         flip_block(Ai)
         flip_block(B)
     E1 = 0.5 * sigma @ X @ sigma
-    return dict(n=n, phi=phi, seed=seed, block_size="practical 5w*sqrt(n)/omega" if practical else "theorem", s=s, m=m, Lambda=round(p["lam"], 3),
+    return dict(n=n, phi=phi, seed=seed, block_size="practical 5w*sqrt(n)/omega" if practical else "theorem", s=s, m=m, lambda_used=round(p["lam"], 3),
+                theorem_bound=(None if practical else round((2 * phi - 1) / (72 * math.sqrt(6)) * n ** 1.5 / math.sqrt(math.log(n)), 1)),
                 steps=steps, steps_over_n=round(steps / n, 3),
                 steps_over_n15_sqrtlog=round(steps / (n ** 1.5 / math.sqrt(math.log(n))), 4),
                 lower_bound_m_times_b=m * b,
@@ -127,16 +133,25 @@ def main():
     out["construction"] = [construction(n, phi, sd, pr) for n, phi, pr in cfgA for sd in seeds]
     nsB = [100, 200] if quick else [100, 200, 400, 800]
     out["reluctant_iid"] = [reluctant(n, sd) for n in nsB for sd in seeds]
-    ok = all(r["all_improving"] and r["min_gain"] > 0 and r["max_noise"] < r["margin_b"] for r in out["construction"])
+    ok = all(r["all_improving"] and r["min_gain"] > 0 for r in out["construction"])
+    thm = [r for r in out["construction"] if r["block_size"] == "theorem"]
+    out["theorem_runs_all_improving"] = all(r["all_improving"] and r["max_noise"] < r["lambda_used"] for r in thm)
+    out["theorem_runs_meet_length_bound"] = all(r["steps"] >= r["theorem_bound"] for r in thm)
+    out["practical_runs_all_improving"] = all(r["all_improving"] for r in out["construction"] if r["block_size"] != "theorem")
+    ok = ok and out["theorem_runs_all_improving"] and out["theorem_runs_meet_length_bound"]
     # fit the reluctant exponent on the per-n means (evidence only)
     ns = sorted(set(r["n"] for r in out["reluctant_iid"]))
     means = [np.mean([r["steps"] for r in out["reluctant_iid"] if r["n"] == k]) for k in ns]
     out["reluctant_fit_exponent"] = round(float(np.polyfit(np.log(ns), np.log(means), 1)[0]), 3)
     out["all_construction_steps_improving"] = ok
+    out["note"] = ("Only the theorem runs use the parameters of PROOF.md; the practical runs use a smaller "
+                   "block size not covered by the union bound (every flip still checked) and are too small "
+                   "to show superlinear growth.")
     out["seconds"] = round(time.time() - t0, 1)
     with open("check-output-quick.json" if quick else "check-output.json", "w") as fh:
         json.dump(out, fh, indent=1)
-    print(json.dumps({k: out[k] for k in ("all_construction_steps_improving", "reluctant_fit_exponent", "seconds")}))
+    print(json.dumps({k: out[k] for k in ("all_construction_steps_improving", "theorem_runs_all_improving",
+                                          "theorem_runs_meet_length_bound", "reluctant_fit_exponent", "seconds")}))
     if not ok:
         sys.exit(1)
 

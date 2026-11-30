@@ -1,12 +1,14 @@
 import Mathlib
 
 /-!
-# Long FLIP paths on the complete graph: the deterministic core
+# Long FLIP paths on the complete graph: arithmetic lemmas
 
-This module checks the deterministic steps of Theorem 1 in
+This module checks some algebra in Theorem 1 of
 `results/smoothed-flip-long-paths/PROOF.md` (refuting Angel–Bubeck–Peres–Wei
-Conjecture 1.7). The probabilistic step (Hoeffding plus a union bound,
-Lemma D) is not formalized.
+Conjecture 1.7). It does not model the vertex partition, the means, the path
+or the state of `B` in each round: `b_margin` and `a_margin` are the final
+arithmetic of Lemmas C and A only. The probabilistic step (Hoeffding plus a
+union bound, Lemma D) is not formalized.
 
 * `energy_flip`: for a symmetric weight matrix with zero diagonal, flipping
   vertex `v` changes `E(σ) = ½ ∑ᵢ ∑ⱼ Xᵢⱼ σᵢ σⱼ` by `-2 σᵥ hᵥ`, where
@@ -158,7 +160,7 @@ theorem block_sum (k j : ℕ) (hj : j ≤ 2 * k) :
 /-- Lemma C. In round `j ≥ 1` the clean field on a `B` vertex is
 `ω s (S_j - 1)` with `S_j` the block sum of Lemma B; the vertex sits at `+1`
 before odd rounds and at `-1` before even rounds. The margin is `ω s`. -/
-theorem b_margin (ω s : ℝ) (k j : ℕ) (hj : j ≤ 2 * k) :
+theorem b_margin (ω s : ℝ) (k j : ℕ) (_hj1 : 1 ≤ j) (hj : j ≤ 2 * k) :
     let S : ℤ := ∑ i ∈ range (2 * k), (-1 : ℤ) ^ (i + 1) * (if i < j then -1 else 1)
     let σb : ℝ := if j % 2 = 1 then 1 else -1
     σb * (ω * s * (S : ℝ) - ω * s) = ω * s := by

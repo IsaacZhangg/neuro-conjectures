@@ -96,7 +96,7 @@ path strictly raises the cut. Its length is at least
 for large n, using a ≥ n/3 and s ≤ 2Λ/ω. Since n²ω/(36Λ) =
 c_φ n^{3/2}/√(ln n) with c_φ = ω/(36√6 w) = (2φ − 1)/(72√6) > 0, this proves
 Theorem 1 (enlarge n_φ if needed). Corollary 2 follows because
-c_φ n^{3/2}/√(ln n) exceeds n(φ log n)^c for all large n, for every fixed c. ∎
+c_φ n^{3/2}/√(ln n) exceeds n(φ ln n)^c for all large n, for every fixed c. ∎
 
 ## Remarks
 
@@ -111,9 +111,12 @@ c_φ n^{3/2}/√(ln n) exceeds n(φ log n)^c for all large n, for every fixed c.
    rule "take the next vertex of the prescribed order; if that flip is not
    improving, take any improving vertex" is defined for every realization
    and follows the path on the event of Lemma D.
-3. *Growing φ.* The same laws with w = 1/(2φ_n) work when φ_n grows, and the
-   length grows with φ (c_φ ∝ 2φ − 1), so letting φ depend on n does not
-   rescue the conjecture.
+3. *Growing φ.* The same laws with w = 1/(2φ_n) still work when φ_n grows
+   slowly. The path never has more than n² flips, so this refutes the bound
+   n(φ_n log n)^c only when φ_n = n^{o(1)}; for φ_n ≥ n^δ the conjectured bound
+   is at least n² once c ≥ 1/δ, and this construction says nothing there.
+   For φ_n = n^{o(1)} the proof above goes through word for word: it only
+   uses Λ ≥ ω and n large, both of which still hold.
 4. *What the construction cannot do.* It needs adversarial means. At
    φ = 1/2 the only admissible law is i.i.d. Uniform[−1, 1]; that case stays
    open here (see the numerics in METHODS.md and check-output.json).

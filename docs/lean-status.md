@@ -192,7 +192,12 @@ Empirical claim; not a Lean target. [Result](../results/celegans-neuropeptides/)
 Model claim checked by simulation; not a Lean target.
 [Result](../results/hopfield-capacity/)
 
-## Long improving paths for smoothed local Max-Cut on the complete graph
+## Smoothed local Max-Cut on the complete graph is not quasi-linear
 
-Work in progress. No Lean formalization yet.
-[Result](../results/smoothed-flip-long-paths/)
+🟡 Partially Lean-verified. Module `NeuroConjectures.SmoothedFlip`: the energy
+change of one flip, the alternating block-sum parity (Lemma B), the final
+arithmetic of Lemmas A and C and the step lemma. Not formalized: the
+construction itself (partition, means, path), Hoeffding's inequality and the
+union bound (Lemma D), the parameter choice and the final count.
+[Result](../results/smoothed-flip-long-paths/) ·
+[Formalization](../results/smoothed-flip-long-paths/FORMALIZATION.md)

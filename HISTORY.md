@@ -1,5 +1,18 @@
 # History
 
+## 2026-11-30: Smoothed local Max-Cut on the complete graph (new result, Disproved)
+
+[results/smoothed-flip-long-paths/](results/smoothed-flip-long-paths/) moves
+from Open to Disproved, verification ⬜ to 🟡. Angel–Bubeck–Peres–Wei
+Conjecture 1.7 (every FLIP run on K_n ends within n(φ log n)^c steps whp) is
+false: for every fixed φ > 1/2, explicit independent edge laws, each uniform
+on an interval of length 1/φ, give with probability ≥ 1 − 2/n a strictly
+improving path of length ≥ c_φ n^{3/2}/√log n. New Lean module SmoothedFlip
+(the deterministic lemmas; axiom audit). check.py checks every flip of the
+construction at n up to 6000 with 4 seeds, and records reluctant-descent
+numerics for i.i.d. uniform weights (fitted exponent 2.08; evidence only).
+README rank 7; the 10-rank group moves to 11 and the 14-rank group to 15. Target 35's Result line is updated; its wording is unchanged.
+
 ## 2026-11-30: Spherical exponential memory basin boundary (new result, Partial)
 
 [results/spherical-exp-basin/](results/spherical-exp-basin/) moves from Open
