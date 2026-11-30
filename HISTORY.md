@@ -1,5 +1,15 @@
 # History
 
+## 2026-11-30: Gluing fixed points around directional cycles (work in progress)
+
+New folder [results/ctln-directional-cycles/](results/ctln-directional-cycles/),
+from target 26 in docs/candidates.md (Parmelee et al., Conjecture 1.6).
+Status Open, verification ⬜. It holds the novelty check, an exact reduction
+of the gluing test to an N × N linear system checked against brute force, and
+a random search with no counterexample so far. Nothing is claimed yet. Listed
+at rank 9 in the README Results table while the work goes on. Target 26 gains
+a Result line; its wording is unchanged.
+
 ## 2026-11-30: Total Hurwitzness does not force global exponential stability (new result)
 
 New result [results/total-hurwitz-ges/](results/total-hurwitz-ges/), from

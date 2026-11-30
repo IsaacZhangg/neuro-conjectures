@@ -70,6 +70,11 @@ proof depends on.
 No Lean formalization. Written proof with Arb-certified constants
 (computer-assisted part). [Result](../results/tree-committee-k3/)
 
+## Gluing fixed points around directional cycles
+
+Work in progress. No Lean formalization yet.
+[Result](../results/ctln-directional-cycles/)
+
 ## Neuropeptide links and C. elegans signal propagation
 
 Empirical claim; not a Lean target. [Result](../results/celegans-neuropeptides/)
