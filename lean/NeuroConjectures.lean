@@ -15,3 +15,4 @@ import NeuroConjectures.QuadraticThreshold
 import NeuroConjectures.SevenNeuronCodes
 import NeuroConjectures.FeedbackAlignment
 import NeuroConjectures.WillshawDecoder
+import NeuroConjectures.MajorityDynamics
