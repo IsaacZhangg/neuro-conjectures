@@ -130,7 +130,11 @@ and Shiu, Prop. 6.11(ii): a code on Δ(C4) is open convex iff it contains 1,
 five-neuron codes Goldrup and Phillipson prove open but not closed convex)
 placed in every way. Of 921,600 pairs, 130,176 have matching restrictions and
 69,504 give locally good fiber products: 35,456 distinct labelled codes, all
-counterexamples by the argument above (Lemma 1 on both restrictions). Those
+counterexamples by Lemma 1 on both restrictions. For these the non-open half
+uses Prop. 6.11(ii) of Ruys de Perez et al., and the non-closed half uses
+Goldrup and Phillipson's Theorem 4.1 for C6, C10 and C15; their proofs for C10
+and C15 are left to the reader there, and `check.py` supplies a descent
+certificate (the argument of Section 4) for each of the three. Those
 whose restriction to 12345 is exactly C4 form 108 codes in 35 isomorphism
 classes (8 using C6, 24 using C10, 3 using C15). A second example, glued
 from C4 and C10:
@@ -142,14 +146,17 @@ with K10|_{12345} = C4 and K10|_{13467} a copy of C10; `check.py` checks its
 local goodness and its own descent certificate as well.
 
 Gluing over four shared neurons (which would give six-neuron codes) finds
-nothing: no restriction of a member of the family to four neurons equals a
+nothing in these families: no restriction of a member of the family to four neurons equals a
 restriction of C6, C10 or C15 to four neurons.
 
 ## 6. What this leaves open
 
 - **Six neurons.** Whether every locally good code on at most 6 neurons is
-  open or closed convex is still open. See README.md for the computer search
-  over six-neuron codes whose restriction to five neurons is C4.
+  open or closed convex is still open. A computer search
+  (`tools/six_par.py`) over all 354,294 six-neuron codes whose restriction to
+  neurons 1 to 5 is exactly C4 found none that is locally good and carries a
+  descent certificate. That rules out the most direct six-neuron analogue of
+  K, nothing more.
 - **Five neurons.** Gambacini et al. note that the only five-neuron codes left
   are those with complex Δ(C4); for those, closed convexity is not decided
   here.

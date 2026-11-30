@@ -2,9 +2,8 @@ import sys, itertools, multiprocessing as mp, json
 sys.path.insert(0, '.'); sys.path.insert(0, 'tools')
 from codes import *
 import glue_search as g
-import six_search as s6
 
-WORDS = None
+
 def work(chunk):
     N = g.STAR
     words = sorted(N)

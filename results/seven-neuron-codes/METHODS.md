@@ -35,9 +35,11 @@ All computation is exact set arithmetic on bitmasks (Python standard library,
    tested for local goodness. Overlap 4 (six neurons in total) is run the same
    way.
 4. **Six neurons** (`tools/six_par.py`). Every six-neuron code whose
-   restriction to neurons 1 to 5 is exactly C4 (3¹¹ = 177,147 codes, each C4
-   word appearing without neuron 6, with it, or both) is tested for a descent
-   certificate and then for local goodness.
+   restriction to neurons 1 to 5 is exactly C4 (each nonempty C4 word appears
+   without neuron 6, with it, or both, and {6} is in or out: 2·3¹¹ = 354,294
+   codes) is tested for a descent certificate and then for local goodness.
+   Result: none passes both (run on 2026-11-30, 4 processes, about 20
+   minutes; output `tools/six_c4_output.json`, an empty list).
 
 ## Deviations from plan
 

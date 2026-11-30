@@ -32,7 +32,10 @@ neurons.
 - Later citing work found: Jeffs 2021 (embedding dimension vectors,
   arXiv:2111.01010), Ruys de Perez-Matusevich-Shiu (six-neuron open
   convexity), Ahmed et al. 2025 (four maximal codewords), Jeffs-Trang 2025
-  (covering relations in P_Code), Bukh-Jeffs 2022 (planar decidability). None
+  (covering relations in P_Code), Bukh-Jeffs 2022 (planar decidability).
+  Added after the agent review: Chan, Johnston, Lent, Ruys de Perez and Shiu,
+  SIAM J. Discrete Math. 37 (2023), whose examples that are neither open nor
+  closed convex have 8 neurons. None
   addresses Conjecture 3.13 or gives a code on at most 7 neurons that is
   neither open nor closed convex.
 

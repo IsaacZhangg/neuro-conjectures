@@ -34,6 +34,11 @@ Checked 2026-11-30.
 
 ## Other work checked for novelty
 
+- Y. Chan, C. Johnston, A. Lent, A. Ruys de Perez, A. Shiu, "Nondegenerate
+  neural codes and obstructions to closed-convexity", SIAM J. Discrete Math.
+  37 (2023): its codes that are neither open nor closed convex have 8 neurons
+  (found by the agent review).
+
 See NOVELTY.md: Gambacini and Macdonald's 2019 REU report; Jeffs and Novik;
 Jeffs, Lienkaemper and Youngs, "Order-forcing in neural codes",
 doi:10.1007/s00454-025-00760-3, arXiv:2011.03572; Jeffs, arXiv:2111.01010;

@@ -20,7 +20,9 @@ convex or closed convex."
 - For sets U_1,…,U_n ⊆ ℝᵈ, code(U) is the set of σ ⊆ [n] such that some
   point x ∈ ℝᵈ has {i : x ∈ U_i} = σ. A code C is open (closed) convex if
   C = code(U) for some open (closed) convex sets U_1,…,U_n in some ℝᵈ. As in
-  the source, ∅ ∈ C.
+  the source, ∅ ∈ C. The source (Definition 2.4) also allows a stimulus
+  space X ⊆ ℝᵈ in place of ℝᵈ; since ∅ ∈ C, a realization in X gives one in
+  ℝᵈ with the same code, so nothing changes.
 - Δ(C) is the downward closure of C. The link of σ ∈ Δ is
   Lk(σ) = {τ ∈ Δ : τ ∩ σ = ∅, τ ∪ σ ∈ Δ}. C is locally good when Lk(σ) is
   contractible for every nonempty σ ∈ Δ ∖ C (Curto et al. 2017; equivalently,

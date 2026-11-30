@@ -30,8 +30,11 @@ Verification: ⬜ Written proof and exact finite check; Lean in progress. Agent 
 - **How:** K is the fiber product of C4 and a copy of C6 glued over three
   shared neurons; the earlier 8-neuron example glues over two. A search over
   all such gluings finds 35,456 labelled seven-neuron counterexamples
-  (35 isomorphism classes among those restricting exactly to C4); gluing over
-  four shared neurons is impossible.
+  (35 isomorphism classes among those restricting exactly to C4). Within the
+  same families, gluing over four shared neurons gives no six-neuron code.
+- **Six neurons (search, partial).** None of the 354,294 six-neuron codes
+  whose restriction to neurons 1 to 5 is exactly C4 is both locally good and
+  covered by the closed-convexity certificate of PROOF.md Section 4.
 
 PROOF.md has the full argument.
 
@@ -51,6 +54,12 @@ PROOF.md has the full argument.
 - Non-open convexity rests on the published theorem that C4 is not open
   convex (Lienkaemper, Shiu and Woodstock 2017, Theorem 3.1), cited, not
   re-proved here.
+- The count of 35,456 also uses Ruys de Perez, Matusevich and Shiu's
+  Prop. 6.11(ii) (which codes on Δ(C4) are not open convex) and, for codes
+  glued from C10 or C15, the closed-convexity certificates that check.py finds
+  for each. K itself needs only the C4 theorem and the proof in PROOF.md.
+- The six-neuron search covers one restriction (exactly C4) and one kind of
+  certificate, so it decides nothing about six neurons in general.
 - Open: whether every locally good code on at most 6 neurons is open or
   closed convex, including the five-neuron codes on Δ(C4) whose closed
   convexity is undecided.
