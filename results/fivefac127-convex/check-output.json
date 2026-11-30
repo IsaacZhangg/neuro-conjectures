@@ -1,0 +1,164 @@
+{
+  "quick": false,
+  "seed": 20261130,
+  "python": "3.13.18",
+  "witnesses": {
+    "2346": {
+      "point": [
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "codeword": "2346",
+      "ok": true
+    },
+    "145": {
+      "point": [
+        "31/128",
+        "31/128",
+        "-15/16"
+      ],
+      "codeword": "145",
+      "ok": true
+    },
+    "456": {
+      "point": [
+        "1/8",
+        "1/8",
+        "-1/4"
+      ],
+      "codeword": "456",
+      "ok": true
+    },
+    "12": {
+      "point": [
+        "-15/16",
+        "31/128",
+        "31/128"
+      ],
+      "codeword": "12",
+      "ok": true
+    },
+    "13": {
+      "point": [
+        "31/128",
+        "-15/16",
+        "31/128"
+      ],
+      "codeword": "13",
+      "ok": true
+    },
+    "45": {
+      "point": [
+        "1/5",
+        "1/5",
+        "-3/4"
+      ],
+      "codeword": "45",
+      "ok": true
+    },
+    "46": {
+      "point": [
+        "1/4",
+        "1/4",
+        "-1/16"
+      ],
+      "codeword": "46",
+      "ok": true
+    },
+    "1": {
+      "point": [
+        "-1/6",
+        "-1/6",
+        "-1/6"
+      ],
+      "codeword": "1",
+      "ok": true
+    },
+    "2": {
+      "point": [
+        "-1/2",
+        "1/4",
+        "1/4"
+      ],
+      "codeword": "2",
+      "ok": true
+    },
+    "3": {
+      "point": [
+        "1/4",
+        "-1/2",
+        "1/4"
+      ],
+      "codeword": "3",
+      "ok": true
+    },
+    "∅": {
+      "point": [
+        "5",
+        "5",
+        "5"
+      ],
+      "codeword": "∅",
+      "ok": true
+    }
+  },
+  "containments": {
+    "(a) U5 in U4": true,
+    "(a) U6 in U4": true,
+    "(b) U4 in U5 or U6": true,
+    "(c) U2&U3 in U4": true,
+    "(c) U2&U3 in U6": true,
+    "(d) U2&U4 in U3": true,
+    "(e) U3&U4 in U2": true,
+    "(f) U2&U5 empty": true,
+    "(g) U1&U6 empty": true
+  },
+  "step2_allowed_patterns": [
+    "1",
+    "12",
+    "13",
+    "145",
+    "2",
+    "2346",
+    "3",
+    "45",
+    "456",
+    "46",
+    "∅"
+  ],
+  "all_64_atoms_nonempty": [
+    "1",
+    "12",
+    "13",
+    "145",
+    "2",
+    "2346",
+    "3",
+    "45",
+    "456",
+    "46",
+    "∅"
+  ],
+  "generated_code_equals_C": true,
+  "sampling": {
+    "points": 200000,
+    "box": "[-1.2, 1.2]^3, grid 1/1000",
+    "codewords_seen": [
+      "1",
+      "12",
+      "13",
+      "145",
+      "2",
+      "2346",
+      "3",
+      "45",
+      "456",
+      "46",
+      "∅"
+    ],
+    "points_outside_C": []
+  },
+  "passed": true,
+  "runtime_s": 23.76
+}
