@@ -31,7 +31,7 @@ def box_code(boxes, d):
     return frozenset(code)
 
 
-def find_box_realization(D, d=2, K=6, time_limit=None, seed=0):
+def find_box_realization(D, d=2, K=6, time_limit=None, seed=0, require_empty=False):
     """D: code (frozenset of frozensets of hashable neurons). Returns dict
     neuron -> list of (l, r) or None if UNSAT at this grid size."""
     neurons = sorted(set().union(*D), key=str)
@@ -91,7 +91,7 @@ def find_box_realization(D, d=2, K=6, time_limit=None, seed=0):
                 cl.append([-y, Mvar[ci, i] if i in w else -Mvar[ci, i]])
         cl.append(ys)
     for wi, w in enumerate(words):
-        if not w:
+        if not w and not require_empty:
             continue
         cl.append([Y[ci, wi] for ci in range(len(cells))])
     s = Cadical153(bootstrap_with=cl)

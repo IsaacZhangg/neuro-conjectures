@@ -18,7 +18,7 @@ def parse(s, names=None):
     """Parse '123,1246,0' style code strings (single-character neurons)."""
     out = {E}
     for w in s.replace(' ', '').split(','):
-        if w in ('', '0', 'e', '∅'):
+        if w in ('', '0', '∅'):
             continue
         out.add(frozenset(w))
     return frozenset(out)
