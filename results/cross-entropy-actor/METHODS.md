@@ -30,3 +30,20 @@
 - One-decision-state family, 2·10⁴ instances with 3, 5 and 8 actions: the
   slowest cases were near-ties and all ended at a* by 2.63·10⁵ steps over
   5 seeds.
+- Inverse searches for periodic orbits (labels fixed, rewards solved by
+  linear programming, Farkas certificates for infeasibility): exhaustive
+  for 2 states × 3 actions with periods 4 to 6, plus structured searches
+  up to period 40 with 2 and 3 states. None was feasible.
+- A one-step update with fixed greedy labels contracts the logits (its
+  Jacobian is I − c(diag π − ππᵀ)), so a periodic greedy pattern with
+  strict margins would give a locally stable cycle with an open basin; none
+  was found.
+- 2-state structure: Q depends on V only through V(0) − V(1), so the
+  dynamics is a zero-sum game in one scalar; 940 filtered MDPs × 64 starts
+  and 700 bilinear analogues all converged.
+- Static screen for self-consistent support systems: none in 15,240
+  systems over 400 MDPs with 2 states × 3 actions; 8 in one of 150 MDPs
+  with 3 states × 3 actions (the example in self_consistent_example.json),
+  where U_CE still converges.
+- Hub family with 3 satellites (35,910 runs): 9 flagged, all converged in
+  4·10⁵-step reruns.

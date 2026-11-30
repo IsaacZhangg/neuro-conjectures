@@ -22,8 +22,10 @@ Verification: ⬜ No Lean formalization yet.
 - New: every MDP with a single decision state converges, whatever the number
   of actions there (Theorem B). If Q^π converges at all, its limit is Q*
   (Proposition C). The whole conjecture reduces to a static lemma about
-  which actions can be greedy for policies supported on them (Theorem R);
-  that lemma is open beyond one decision state.
+  which actions can be greedy for policies supported on them (Theorem R).
+  That lemma holds with one decision state but fails in general: a 3-state
+  example ([self_consistent_example.json](self_consistent_example.json))
+  satisfies the static condition, yet U_CE still converges there.
 - Numerics: no counterexample in searches over random, near-tie,
   deterministic and evolved MDPs; the slowest cases were near-ties in Q*.
 
@@ -34,4 +36,5 @@ Verification: ⬜ No Lean formalization yet.
 - [PROOF.md](PROOF.md): proofs so far.
 - [METHODS.md](METHODS.md): plan.
 - [check.py](check.py): numerical checks, several seeds (random MDPs, and Theorem B's reduction and inequalities).
+- [self_consistent_example.json](self_consistent_example.json): the 3-state example above.
 - [SOURCES.md](SOURCES.md), [REVIEW.md](REVIEW.md).

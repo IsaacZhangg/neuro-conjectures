@@ -5,8 +5,14 @@ every state after T steps.
 Part 2 (Theorem B in PROOF.md): MDPs with one decision state. Checks the
 reduction Q(s, a) = k_a + beta_a v against exact policy evaluation, checks
 sigma_e < v_e and sigma_e < v* exactly on the upper envelope of the lines
-L_a(v) = k_a - u_a v, and checks that the greedy action ends at a*."""
+L_a(v) = k_a - u_a v, and checks that the greedy action ends at a*.
+Part 3: the 3-state example in self_consistent_example.json has a
+self-consistent support system other than the optimal policy (so the static
+lemma of Theorem R fails in general), yet U_CE converges there from random
+starts inside that support system."""
 import argparse
+import json
+import os
 import numpy as np
 
 
@@ -42,6 +48,7 @@ def main():
             assert (evaluate(P, R, gamma, softmax(th)).argmax(-1) == astar).all()
     print('part 1: greedy action optimal at every state after T steps on all samples')
     part2(a.quick)
+    part3(a.quick)
 
 
 def sigma(k, u, lo, hi, e):
@@ -100,6 +107,43 @@ def part2(quick):
             p = softmax(th); g = int(evaluate(P, R, gamma, pol(p))[0].argmax())
             assert g == astar
     print('part 2: reduction, sigma inequalities and final greedy = a* hold on all samples')
+
+
+def part3(quick):
+    d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'self_consistent_example.json')))
+    P, R, gamma = np.array(d['P']), np.array(d['R']), d['gamma']
+    S, A = R.shape
+    V = np.zeros(S)
+    for _ in range(20000):
+        V = (R + gamma * P @ V).max(-1)
+    Qs = R + gamma * P @ V
+    astar = Qs.argmax(-1)
+    assert astar.tolist() == d['optimal'] and (np.sort(Qs, -1)[:, -1] - np.sort(Qs, -1)[:, -2]).min() > 0.1
+    E = d['E']
+    covered = set()
+    for s_, e, pi in d['witnesses']:
+        pi = np.array(pi, float)
+        for x in range(S):
+            assert set(np.nonzero(pi[x])[0]) <= set(E[x])
+        q = evaluate(P, R, gamma, pi)[s_]
+        assert q[e] - np.delete(q, e).max() > 0.05
+        covered.add((s_, e))
+    assert covered == {(x, e) for x in range(S) for e in E[x]}
+    assert any(E[x] != [astar[x]] for x in range(S))
+    seeds, T = (3, 20000) if quick else (32, 60000)
+    for seed in range(seeds):
+        rng = np.random.default_rng(seed)
+        th = np.full((S, A), -20.0)
+        for x in range(S):
+            th[x, E[x]] = rng.normal(size=len(E[x])) * 3
+        for _ in range(T):
+            pi = softmax(th)
+            g = evaluate(P, R, gamma, pi).argmax(-1)
+            th += (1.0 / S) * (np.eye(A)[g] - pi)
+        pi = softmax(th)
+        assert (evaluate(P, R, gamma, pi).argmax(-1) == astar).all()
+        assert pi[np.arange(S), astar].min() > 0.99
+    print('part 3: self-consistent support system verified; U_CE still converges from inside it')
 
 
 if __name__ == '__main__':

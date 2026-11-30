@@ -153,9 +153,18 @@ of π_{t_j} converges to some π̄. By Lemma 2, π̄ is supported on E_∞. By
 continuity, e ∈ argmax Q^{π̄}(s, ·). If E_∞ = {a*}, Lemma 3(a) finishes. ∎
 
 The argument of Theorem B proves this static lemma whenever only one state
-has |E(s)| ≥ 2. Whether it holds for every finite MDP is open; it is the
-remaining step, and any counterexample to the conjecture must contain a
+has |E(s)| ≥ 2, and any counterexample to the conjecture must contain a
 self-consistent choice other than the optimal policy.
+
+**The static lemma is false in general.** The 3-state, 3-action MDP in
+[self_consistent_example.json](self_consistent_example.json) (γ = 0.99,
+optimal policy (0, 2, 2), smallest gap in Q* about 0.12) has the
+self-consistent choice E = ({0, 1, 2}, {0}, {0, 2}): each of its six
+actions is greedy, with margin at least 0.12, under a policy supported on
+E, and the file lists those policies. U_CE still converges there from
+random starts inside E (check.py, part 3). So Theorem R alone cannot settle
+the conjecture; a proof of the general case needs a stronger property of
+the set of actions that stay greedy forever.
 
 ## Remark (two actions)
 
