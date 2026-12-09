@@ -2,13 +2,14 @@
 
 **Status: partial, and not for the statement in CLAIM.md.**
 Lean checks the deterministic steps of the dynamical extension of this
-result: the second version of the write-up (December 2026, Section 7, "The
-retrieval dynamics"), which relates the static signal-versus-noise criterion
-to the update T(x) = Σ_κ a_κ(x) ξ^κ of Ramsauer et al. That extension is not
-yet in PROOF.md, and the lemma and proposition numbers below are those of the
-write-up. The threshold theorem in CLAIM.md is a statement about random
-patterns, and none of its probabilistic steps is formalized. No verification
-mark has been changed for this result.
+result: the second version of the write-up
+([note/dense_am_capacity_note_v2.pdf](note/dense_am_capacity_note_v2.pdf),
+December 2026, Section 7, "The retrieval dynamics"), which relates the static
+signal-versus-noise criterion to the update T(x) = Σ_κ a_κ(x) ξ^κ of Ramsauer
+et al. That extension is not in PROOF.md, and the lemma and proposition
+numbers below are those of the write-up. The threshold theorem in CLAIM.md is
+a statement about random patterns, and none of its probabilistic steps is
+formalized. The result's mark is 🟡 for this module.
 
 ## Modules
 

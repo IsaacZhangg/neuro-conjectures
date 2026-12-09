@@ -1,0 +1,1601 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={The all-pattern capacity of dense associative memories with Gaussian patterns},pdfauthor={Isaac Zhang}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\alb}{\alpha_c^{\mathrm{lb}}}
+\newcommand{\Phib}{\overline{\Phi}}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+
+\title{The all-pattern capacity of dense associative memories\\ with Gaussian patterns}
+% Add a contact e-mail address here if you wish.
+\author{Isaac Zhang\\[2pt] {\normalsize Johns Hopkins University}}
+\date{December 2026 (second version)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Lucibello and M\'ezard (Phys.\ Rev.\ Lett.\ 132, 077301, 2024) studied the dense
+associative memory with $P=e^{\alpha N}$ Gaussian patterns and interaction
+strength $\lambda$. They derived a union-bound lower bound $\alb(\lambda)$ for
+the load below which \emph{all} patterns are retrieved, and left open whether
+it is the true threshold. We prove that it is. For the static
+signal-versus-noise criterion on which the bound is based, the probability
+that all patterns are retrieved tends to $1$ if $\alpha<\alb(\lambda)$ and to
+$0$ if $\alpha>\alb(\lambda)$, for every $\lambda\in(0,\infty]$. The
+all-pattern capacity is $(\log 2)/4$ for all
+$\lambda\ge\lambda_x\approx 0.7009$, and it is given by a Lambert-$W$ formula
+below $\lambda_x$. We then show that the same threshold governs the retrieval
+dynamics, that is, the update rule of Ramsauer et al. Below the threshold,
+with high probability every pattern has a neighbourhood of radius of order
+$\sqrt N$ on which the update is a contraction, with a unique fixed point
+exponentially close to the pattern. Above it, with high probability some
+pattern has a neighbourhood of radius of order $\sqrt N$ that the update maps
+entirely outside itself, so that it contains no fixed point. The link is a
+statement about each pattern separately: a margin of order $N$ in the static
+criterion implies retrieval by the dynamics, and for $\lambda>1$ a negative
+margin of order $N$ excludes it. The proofs use first- and second-moment
+estimates and elementary convexity.
+\end{abstract}
+
+\section{Introduction and results}
+
+Dense associative memories \cite{KH,DHLUV,Ramsauer} store a number of patterns
+that is exponential in the number $N$ of neurons. In the continuous model of
+Ramsauer et al.\ \cite{Ramsauer}, patterns $\xi^1,\dots,\xi^P\in\R^N$ define the
+energy
+\begin{equation}\label{eq:energy}
+E(x) \;=\; -\frac1\lambda \log\sum_{\mu=1}^P e^{\lambda\, x\cdot\xi^\mu}
+ \;+\; \frac12\norm{x}^2 ,
+\end{equation}
+where $\lambda>0$ is an interaction strength, and retrieval is descent on $E$.
+
+Lucibello and M\'ezard \cite{LM} analysed \eqref{eq:energy} for $P=e^{\alpha N}$
+random patterns through a random energy model (REM) \cite{Derrida}. At
+$x=\xi^\mu$ the term of index $\mu$ in the sum is the signal and the other
+terms are the noise. Write
+\begin{equation}\label{eq:F}
+F^\mu_\lambda \;=\; \frac1\lambda\log\sum_{\nu\neq\mu} e^{\lambda\,\xi^\mu\cdot\xi^\nu}
+\quad (0<\lambda<\infty),
+\qquad
+F^\mu_\infty \;=\; \max_{\nu\ne\mu}\,\xi^\mu\cdot\xi^\nu .
+\end{equation}
+Their criterion for the pattern $\xi^\mu$ to be retrieved is that the signal
+dominates the noise,
+\begin{equation}\label{eq:crit}
+\norm{\xi^\mu}^2 \;>\; F^\mu_\lambda .
+\end{equation}
+In the notation of \cite{LM}, $F^\mu_\lambda=N\Phi(\xi^\mu)$, and
+\eqref{eq:crit} is the condition behind their Eqs.~(6) and~(7). For
+$\lambda=\infty$ it is the criterion used in their Appendix~F.2.
+
+For independent standard Gaussian patterns, \cite{LM} obtains the exact
+threshold for a \emph{typical} pattern,
+$\alpha_1(\lambda)=\lambda(1-\lambda/2)$ for $\lambda<1$ and
+$\alpha_1(\lambda)=1/2$ for $\lambda\ge1$. For the stronger requirement that
+\emph{all} patterns satisfy \eqref{eq:crit}, a union bound over the patterns,
+combined with the large deviations of the pattern norm and of the REM free
+energy, gives a lower bound $\alb(\lambda)$ on the threshold
+\cite[Eqs.~(9)--(10)]{LM}. For patterns on the sphere $\alb=\alpha_1$. For
+Gaussian patterns $\alb(\lambda)<\alpha_1(\lambda)$ at every $\lambda$,
+because patterns of atypically small norm are fragile, and
+$\alb=(\log 2)/4$ at large $\lambda$. The simulations of \cite{LM} at large
+$\lambda$ place the all-pattern transition close to $\alb$, and the authors
+leave open whether $\alb$ is the true threshold \cite[App.~F.2]{LM}. This note
+proves that it is, first for criterion \eqref{eq:crit}
+(Theorem~\ref{thm:main}) and then for the retrieval dynamics
+(Theorem~\ref{thm:dyn}).
+
+\paragraph{Setting.}
+Throughout, $\xi^1,\dots,\xi^P$ are independent $N(0,I_N)$ vectors,
+$P=\lfloor e^{\alpha N}\rfloor$ with $\alpha>0$ fixed, and $N\to\infty$. Let
+$R_N=R_N(\alpha,\lambda)$ be the event that \eqref{eq:crit} holds for every
+$\mu\in\{1,\dots,P\}$, and
+\[
+\alpha_c(\lambda)\;=\;\sup\{\alpha>0:\ \PP(R_N(\alpha,\lambda))\to1\}.
+\]
+
+\paragraph{The threshold.}
+Let $I(s)=\tfrac12(s-1-\log s)$ for $s>0$; this is the large-deviation rate
+function of $\norm{\xi^\mu}^2/N$. Put $c(\lambda)=\lambda(1-\lambda/2)$ and
+\begin{equation}\label{eq:s0}
+s_0(\alpha,\lambda)\;=\;
+\begin{cases}
+\alpha/c(\lambda), & 0<\lambda<1,\\[2pt]
+2\alpha, & 1\le\lambda\le\infty .
+\end{cases}
+\end{equation}
+Let $J(t)=I(t)$ for $0<t<1$ and $J(t)=0$ for $t\ge1$, and define
+\begin{equation}\label{eq:thresholds}
+\alpha_a(\lambda)\;=\;\sup\{\alpha>0:\ J(s_0(\alpha,\lambda))>\alpha\},
+\qquad
+\alpha_b\;=\;\frac{\log 2}{4}\;\approx\;0.1733 .
+\end{equation}
+
+\begin{theorem}[Static criterion]\label{thm:main}
+For every $\lambda\in(0,\infty]$,
+\[
+\alb(\lambda)\;=\;\min\{\alpha_a(\lambda),\,\alpha_b\},
+\]
+and
+\[
+\PP(R_N)\to1\quad\text{if }\alpha<\alb(\lambda),
+\qquad
+\PP(R_N)\to0\quad\text{if }\alpha>\alb(\lambda).
+\]
+Hence $\alpha_c(\lambda)=\alb(\lambda)$. Explicitly, $\alpha_a(\lambda)=1/(2e)$
+for $\lambda\ge1$, and for $\lambda<1$
+\begin{equation}\label{eq:lambert}
+\alpha_a(\lambda)\;=\;-\,\frac{c\,W_0(-a/e)}{a},
+\qquad a=(1-\lambda)^2,\quad c=\lambda\bigl(1-\tfrac{\lambda}{2}\bigr),
+\end{equation}
+where $W_0$ is the principal branch of the Lambert function. The function
+$\alpha_a$ is continuous and nondecreasing, and with
+$\lambda_x=\inf\{\lambda:\alpha_a(\lambda)\ge\alpha_b\}\in(0.700,0.701)$,
+\[
+\alpha_c(\lambda)=\frac{\log 2}{4}\ \text{ for }\lambda\ge\lambda_x
+\ (\text{including }\lambda=\infty),
+\qquad
+\alpha_c(\lambda)=\alpha_a(\lambda)<\frac{\log 2}{4}\ \text{ for }\lambda<\lambda_x .
+\]
+\end{theorem}
+
+Numerically $\lambda_x\approx0.70092$, in agreement with the value
+$\lambda\gtrsim0.70091$ reported in \cite[App.~D]{LM}. For orientation,
+$\alpha_a(0.1)\approx0.0567$, $\alpha_a(0.3)\approx0.1176$ and
+$\alpha_a(0.5)\approx0.1527$, to be compared with
+$\alpha_1=0.095$, $0.255$ and $0.375$.
+
+The transition does not depend on the exact form of the inequality in
+\eqref{eq:crit}. On either side of the threshold the criterion holds or
+fails by a margin of order $N$:
+
+\begin{proposition}[Margins]\label{prop:margins}
+Let $\lambda\in(0,\infty]$.
+\begin{itemize}
+\item[\rm(a)] If $\alpha<\alpha_c(\lambda)$, there is $\gamma>0$ such that,
+with probability tending to $1$,
+$\norm{\xi^\mu}^2\ge F^\mu_\lambda+\gamma N$ for every $\mu$.
+\item[\rm(b)] If $\alpha>\alpha_c(\lambda)$, there is $\gamma>0$ such that,
+with probability tending to $1$,
+$\norm{\xi^\mu}^2\le F^\mu_\lambda-\gamma N$ for some $\mu$.
+\end{itemize}
+\end{proposition}
+
+\paragraph{Retrieval dynamics.}
+For $0<\lambda<\infty$ let
+\begin{equation}\label{eq:T}
+a_\mu(x)=\frac{e^{\lambda\,x\cdot\xi^\mu}}{\sum_{\nu=1}^P e^{\lambda\,x\cdot\xi^\nu}},
+\qquad
+T(x)=\sum_{\mu=1}^P a_\mu(x)\,\xi^\mu \;=\; x-\nabla E(x) .
+\end{equation}
+This is the update rule of \cite[Eq.~(3)]{Ramsauer}, with $\beta=\lambda$. It
+is a gradient step of unit length on $E$, and its fixed points are the
+critical points of $E$. For $\lambda=\infty$ we set $T(x)=\xi^{\mu^*(x)}$,
+where $\mu^*(x)$ is the smallest index that maximises $x\cdot\xi^\mu$. For
+$\rho>0$ let
+\[
+B_\mu(\rho)=\bigl\{x\in\R^N:\ \norm{x-\xi^\mu}\le\rho\sqrt N\bigr\}.
+\]
+A typical pattern has norm about $\sqrt N$, so for fixed $\rho$ this is a
+neighbourhood of macroscopic size.
+
+\begin{theorem}[Dynamics]\label{thm:dyn}
+Let $\lambda\in(0,\infty]$ and $\alpha_c(\lambda)=\min\{\alpha_a(\lambda),\alpha_b\}$.
+\begin{itemize}
+\item[\rm(i)] If $\alpha<\alpha_c(\lambda)$, there are $\rho>0$ and $c>0$ such
+that, with probability tending to $1$, the following holds for every
+$\mu\in\{1,\dots,P\}$. The map $T$ sends $B_\mu(\rho)$ into itself and is
+Lipschitz on it with constant at most $e^{-cN}$. Consequently $T$ has exactly
+one fixed point $x^*_\mu$ in $B_\mu(\rho)$, and for every $x\in B_\mu(\rho)$
+\[
+\norm{x^*_\mu-\xi^\mu}\le e^{-cN},\qquad
+\norm{T(x)-\xi^\mu}\le e^{-cN},\qquad
+T^k(x)\to x^*_\mu\ \ (k\to\infty).
+\]
+Moreover the balls $B_\mu(\rho)$, $1\le\mu\le P$, are pairwise disjoint.
+\item[\rm(ii)] If $\alpha>\alpha_c(\lambda)$, there is $\rho>0$ such that,
+with probability tending to $1$, there is a pattern $\mu$ with
+\[
+T\bigl(B_\mu(\rho)\bigr)\cap B_\mu(\rho)=\emptyset .
+\]
+For such $\mu$, $T$ has no fixed point in $B_\mu(\rho)$, and for every
+starting point $x_0\in\R^N$ the sequence $x_{k+1}=T(x_k)$ has no limit point
+in $B_\mu(\rho)$.
+\end{itemize}
+\end{theorem}
+
+In the terminology of \cite[Definition~1]{Ramsauer}, part~(i) says that every
+pattern is stored, with spheres of radius $\rho\sqrt N$, and is retrieved by
+one update with an exponentially small error. Part~(ii) says that some
+pattern is not stored, for any sphere around it of radius at most
+$\rho\sqrt N$.
+
+Theorem~\ref{thm:dyn} follows from Theorem~\ref{thm:main} and its proof,
+together with the next statement, which compares the static criterion and
+the dynamics pattern by pattern. Write $s_\mu=\norm{\xi^\mu}^2/N$,
+$K_\mu=\max_{\nu\ne\mu}\xi^\mu\cdot\xi^\nu/N$ for the largest overlap, and
+$\ph=\ph_{\alpha,\lambda}$ for the typical noise level defined in
+\eqref{eq:phi} below. With high probability
+$F^\mu_\lambda/N=\max\{\ph(s_\mu),K_\mu\}+o(1)$ uniformly in $\mu$
+(Lemma~\ref{lem:uniform}); the first term is the contribution of the bulk of
+the patterns and the second that of the single closest one.
+
+\begin{theorem}[Pattern by pattern]\label{thm:pattern}
+Let $\lambda\in(0,\infty]$, $\alpha>0$ and $\gamma>0$. There are $\rho>0$ and
+$c>0$ such that, with probability tending to $1$, the following hold
+simultaneously for all $\mu\in\{1,\dots,P\}$.
+\begin{itemize}
+\item[\rm(a)] If $\norm{\xi^\mu}^2\ge F^\mu_\lambda+\gamma N$, then the
+conclusions of Theorem~\ref{thm:dyn}(i) hold for $\mu$: $T$ maps
+$B_\mu(\rho)$ into itself, is Lipschitz there with constant at most
+$e^{-cN}$, and has a unique fixed point in $B_\mu(\rho)$, which lies within
+$e^{-cN}$ of $\xi^\mu$ and attracts every point of $B_\mu(\rho)$.
+\item[\rm(b)] If $\norm{\xi^\mu}^2\le F^\mu_\lambda-\gamma N$, and in addition
+one of
+\[
+\text{\rm(b1) }\lambda>1;\qquad
+\text{\rm(b2) }K_\mu\ge\ph(s_\mu)+\gamma;\qquad
+\text{\rm(b3) }\lambda<1\text{ and }\ph(s_\mu)\ge K_\mu+\gamma
+\]
+holds, then $T(B_\mu(\rho))\cap B_\mu(\rho)=\emptyset$.
+\end{itemize}
+\end{theorem}
+
+So for $\lambda>1$, including $\lambda=\infty$, criterion \eqref{eq:crit}
+decides retrieval by the dynamics for every pattern whose margin is not
+within $\gamma N$ of zero. For $\lambda\le1$ the same is true unless the
+noise is dominated by the bulk at $\lambda=1$, or bulk and closest competitor
+are nearly tied at $\lambda<1$; see Remark~\ref{rem:open}. Neither exception
+occurs at the patterns used to prove Theorem~\ref{thm:dyn}(ii).
+
+\begin{corollary}[Typical pattern]\label{cor:typical}
+Let $\lambda\in(0,\infty]$.
+\begin{itemize}
+\item[\rm(i)] If $\alpha<\alpha_1(\lambda)$, there are $\rho,c>0$ such that
+with probability tending to $1$ the conclusions of Theorem~\ref{thm:dyn}(i)
+hold for $\mu=1$.
+\item[\rm(ii)] If $\alpha>\alpha_1(\lambda)$ and $\lambda\ne1$, there is
+$\rho>0$ such that $T(B_1(\rho))\cap B_1(\rho)=\emptyset$ with probability
+tending to $1$.
+\end{itemize}
+\end{corollary}
+
+\paragraph{Two mechanisms.}
+The two terms of the minimum in Theorem~\ref{thm:main} are two ways in which
+a pattern can fail.
+\begin{itemize}
+\item[(a)] \emph{A short pattern is swamped by typical noise.} If
+$s_\mu<s_0(\alpha,\lambda)$, the noise $F^\mu_\lambda$ typically exceeds the
+signal. Patterns this short exist as soon as $\alpha>J(s_0)$, that is,
+$\alpha>\alpha_a(\lambda)$.
+\item[(b)] \emph{A short pattern is beaten by one competitor.} If
+$\xi^\mu\cdot\xi^\nu>\norm{\xi^\mu}^2$ for some $\nu$, then $\mu$ fails at every
+$\lambda$. This is cheapest for $s_\mu\approx1/2$, and the expected number of
+such pairs is $e^{N(2\alpha-(\log 2)/2)+o(N)}$.
+\end{itemize}
+These are exactly the optimisers of the union bound of \cite{LM}. The content
+of Theorem~\ref{thm:main} is that each of them does occur with high
+probability just above its threshold. For (a) this needs a count of short
+patterns. For (b) it needs a second-moment estimate over pairs of a pattern
+and a competitor, in which the events that one competitor beats two different
+short patterns are weakly correlated (Section~\ref{sec:upper}).
+
+\paragraph{How the static criterion enters the dynamics.}
+Two elementary facts connect them. First, the softmax weight of $\mu$ at a
+point $x$ satisfies $1-a_\mu(x)\le\exp(\lambda[G(x)-x\cdot\xi^\mu])$, where
+$G(x)$ is the noise term \eqref{eq:F} evaluated at $x$ instead of $\xi^\mu$.
+The function $G$ is Lipschitz with constant $\max_\nu\norm{\xi^\nu}$, so a
+static margin $\gamma N$ persists on a ball of radius of order
+$\gamma\sqrt N$. On that ball the weight of $\mu$ is exponentially close to
+$1$ and $T$ is a contraction (Proposition~\ref{prop:retrieve}). Second,
+$x\cdot T(x)$ is the derivative at $\beta=\lambda$ of the convex function
+$\beta\mapsto\log\sum_\kappa e^{\beta\,x\cdot\xi^\kappa}$, whose values for
+$x$ near $\xi^\mu$ are known to leading order from the REM computation of
+\cite{LM}. Comparing slopes of chords shows that when the signal loses,
+$x\cdot T(x)$ differs from $x\cdot\xi^\mu$ by an amount of order $N$: it is
+larger if the softmax weight sits on a competitor, or on the bulk with
+$\lambda>1$, and smaller if it sits on the bulk with $\lambda<1$. In either
+case $T(x)$ is far from $\xi^\mu$ (Proposition~\ref{prop:exit}).
+
+\paragraph{Relation to Ramsauer et al.}
+Theorems~4 and~5 of \cite{Ramsauer} bound the Jacobian of $T$ and the
+retrieval error in terms of the separation
+$\Delta_\mu=\norm{\xi^\mu}^2-\max_{\nu\ne\mu}\xi^\mu\cdot\xi^\nu=N(s_\mu-K_\mu)$
+of a pattern. In the present notation, their Eq.~(8) reads
+$\norm{T(x)-\xi^\mu}\le2(P-1)M\exp(-\lambda(\Delta_\mu-2rM))$, where
+$M=\max_\nu\norm{\xi^\nu}$ and $r$ bounds the distances of $x$ and of the
+fixed point to $\xi^\mu$; their Eq.~(7) is the analogous bound for the
+Jacobian, with prefactor $2\lambda P(P-1)M^2$. The factor
+$(P-1)e^{-\lambda\Delta_\mu}$ is
+the noise sum
+$\sum_{\nu\ne\mu}e^{\lambda(\xi^\mu\cdot\xi^\nu-\norm{\xi^\mu}^2)}$ with every
+term replaced by the largest one. It is small only if
+$s_\mu-K_\mu>\alpha/\lambda$. Lemma~\ref{lem:det} below keeps the sum itself,
+which equals $e^{\lambda(F^\mu_\lambda-\norm{\xi^\mu}^2)}$ and is the quantity
+that \cite{LM} evaluate. Since $F^\mu_\lambda\le NK_\mu+(\log P)/\lambda$
+always, the requirement $s_\mu-K_\mu>\alpha/\lambda$ implies
+\eqref{eq:crit}, but not conversely, and it is this replacement that makes
+the threshold sharp. The two conditions agree in the limit
+$\lambda\to\infty$.
+
+\paragraph{Scope.}
+Theorems~\ref{thm:dyn} and~\ref{thm:pattern} are asymptotic, and the
+constants $\rho$ and $c$, which depend on $\alpha$, $\lambda$ and $\gamma$,
+are not optimised. Part~(ii) of Theorem~\ref{thm:dyn} excludes fixed points
+in a ball of small but macroscopic radius around the pattern. It does not
+exclude a fixed point farther away that still has a positive overlap with
+the pattern, and we do not determine where the iteration started at such a
+pattern ends. The two exceptions in Theorem~\ref{thm:pattern}(b) are open
+(Remark~\ref{rem:open}). In simulations at finite $N$ the dynamics needs a
+static margin of order $(\log N)/(\lambda N)$, a window that the asymptotic
+theorems do not describe (Section~\ref{sec:numerics}). Everything is for
+Gaussian patterns.
+
+\paragraph{Changes from the first version (November 2026).}
+The first version contained Theorem~\ref{thm:main} only.
+Proposition~\ref{prop:margins}, Theorems~\ref{thm:dyn} and~\ref{thm:pattern},
+Corollary~\ref{cor:typical}, Sections~\ref{sec:noise} and~\ref{sec:dyn} and
+Figure~\ref{fig:dyn} are new. The upper bound of Theorem~\ref{thm:main} is now
+proved by a second-moment argument that works at every load above the
+threshold, and yields the margins needed for the dynamics; it replaces the
+earlier argument, which treated an interval of loads and used monotonicity.
+I thank Carlo Lucibello for suggesting that the static criterion be related
+to the dynamics and to \cite{Ramsauer}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+We write $s_\mu=\norm{\xi^\mu}^2/N$ and
+$K_\mu=\max_{\nu\ne\mu}\xi^\mu\cdot\xi^\nu/N$, $\Phib$ for the standard
+Gaussian tail, and ``for $N$ large'' for ``for all $N\ge N_0$'', where $N_0$
+may depend on the fixed parameters. We use the following standard facts.
+
+\begin{itemize}
+\item[(F1)] Conditionally on $\xi^\mu$, the overlaps
+$(\xi^\mu\cdot\xi^\nu)_{\nu\ne\mu}$ are independent $N(0,N s_\mu)$ variables.
+\item[(F2)] $\xi^\mu=\norm{\xi^\mu}\,u^\mu$ with $u^\mu$ uniform on the unit
+sphere and independent of $\norm{\xi^\mu}$. For $\mu\ne\mu'$ the cosine
+$\varrho=u^\mu\cdot u^{\mu'}$ is independent of $(s_\mu,s_{\mu'})$ and has
+density $c_N(1-\varrho^2)^{(N-3)/2}$ on $(-1,1)$, with
+$c_N=\Gamma(N/2)/(\sqrt\pi\,\Gamma((N-1)/2))\le\sqrt N$.
+\item[(F3)] For $x>0$,
+$\dfrac{x}{1+x^2}\,\dfrac{e^{-x^2/2}}{\sqrt{2\pi}}\le\Phib(x)\le e^{-x^2/2}$.
+\item[(F4)] $N s_\mu\sim\chi^2_N$. For $t\le1$,
+$\PP(s_\mu\le t)\le e^{-NI(t)}$; for $t\ge1$, $\PP(s_\mu\ge t)\le e^{-NI(t)}$;
+and for $0\le a<b$,
+$\liminf_N \tfrac1N\log\PP(s_\mu\in(a,b))\ge-\inf_{(a,b)}I$ (Cram\'er's
+theorem \cite{DZ}).
+\end{itemize}
+
+\noindent\emph{Convention.} Throughout, $\alpha>0$ is fixed, and
+$0<\sigma<1<S$ are fixed numbers with $I(\sigma),I(S)>2\alpha+1$. By (F4),
+$\PP(s_\mu\notin[\sigma,S])\le2e^{-N(2\alpha+1)}$, so with probability
+tending to $1$ all $P$ patterns have $s_\mu\in[\sigma,S]$.
+
+\subsection{The typical noise level}
+
+For $s>0$ let
+\begin{equation}\label{eq:phi}
+\ph(s)=\ph_{\alpha,\lambda}(s)=
+\begin{cases}
+\dfrac{\alpha}{\lambda}+\dfrac{\lambda s}{2}, & \lambda^2 s<2\alpha,\\[8pt]
+\sqrt{2\alpha s}, & \lambda^2 s\ge2\alpha,
+\end{cases}
+\end{equation}
+with $\ph(s)=\sqrt{2\alpha s}$ for $\lambda=\infty$. This is the REM free
+energy of \cite[Eq.~(5)]{LM} with $s=\rho^2$: given $s_\mu=s$, it is the
+typical value of $F^\mu_\lambda/N$. When the interaction strength varies we
+write $\ph_\beta$ for $\ph_{\alpha,\beta}$.
+
+\begin{lemma}\label{lem:phi}
+\begin{itemize}
+\item[\rm(a)] $\ph$ is continuous, concave and nondecreasing, and
+$\ph(s)\ge\sqrt{2\alpha s}$.
+\item[\rm(b)] For $\lambda<\infty$ let
+$\psi_s(y)=\lambda^{-1}\bigl(\alpha-\tfrac{y^2}{2s}\bigr)_+ +y$. Then
+$\sup_{y\le Y}\psi_s(y)\le\max\{\ph(s),Y\}$ for every $Y\in\R$, and
+$\psi_s(y^*)=\ph(s)$ for $y^*=\min\{\lambda s,\sqrt{2\alpha s}\}$.
+\item[\rm(c)] $\ph(s)>s$ for $0<s<s_0$ and $\ph(s)<s$ for $s>s_0$, where
+$s_0=s_0(\alpha,\lambda)$ is given by \eqref{eq:s0}. Moreover $s_0\ge2\alpha$,
+and for $\lambda<1$ one has $\lambda^2s_0<2\alpha$.
+\item[\rm(d)] For $0<\beta'<\beta<\infty$ and $s>0$,
+$0\le\ph_{\beta'}(s)-\ph_\beta(s)\le\alpha\bigl(\tfrac1{\beta'}-\tfrac1\beta\bigr)$.
+\item[\rm(e)] For fixed $s>0$ the function $\beta\mapsto\beta\,\ph_\beta(s)$
+is convex and continuously differentiable on $(0,\infty)$, with derivative
+$\min\{\beta s,\sqrt{2\alpha s}\}$. It equals $\alpha+\beta^2s/2$ when
+$\beta^2s\le2\alpha$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) The two branches agree at $s=2\alpha/\lambda^2$ in value ($2\alpha/\lambda$)
+and in slope ($\lambda/2$), and the second branch is concave, so $\ph$ is
+$C^1$, concave and nondecreasing. On the first branch
+$\alpha/\lambda+\lambda s/2\ge\sqrt{2\alpha s}$ by the arithmetic-geometric
+mean inequality.
+
+(b) On $|y|\le\sqrt{2\alpha s}$, $\psi_s$ is concave with unconstrained
+maximiser $y=\lambda s$. If $\lambda^2s\le2\alpha$ this point lies in the
+interval and the maximum is $\alpha/\lambda+\lambda s/2=\ph(s)$; otherwise the
+maximum over the interval is at the right endpoint and equals
+$\sqrt{2\alpha s}=\ph(s)$. In both cases the maximiser is $y^*$. For
+$y>\sqrt{2\alpha s}$, $\psi_s(y)=y$, and for $y<-\sqrt{2\alpha s}$,
+$\psi_s(y)=y<0$.
+
+(c) $\ph(s)-s$ is concave, positive as $s\downarrow0$ and tends to $-\infty$,
+so it has a unique zero $s_0$, with the stated signs on either side. If
+$\lambda\ge1$, $\sqrt{2\alpha s}=s$ gives $s_0=2\alpha$, which lies in the
+second branch because $\lambda^2\cdot2\alpha\ge2\alpha$. If $\lambda<1$,
+$\alpha/\lambda+\lambda s/2=s$ gives $s_0=\alpha/c(\lambda)$, which lies in
+the first branch because $\lambda^2s_0<2\alpha\iff\lambda<2-\lambda$.
+Finally $s_0=\ph(s_0)\ge\sqrt{2\alpha s_0}$ gives $s_0\ge2\alpha$.
+
+(d) For fixed $s$, $\beta\mapsto\ph_\beta(s)$ is continuous, and its
+derivative is $s/2-\alpha/\beta^2\in[-\alpha/\beta^2,0]$ where
+$\beta^2s<2\alpha$ and $0$ where $\beta^2s>2\alpha$. Integrating from $\beta'$
+to $\beta$ gives the claim.
+
+(e) $\beta\ph_\beta(s)$ equals $\alpha+\beta^2s/2$ for $\beta^2s<2\alpha$ and
+$\beta\sqrt{2\alpha s}$ for $\beta^2s\ge2\alpha$. The two expressions and
+their derivatives $\beta s$ and $\sqrt{2\alpha s}$ agree at
+$\beta=\sqrt{2\alpha/s}$, and the derivative
+$\min\{\beta s,\sqrt{2\alpha s}\}$ is nondecreasing.
+\end{proof}
+
+\subsection{The union-bound threshold in closed form}
+
+\begin{lemma}\label{lem:threshold}
+\begin{itemize}
+\item[\rm(i)] The map $\alpha\mapsto J(s_0(\alpha,\lambda))-\alpha$ is
+continuous and strictly decreasing, with unique zero $\alpha_a(\lambda)$.
+The union-bound threshold of \cite[Eq.~(10)]{LM} is
+$\alb(\lambda)=\min\{\alpha_a(\lambda),\alpha_b\}$.
+\item[\rm(ii)] $\alpha_a(\lambda)=1/(2e)$ for $\lambda\ge1$, and
+\eqref{eq:lambert} holds for $\lambda<1$. In both cases
+$s_0(\alpha_a(\lambda),\lambda)<1$.
+\item[\rm(iii)] $\alpha_a$ is nondecreasing and continuous on $(0,\infty]$,
+$\alpha_a<\alpha_b$ on $(0,\lambda_x)$, $\alpha_a\ge\alpha_b$ on
+$[\lambda_x,\infty]$, and $0.700<\lambda_x<0.701$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(i) $s_0$ is continuous and strictly increasing in $\alpha$ and $J$ is
+continuous and nonincreasing, with $J(s_0)\to\infty$ as $\alpha\downarrow0$;
+this gives the first claim, and $J(s_0(\alpha,\lambda))>\alpha$ if and only if
+$\alpha<\alpha_a(\lambda)$.
+
+In \cite{LM}, $\alb=\sup\{\alpha:A(\alpha,\lambda)>\alpha\}$ with
+\[
+A(\alpha,\lambda)=\inf_{s>0}\Bigl[\,I(s)+\inf_{\phi>s}I_{\alpha,s,\lambda}(\phi)\Bigr],
+\]
+where (with $s=r^2$ in their notation) $I_{\alpha,s,\lambda}(\phi)$ equals
+$+\infty$ for $\phi<\ph(s)$, $0$ at $\phi=\ph(s)$, and
+$\phi^2/(2s)-\alpha$ for $\phi>\ph(s)$. If $s<s_0$ then $\ph(s)>s$ and the
+inner infimum is $0$, attained at $\phi=\ph(s)$. If $s\ge s_0$ then
+$\ph(s)\le s$, every admissible $\phi$ exceeds $\ph(s)$, and the inner
+infimum is $s/2-\alpha$, approached as $\phi\downarrow s$. Since
+$\inf_{s<s_0}I(s)=J(s_0)$,
+\begin{equation}\label{eq:A}
+A(\alpha,\lambda)-\alpha
+=\min\Bigl\{\,J(s_0)-\alpha,\ \inf_{s\ge s_0}\bigl[I(s)+\tfrac s2\bigr]-2\alpha\Bigr\}.
+\end{equation}
+The function $g(s)=I(s)+s/2=s-\tfrac12-\tfrac12\log s$ is convex with minimum
+$g(1/2)=(\log 2)/2$. If $s_0\le1/2$, the second term of \eqref{eq:A} is
+$(\log 2)/2-2\alpha$, which is positive if and only if $\alpha<\alpha_b$. If
+$s_0>1/2$, the second term is $I(s_0)+s_0/2-2\alpha\ge I(s_0)-\alpha\ge
+J(s_0)-\alpha$, by $s_0\ge2\alpha$ (Lemma~\ref{lem:phi}(c)); so in this case
+$A>\alpha$ if and only if $J(s_0)>\alpha$, and then
+$\alpha<J(s_0)\le I(1/2)=(\log 2-\tfrac12)/2<\alpha_b$. In both cases
+$A(\alpha,\lambda)>\alpha$ if and only if $J(s_0)>\alpha$ and
+$\alpha<\alpha_b$, that is, $\alpha<\min\{\alpha_a,\alpha_b\}$.
+
+(ii) For $\lambda\ge1$, $J(2\alpha)>\alpha$ if and only if $2\alpha<1$ and
+$2\alpha-1-\log(2\alpha)>2\alpha$, that is, $\alpha<1/(2e)$; then
+$s_0=1/e<1$. For $\lambda<1$ put $x=\alpha/c=s_0$. On $(0,1)$ the function
+$I(x)-cx$ decreases strictly from $+\infty$ to $-c<0$, so it has a unique
+zero $x^*\in(0,1)$ and $\alpha_a=cx^*$. The equation $I(x)=cx$ reads
+$\log x=ax-1$ with $a=1-2c=(1-\lambda)^2\in(0,1)$, that is,
+$(-ax)e^{-ax}=-a/e$, so $-ax\in\{W_0(-a/e),W_{-1}(-a/e)\}$. Since
+$u\mapsto ue^u$ is increasing on $(-1,0)$ and $-ae^{-a}<-a/e$, we have
+$W_0(-a/e)>-a$, so the $W_0$ root is below $1$, while the $W_{-1}$ root is
+above $1/a>1$. Hence $x^*=-W_0(-a/e)/a$.
+
+(iii) By Lemma~\ref{lem:phi}(d), $\ph_{\alpha,\lambda}(s)$ is nonincreasing
+in $\lambda$ for fixed $s$. So $s_0$ is nonincreasing in $\lambda$, the set
+$\{\alpha:J(s_0)>\alpha\}$ grows with $\lambda$, and $\alpha_a$ is
+nondecreasing. It is continuous by (ii): $W_0$ is continuous on $(-1/e,0)$,
+and $-cW_0(-a/e)/a\to1/(2e)$ as $\lambda\uparrow1$, because $W_0(z)\sim z$ as
+$z\to0$ and $c\to1/2$. By definition of $\lambda_x$, $\alpha_a<\alpha_b$
+below $\lambda_x$, and monotonicity with continuity gives
+$\alpha_a\ge\alpha_b$ from $\lambda_x$ on. Interval arithmetic gives
+$\alpha_a(0.700)<\alpha_b<\alpha_a(0.701)$ (the differences are
+$-6.7\times10^{-5}$ and $+6.0\times10^{-6}$), and by continuity
+$0.700<\lambda_x<0.701$.
+\end{proof}
+
+\section{The noise term}\label{sec:noise}
+
+This section shows that, with high probability,
+$F^\mu_\beta/N=\max\{\ph_\beta(s_\mu),K_\mu\}+o(1)$ simultaneously for all
+patterns. The failure probabilities for the bulk are doubly exponentially
+small, which is what allows a union over the $e^{\alpha N}$ patterns. The
+two lemmas are stated for pattern $1$. Let $X_\nu=\xi^1\cdot\xi^\nu/N$ for
+$\nu\ge2$; given $\xi^1$ these are independent $N(0,s_1/N)$ variables (F1).
+Let $K=K_1=\max_{\nu\ge2}X_\nu$.
+
+\begin{lemma}[Upper tail of the noise]\label{lem:rem}
+Let $\lambda<\infty$, $Y_0=(\alpha+2)/\lambda$ and $Y_1=S+1$. There is a
+constant $C$, depending only on $\alpha,\lambda,\sigma,S$, such that for all
+$\eps,\delta\in(0,1)$ and $N$ large there is an event $G$ with
+$\PP(G^c\mid\xi^1)\le\exp(-e^{\eps N/2})$, on which the following holds:
+if $s_1\in[\sigma,S]$ and $K\le Y_1$, then
+\[
+\frac{F^1_\lambda}{N}\;\le\;\max\{\ph(s_1),K\}+\eta,
+\qquad \eta=\frac{\eps}{\lambda}+C\delta .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $s=s_1$. Let $y_k=-Y_0+k\delta$, $k=0,\dots,k_{\max}+1$, with $k_{\max}$
+the least integer such that $y_{k_{\max}+1}\ge Y_1$, and let $n_k$ be the
+number of $\nu$ with $X_\nu\in[y_k,y_{k+1})$. Let $d_k$ be the distance from
+$0$ to this cell and $m_k=\alpha-d_k^2/(2s)$. By (F3),
+$\E[n_k\mid\xi^1]\le e^{\alpha N}e^{-Nd_k^2/(2s)}=e^{Nm_k}$. Let
+$L_k=\lceil e^{N(m_k^++\eps)}\rceil$. The binomial bound
+$\PP(n\ge L)\le(e\,\E n/L)^L$ gives, once $\eps N\ge1$,
+\[
+\PP(n_k\ge L_k\mid\xi^1)\le\bigl(e^{1-\eps N}\bigr)^{L_k}
+\le\exp\bigl(-(\eps N-1)e^{\eps N}\bigr).
+\]
+Let $G=\{n_k<L_k\text{ for all }k\}$, so that $n_k\le e^{N(m_k^++\eps)}$ on
+$G$. There are at most $(Y_0+Y_1)/\delta+2$ cells, so
+$\PP(G^c\mid\xi^1)\le\exp(-e^{\eps N/2})$ for $N$ large.
+
+Split $\sum_{\nu\ge2}e^{\lambda NX_\nu}$ into the terms with $X_\nu<-Y_0$,
+whose total is at most $e^{\alpha N}e^{-\lambda NY_0}=e^{-2N}$, the terms with
+$X_\nu>Y_1$, which are absent when $K\le Y_1$, and the rest. On
+$G\cap\{K\le Y_1\}$ the rest is at most
+\[
+M_0=(k_{\max}+1)\max_{k:\,y_k\le K}\exp\bigl(N(m_k^++\eps)+\lambda Ny_{k+1}\bigr),
+\]
+with $M_0=0$ if no cell has $y_k\le K$. Hence the whole sum is at most
+$2\max\{e^{-2N},M_0\}$ and
+\begin{equation}\label{eq:Fbound}
+\frac{F^1_\lambda}{N}\le\frac{\log 2}{\lambda N}
++\max\Bigl\{-\frac2\lambda,\ \frac{\log M_0}{\lambda N}\Bigr\}.
+\end{equation}
+Let $C_0$ bound $|\psi_s'|$ on $[-Y_0,Y_1+1]$ uniformly in $s\in[\sigma,S]$
+(for instance $C_0=(Y_0+Y_1+1)/(\lambda\sigma)+1$). For each cell with
+$y_k\le K$ there is $y\le K$ with
+\[
+\frac{m_k^++\eps}{\lambda}+y_{k+1}\le\psi_s(y)+\frac\eps\lambda+(C_0+1)\delta .
+\]
+Indeed, if $y_k\ge0$ the left side is $\psi_s(y_k)+\eps/\lambda+\delta$ and we
+take $y=y_k$; if $y_{k+1}\le0$ it is $\psi_s(y_{k+1})+\eps/\lambda$ and we
+take $y=\min\{y_{k+1},K\}$; if the cell contains $0$ it is at most
+$\psi_s(0)+\eps/\lambda+\delta$ and we take $y=\min\{0,K\}$. By
+Lemma~\ref{lem:phi}(b),
+\[
+\frac{\log M_0}{\lambda N}\le\max\{\ph(s),K\}+\frac\eps\lambda+(C_0+1)\delta
++\frac{\log(k_{\max}+1)}{\lambda N}.
+\]
+Since $\ph(s)>0>-2/\lambda$, the term $-2/\lambda$ in \eqref{eq:Fbound} never
+exceeds $\max\{\ph(s),K\}$, whatever the sign of $K$. The two terms of order
+$1/N$ are at most $\delta$ for $N$ large, which gives the claim with
+$C=C_0+2$.
+\end{proof}
+
+\begin{lemma}[Lower tail of the noise]\label{lem:remlow}
+Let $\lambda\in(0,\infty]$ and $\eta>0$. There is $c_0>0$, depending only on
+$\alpha,\lambda,\sigma,S,\eta$, such that for $N$ large, on
+$\{s_1\in[\sigma,S]\}$,
+\[
+\PP\Bigl(\frac{F^1_\lambda}{N}<\ph(s_1)-\eta\ \Big|\ \xi^1\Bigr)
+\le\exp\bigl(-e^{c_0N}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $s=s_1\in[\sigma,S]$ and let
+$y^*=\min\{\lambda s,\sqrt{2\alpha s}\}$, with $y^*=\sqrt{2\alpha s}$ if
+$\lambda=\infty$. Let
+$\zeta=\tfrac12\min\{\eta,\lambda\sigma,\sqrt{2\alpha\sigma}\}$ (without the
+term $\lambda\sigma$ if $\lambda=\infty$) and $y=y^*-\zeta$, so that
+$y\ge y^*/2>0$. Since $0<y\le\sqrt{2\alpha s}-\zeta$ and
+$\zeta\le\tfrac12\sqrt{2\alpha s}$,
+\[
+\frac{y^2}{2s}\le\alpha-\zeta\sqrt{\frac{2\alpha}{s}}+\frac{\zeta^2}{2s}
+\le\alpha-\frac34\,\zeta\sqrt{\frac{2\alpha}{s}}\le\alpha-c_1,
+\qquad c_1=\frac34\,\zeta\sqrt{\frac{2\alpha}{S}} .
+\]
+Let $n$ be the number of $\nu\ge2$ with $X_\nu\ge y$. Given $\xi^1$ it is
+binomial with parameters $P-1$ and $p=\Phib(x)$, $x=y\sqrt{N/s}$. For $N$
+large $1\le x\le\sqrt{2\alpha N}$, so by (F3)
+$p\ge e^{-x^2/2}/(2x\sqrt{2\pi})\ge e^{-Ny^2/(2s)}/(2\sqrt{4\pi\alpha N})$,
+and $P-1\ge e^{\alpha N}/2$. Hence
+\begin{equation}\label{eq:mlow}
+m:=(P-1)p\ \ge\ \frac{e^{N(\alpha-y^2/(2s))}}{4\sqrt{4\pi\alpha N}}
+\ \ge\ 8\,e^{c_1N/2}
+\end{equation}
+for $N$ large, and by a Chernoff bound
+$\PP(n\le m/2\mid\xi^1)\le e^{-m/8}\le\exp(-e^{c_1N/2})$. Let $c_0=c_1/2$.
+
+Suppose $n>m/2$. If $\lambda=\infty$, then $n\ge1$ and
+$F^1_\infty/N=K\ge y\ge\sqrt{2\alpha s}-\eta=\ph(s)-\eta$. If
+$\lambda<\infty$, then
+$\sum_{\nu\ge2}e^{\lambda NX_\nu}\ge(m/2)e^{\lambda Ny}$, and by
+\eqref{eq:mlow}
+\[
+\frac{F^1_\lambda}{N}\ \ge\ y+\frac{\log(m/2)}{\lambda N}
+\ \ge\ y+\frac1\lambda\Bigl(\alpha-\frac{y^2}{2s}\Bigr)
+-\frac{\log\bigl(8\sqrt{4\pi\alpha N}\bigr)}{\lambda N}
+=\psi_s(y)-o(1),
+\]
+where the positive part in $\psi_s$ is inactive because
+$\alpha-y^2/(2s)\ge c_1>0$. On $[y,y^*]\subset[0,\lambda s]$ we have
+$0\le\psi_s'(u)=1-u/(\lambda s)\le1$, so
+$\psi_s(y)\ge\psi_s(y^*)-\zeta=\ph(s)-\zeta$ by Lemma~\ref{lem:phi}(b). As
+$\zeta\le\eta/2$, this gives $F^1_\lambda/N\ge\ph(s)-\eta$ for $N$ large.
+\end{proof}
+
+\begin{lemma}[Uniform control]\label{lem:uniform}
+Let $\Lambda\subset(0,\infty]$ be finite and $\eta>0$. Let
+$\Omega_N(\Lambda,\eta)$ be the event that for every $\mu\in\{1,\dots,P\}$
+\begin{itemize}
+\item[\rm(N1)] $s_\mu\in[\sigma,S]$, and
+\item[\rm(N2)] for every $\beta\in\Lambda$,\quad
+$\max\{\ph_\beta(s_\mu),K_\mu\}-\eta\ \le\ \dfrac{F^\mu_\beta}{N}\ \le\
+\max\{\ph_\beta(s_\mu),K_\mu\}+\eta$.
+\end{itemize}
+Then $\PP(\Omega_N(\Lambda,\eta))\to1$. On this event
+$\max_\mu\norm{\xi^\mu}\le\sqrt{SN}$ and $K_\mu\le S$ for every $\mu$.
+\end{lemma}
+
+\begin{proof}
+(N1) fails with probability at most $P\cdot2e^{-N(2\alpha+1)}\to0$. When (N1)
+holds, $\xi^\mu\cdot\xi^\nu\le\norm{\xi^\mu}\norm{\xi^\nu}\le SN$, so
+$K_\mu\le S<Y_1$. Let $\beta\in\Lambda$ be finite, and choose
+$\eps,\delta\in(0,1)$ with $\eps/\beta+C\delta\le\eta$, where $C$ is the
+constant of Lemma~\ref{lem:rem} for $\lambda=\beta$. By exchangeability,
+Lemma~\ref{lem:rem} gives the upper bound in (N2) for a given $\mu$ outside
+an event of probability $\exp(-e^{\eps N/2})$. For the lower bound,
+$F^\mu_\beta\ge NK_\mu$ because the sum in \eqref{eq:F} is at least its
+largest term, and $F^\mu_\beta/N\ge\ph_\beta(s_\mu)-\eta$ outside an event
+of probability $\exp(-e^{c_0N})$ by Lemma~\ref{lem:remlow}. For
+$\beta=\infty$, $F^\mu_\infty/N=K_\mu$, the upper bound is trivial, and
+Lemma~\ref{lem:remlow} gives $K_\mu\ge\ph_\infty(s_\mu)-\eta$. A union bound
+over at most $e^{\alpha N}$ patterns and over $\beta\in\Lambda$ completes
+the proof.
+\end{proof}
+
+\section{Below the threshold}\label{sec:lower}
+
+\begin{proposition}\label{prop:lower}
+Let $\lambda\in(0,\infty]$. If $\alpha<\min\{\alpha_a(\lambda),\alpha_b\}$,
+there are $\gamma>0$ and $\kappa>0$ such that
+$\PP\bigl(F^1_\lambda\ge N(s_1-\gamma)\bigr)\le e^{-N(\alpha+\kappa)}$ for
+$N$ large. Consequently, with probability tending to $1$,
+$\norm{\xi^\mu}^2>F^\mu_\lambda+\gamma N$ for every $\mu$; in particular
+$\PP(R_N)\to1$.
+\end{proposition}
+
+\begin{proof}
+The second statement follows from the first by the union bound and
+exchangeability. We keep the notation $X_\nu$, $K$ of
+Section~\ref{sec:noise}. Constants are chosen in this order: first
+$\eps,\delta,\gamma>0$ small, then a mesh $h>0$. For $\lambda<\infty$ let
+$\eta$ and $G$ be as in Lemma~\ref{lem:rem}; for $\lambda=\infty$ we have
+$F^1_\infty/N=K$ and we set $\eta=0$ and $G$ the whole space. Let
+$\bar\eta=\eta+\gamma$, and take $\eps,\delta,\gamma$ so small that
+$\bar\eta<\sigma/2$. On $G\cap\{s_1\in[\sigma,S]\}$, the event
+$F^1_\lambda\ge N(s_1-\gamma)$ implies $\ph(s_1)\ge s_1-\bar\eta$ or
+$K\ge s_1-\bar\eta$: this follows from the lemma if $K\le Y_1$, and if
+$K>Y_1=S+1$ then $K>s_1$. Therefore
+\begin{equation}\label{eq:four}
+\PP\bigl(F^1_\lambda\ge N(s_1-\gamma)\bigr)\le2e^{-N(2\alpha+1)}+e^{-e^{\eps N/2}}
++\PP\bigl(\ph(s_1)\ge s_1-\bar\eta\bigr)
++\PP\bigl(s_1\in[\sigma,S],\ K\ge s_1-\bar\eta\bigr).
+\end{equation}
+
+\emph{Short-pattern term.} Since $\ph(s)-s$ is concave and positive near $0$,
+$\{\ph(s)\ge s-\bar\eta\}=\{s\le s_0^{\bar\eta}\}$ for some
+$s_0^{\bar\eta}\ge s_0$ with $s_0^{\bar\eta}\to s_0$ as $\bar\eta\to0$. As
+$\alpha<\alpha_a$ we have $J(s_0)>\alpha$, so $s_0<1$, and by continuity of
+$J$ we may take $\bar\eta$ so small that $s_0^{\bar\eta}<1$ and
+$I(s_0^{\bar\eta})>\alpha+2\kappa$ for some $\kappa>0$. By (F4),
+$\PP(s_1\le s_0^{\bar\eta})\le e^{-N(\alpha+2\kappa)}$.
+
+\emph{Single-overlap term.} For $s\in[\sigma,S]$ we have
+$s-\bar\eta>\sigma/2>0$, so by (F1) and (F3)
+\[
+\PP(K\ge s-\bar\eta\mid s_1=s)\le e^{\alpha N}\,\Phib\bigl((s-\bar\eta)\sqrt{N/s}\bigr)
+\le\exp\Bigl(N\bigl[\alpha-\tfrac{(s-\bar\eta)^2}{2s}\bigr]\Bigr).
+\]
+Cover $[\sigma,S]$ by at most $S/h+1$ intervals of length $h$. By (F4) each
+interval $U$ has $\PP(s_1\in U)\le e^{-N\inf_UI}$. So the last term of
+\eqref{eq:four} is at most
+\[
+\Bigl(\frac Sh+1\Bigr)\exp\Bigl(N\Bigl[\alpha
+-\inf_{s\in[\sigma,S]}\Bigl(I(s)+\frac{(s-\bar\eta)^2}{2s}\Bigr)+\omega(h)\Bigr]\Bigr),
+\]
+where $\omega(h)\to0$ as $h\to0$ by uniform continuity on $[\sigma,S]$. As
+$\bar\eta\to0$ the infimum tends to
+$\inf_{[\sigma,S]}[I(s)+s/2]\ge(\log 2)/2$. Since
+$\alpha<\alpha_b$ means $\alpha-(\log 2)/2<-\alpha$, for $\bar\eta$ and $h$
+small this term is at most $e^{-N(\alpha+2\kappa')}$ for some $\kappa'>0$.
+
+All four terms of \eqref{eq:four} are at most
+$e^{-N(\alpha+\min\{\kappa,\kappa'\})}$ for $N$ large.
+\end{proof}
+
+\begin{remark}\label{rem:first}
+At $\lambda=\infty$ the statement $\PP(R_N)\to1$ is a two-line first-moment
+computation. Let $Z_N$ be the number of ordered pairs $(\mu,\nu)$,
+$\mu\neq\nu$, with $\xi^\mu\cdot\xi^\nu\ge\norm{\xi^\mu}^2$. By (F1) and (F3),
+\[
+\E Z_N=P(P-1)\,\E\,\Phib(\norm{\xi^1})\le P^2\,\E\,e^{-\norm{\xi^1}^2/2}
+=P^2\,2^{-N/2},
+\]
+and $R_N=\{Z_N=0\}$, so $\PP(R_N^c)\le e^{N(2\alpha-(\log 2)/2)}\to0$ for
+$\alpha<(\log 2)/4$.
+\end{remark}
+
+\section{Above the threshold: two witnesses}\label{sec:upper}
+
+Above the threshold we exhibit, with high probability, a pattern that fails
+by a margin. There are two constructions, one for each mechanism of the
+introduction. Both are also the starting point for the dynamical statement.
+
+\subsection{One competitor beats a pattern}
+
+For $r>0$ let
+\[
+h(r)=\sup_{\varrho\in(-1,1)}\Bigl[\tfrac12\log(1-\varrho^2)-\frac{r}{1+\varrho}\Bigr].
+\]
+As a supremum of affine nonincreasing functions of $r$ that is finite for
+$r>0$, $h$ is convex, hence continuous, nonincreasing, and $h\le0$.
+
+\begin{proposition}[Competitor witness]\label{prop:comp}
+Let $\alpha>0$ and $r_0>0$ satisfy
+\[
+\text{\rm(C1) } I(r_0)<\alpha,\qquad
+\text{\rm(C2) } I(r_0)+\frac{r_0}{2}<2\alpha,\qquad
+\text{\rm(C3) } r_0+h(r_0)<\alpha .
+\]
+Then there are $\delta_0\in(0,r_0)$ and $\gamma_0>0$ such that for every
+$\delta\in(0,\delta_0]$ and $\gamma\in[0,\gamma_0]$, with probability tending
+to $1$ there are $\mu\neq\nu$ with
+\[
+s_\mu\in[r_0-\delta,\,r_0+\delta]
+\qquad\text{and}\qquad
+\xi^\mu\cdot\xi^\nu\ \ge\ N(s_\mu+\gamma).
+\]
+\end{proposition}
+
+Condition (C2) says that the expected number of such pairs grows. Conditions
+(C1) and (C3) control the two kinds of correlated pairs: one pattern beaten
+by two competitors, and two patterns beaten by the same competitor.
+
+\begin{proof}
+Let $\theta>0$ be so small that $8\theta$ is less than each of
+$\alpha-I(r_0)$, $2\alpha-I(r_0)-r_0/2$ and $\alpha-r_0-h(r_0)$. Let
+$W=[r_0-\delta,r_0+\delta]$ and $\tau(s)=(s+\gamma)/\sqrt s$. For $s\in W$,
+\[
+\tau_-:=\sqrt{r_0-\delta}\ \le\ \tau(s)\ \le\
+\sqrt{r_0+\delta}+\frac{\gamma}{\sqrt{r_0-\delta}}=:\tau_+ .
+\]
+Choose $\delta_0\le\theta$ and $\gamma_0$ so small that
+$\tau_+^2\le r_0+\theta$ and $h(r_0-\delta)\le h(r_0)+\theta$ whenever
+$\delta\le\delta_0$ and $\gamma\le\gamma_0$; this is possible because $h$ is
+continuous. Fix such $\delta,\gamma$.
+
+Let $A=\{1,\dots,\lfloor P/2\rfloor\}$ and $B=\{1,\dots,P\}\setminus A$; both
+have at least $e^{N(\alpha-\theta)}$ elements for $N$ large. For $\mu\in A$
+and $\nu\in B$ let
+\[
+E_{\mu\nu}=\bigl\{s_\mu\in W,\ \xi^\mu\cdot\xi^\nu\ge N(s_\mu+\gamma)\bigr\}
+=\bigl\{s_\mu\in W,\ \xi^\nu\cdot u^\mu\ge\sqrt N\,\tau(s_\mu)\bigr\},
+\]
+and let $Z=\sum_{\mu\in A,\nu\in B}1_{E_{\mu\nu}}$. Given the patterns of
+$A$, the variable $\xi^\nu\cdot u^\mu$ is standard Gaussian for each
+$\nu\in B$. Let $q=\PP(s_1\in W)$. By (F4), $q\ge e^{-N(I(r_0)+\theta)}$ for
+$N$ large, since $r_0$ is an interior point of $W$. By (F3),
+$\Phib(\sqrt N\tau_+)\ge e^{-N(\tau_+^2/2+\theta)}$ for $N$ large. Hence
+\begin{equation}\label{eq:EZ}
+\E Z\ \ge\ |A|\,|B|\,q\,\Phib(\sqrt N\tau_+)
+\ \ge\ \exp\Bigl(N\Bigl[2\alpha-I(r_0)-\frac{r_0}{2}-5\theta\Bigr]\Bigr)\to\infty .
+\end{equation}
+
+We bound $\E Z^2=\sum\PP(E_{\mu\nu}\cap E_{\mu'\nu'})$, the sum being over
+$\mu,\mu'\in A$ and $\nu,\nu'\in B$. The terms with
+$(\mu,\nu)=(\mu',\nu')$ add up to $\E Z$. If $\mu\ne\mu'$ and $\nu\ne\nu'$,
+the two events depend on disjoint sets of patterns and are independent, so
+these terms add up to at most $(\E Z)^2$. Two kinds of terms remain.
+
+\emph{Same pattern, two competitors} ($\mu=\mu'$, $\nu\neq\nu'$). Given
+$\xi^\mu$, the variables $\xi^\nu\cdot u^\mu$ and $\xi^{\nu'}\cdot u^\mu$ are
+independent standard Gaussians, so by (F3)
+$\PP(E_{\mu\nu}\cap E_{\mu\nu'})\le q\,\Phib(\sqrt N\tau_-)^2\le q\,e^{-N\tau_-^2}$.
+There are at most $|A||B|^2$ such terms; call their sum $\Sigma_1$. By
+\eqref{eq:EZ},
+\[
+\frac{\Sigma_1}{(\E Z)^2}\le\frac{e^{-N\tau_-^2}}{|A|\,q\,\Phib(\sqrt N\tau_+)^2}
+\le\exp\Bigl(N\bigl[I(r_0)-\alpha+\tau_+^2-\tau_-^2+4\theta\bigr]\Bigr)
+\le\exp\Bigl(N\bigl[I(r_0)-\alpha+6\theta\bigr]\Bigr),
+\]
+because $\tau_+^2-\tau_-^2\le\theta+\delta\le2\theta$. This tends to $0$ by
+the choice of $\theta$.
+
+\emph{Two patterns, same competitor} ($\mu\neq\mu'$, $\nu=\nu'$). Given
+$\xi^\mu$ and $\xi^{\mu'}$, the pair
+$(\xi^\nu\cdot u^\mu,\xi^\nu\cdot u^{\mu'})$ is a standard Gaussian pair with
+correlation $\varrho=u^\mu\cdot u^{\mu'}$. For such a pair $(V,V')$ and
+thresholds $t,t'\ge b:=\sqrt N\tau_-$,
+\[
+\PP(V\ge t,\ V'\ge t')\le\PP(V+V'\ge2b)=\Phib\Bigl(b\sqrt{\tfrac{2}{1+\varrho}}\Bigr)
+\le\exp\Bigl(-\frac{N\tau_-^2}{1+\varrho}\Bigr).
+\]
+By (F2), $\varrho$ is independent of the norms, so
+\begin{align*}
+\PP(E_{\mu\nu}\cap E_{\mu'\nu})
+&\le q^2\,c_N\!\int_{-1}^1(1-\varrho^2)^{\frac{N-3}{2}}
+e^{-\frac{N\tau_-^2}{1+\varrho}}\,d\varrho
+\ \le\ q^2\cdot2\sqrt N\,e^{(N-3)\,h(\tau_-^2)} ,
+\end{align*}
+where we used that the integrand is at most
+$\exp\bigl((N-3)\bigl[\tfrac12\log(1-\varrho^2)-\tfrac{\tau_-^2}{1+\varrho}\bigr]\bigr)$.
+There are at most $|A|^2|B|$ such terms; call their sum $\Sigma_2$. Since
+$h(\tau_-^2)=h(r_0-\delta)\le h(r_0)+\theta$, for $N$ large
+\[
+\frac{\Sigma_2}{(\E Z)^2}\le\frac{2\sqrt N\,e^{(N-3)h(\tau_-^2)}}{|B|\,\Phib(\sqrt N\tau_+)^2}
+\le\exp\Bigl(N\bigl[h(r_0)+r_0-\alpha+6\theta\bigr]\Bigr)\to0 .
+\]
+
+Altogether $\E Z^2\le(\E Z)^2\,(1+o(1))$, and by the Cauchy--Schwarz
+inequality
+\[
+\PP(Z\ge1)\ \ge\ \frac{(\E Z)^2}{\E Z^2}\ \to\ 1 .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:r0}
+\begin{itemize}
+\item[\rm(a)] $r_0=1/2$ satisfies {\rm(C1)--(C3)} for every
+$\alpha>\alpha_b$.
+\item[\rm(b)] For every $\alpha>1/(2e)$ there is $\iota_0>0$ such that every
+$r_0\in[2\alpha,2\alpha+\iota_0]$ satisfies {\rm(C1)--(C3)}.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) $I(\tfrac12)=(\log 2)/2-\tfrac14<(\log 2)/4$ because $\log 2<1$, and
+$I(\tfrac12)+\tfrac14=(\log 2)/2=2\alpha_b$. For (C3), use
+$\tfrac12\log(1-\varrho^2)\le-\varrho^2/2$ and $1/(1+\varrho)\ge1-\varrho$ on
+$(-1,1)$:
+\[
+\tfrac12\log(1-\varrho^2)-\frac{1/2}{1+\varrho}
+\le-\tfrac12\bigl(\varrho^2-\varrho+1\bigr)\le-\tfrac38 ,
+\]
+so $h(\tfrac12)\le-\tfrac38$ and $\tfrac12+h(\tfrac12)\le\tfrac18<(\log 2)/4$.
+(Numerically $h(\tfrac12)=-0.4314\ldots$.)
+
+(b) At $r=2\alpha$, $I(2\alpha)-\alpha=-\tfrac12(1+\log 2\alpha)<0$ because
+$\alpha>1/(2e)$; this is (C1), and (C2) is the same inequality. For (C3),
+\[
+\tfrac12\log(1-\varrho^2)-\frac{2\alpha}{1+\varrho}+\alpha
+=\tfrac12\log(1-\varrho^2)-\alpha\,\frac{1-\varrho}{1+\varrho}
+\]
+is continuous and negative on $(-1,1)$ and tends to $-\infty$ at both ends,
+so its supremum $h(2\alpha)+\alpha$ is negative. The three strict
+inequalities extend to $r_0\in[2\alpha,2\alpha+\iota_0]$ by continuity of
+$I$ and $h$.
+\end{proof}
+
+The witness of failure in case (a) is a short pattern,
+$\norm{\xi^\mu}^2\approx N/2$, together with one competitor whose component
+along $u^\mu$ is at least $\norm{\xi^\mu}\approx\sqrt{N/2}$. This is the
+optimiser $s=1/2$ of the union bound, which is why the bound is tight.
+
+\subsection{A short pattern is swamped by typical noise}
+
+\begin{proposition}[Bulk witness]\label{prop:bulk}
+Let $\lambda\in(0,1)$ and $\alpha>\alpha_a(\lambda)$. There are $t\in(0,1)$,
+$\delta\in(0,t/2)$ and $\gamma>0$ such that, with probability tending to
+$1$, there is $\mu$ with
+\[
+s_\mu\in(t-\delta,t]\qquad\text{and}\qquad
+\ph(s_\mu)\ \ge\ \max\{s_\mu,K_\mu\}+\gamma .
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:threshold}(i), $J(s_0)<\alpha$ for $s_0=s_0(\alpha,\lambda)$.
+Hence there is $t\in(0,\min\{s_0,1\})$ with $I(t)<\alpha$: if $s_0<1$ take $t$
+slightly below $s_0$, and if $s_0\ge1$ take $t$ slightly below $1$. Fix
+$\delta\in(0,t/2)$ and let $W'=(t-\delta,t]$. For $s\le t$ we have
+$\lambda^2s\le\lambda^2t<\lambda^2s_0<2\alpha$ by Lemma~\ref{lem:phi}(c), so
+the first branch of \eqref{eq:phi} applies, and
+\begin{equation}\label{eq:gap}
+\ph(s)-s\ \ge\ \ph(t)-t\ =:\ 2\kappa\ >\ 0,
+\qquad
+\ph(s)-\sqrt{2\alpha s}=\frac{(\sqrt{2\alpha}-\lambda\sqrt s)^2}{2\lambda}
+\ \ge\ \frac{(\sqrt{2\alpha}-\lambda\sqrt t)^2}{2\lambda}=:2\kappa'>0 .
+\end{equation}
+The first inequality holds because the slope of the first branch is
+$\lambda/2<1$.
+
+Let $q=\PP(s_1\in W')$ and let $n_W$ be the number of $\mu$ with
+$s_\mu\in W'$. By (F4), $q\ge e^{-N(I(t)+\theta)}$ for every $\theta>0$ and
+$N$ large, so $Pq\to\infty$, and since $n_W$ is binomial,
+$\PP(n_W\le Pq/2)\le4/(Pq)\to0$ by Chebyshev's inequality. Let
+$\zeta=\kappa'$ and let $n_{\rm bad}$ be the number of $\mu$ with
+$s_\mu\in W'$ and $K_\mu>\sqrt{2\alpha s_\mu}+\zeta$. For $s\le t<1$, by (F1)
+and (F3),
+\[
+\PP\bigl(K_1>\sqrt{2\alpha s}+\zeta\ \big|\ s_1=s\bigr)
+\le e^{\alpha N}\exp\Bigl(-\frac{N(\sqrt{2\alpha s}+\zeta)^2}{2s}\Bigr)
+\le e^{-N\zeta\sqrt{2\alpha}} ,
+\]
+so $\E\,n_{\rm bad}\le Pq\,e^{-N\zeta\sqrt{2\alpha}}$ and
+$\PP(n_{\rm bad}\ge Pq/2)\le2e^{-N\zeta\sqrt{2\alpha}}\to0$ by Markov's
+inequality. With probability tending to $1$ we therefore have
+$n_W>n_{\rm bad}$, that is, there is $\mu$ with $s_\mu\in W'$ and
+$K_\mu\le\sqrt{2\alpha s_\mu}+\kappa'$. By \eqref{eq:gap} this $\mu$ has
+$\ph(s_\mu)\ge s_\mu+2\kappa$ and $\ph(s_\mu)\ge K_\mu+\kappa'$. Take
+$\gamma=\min\{\kappa,\kappa'\}$.
+\end{proof}
+
+\section{Proofs of Theorem~\ref{thm:main} and Proposition~\ref{prop:margins}}
+
+\begin{proof}[Proof of Proposition~\ref{prop:margins}]
+By Lemma~\ref{lem:threshold}(i), $\alb=\min\{\alpha_a,\alpha_b\}$, so the
+statement concerns loads below and above this minimum (that it equals
+$\alpha_c$ is part of Theorem~\ref{thm:main}, proved next with the same
+facts). Part (a) is Proposition~\ref{prop:lower}.
+
+(b) Let $\alpha>\min\{\alpha_a,\alpha_b\}$. If $\alpha>\alpha_b$, apply
+Proposition~\ref{prop:comp} with $r_0=1/2$ (Lemma~\ref{lem:r0}(a)) and
+$\gamma=\gamma_0$: with probability tending to $1$ there are $\mu\ne\nu$ with
+$\xi^\mu\cdot\xi^\nu\ge\norm{\xi^\mu}^2+\gamma N$, and
+$F^\mu_\lambda\ge\xi^\mu\cdot\xi^\nu$ for every $\lambda$, because the sum in
+\eqref{eq:F} is at least any one of its terms. Otherwise
+$\alpha_a(\lambda)<\alpha\le\alpha_b$, which forces $\lambda<1$ because
+$\alpha_a=1/(2e)>\alpha_b$ for $\lambda\ge1$. Let $\gamma$ and $\mu$ be as in
+Proposition~\ref{prop:bulk}. On $\Omega_N(\{\lambda\},\gamma/2)$, which has
+probability tending to $1$ by Lemma~\ref{lem:uniform},
+$F^\mu_\lambda/N\ge\ph(s_\mu)-\gamma/2\ge s_\mu+\gamma/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The identity $\alb=\min\{\alpha_a,\alpha_b\}$, the closed form of $\alpha_a$
+and the properties of $\lambda_x$ are Lemma~\ref{lem:threshold}.
+Proposition~\ref{prop:lower} gives $\PP(R_N)\to1$ for
+$\alpha<\min\{\alpha_a,\alpha_b\}$, and
+Proposition~\ref{prop:margins}(b) gives $\PP(R_N)\to0$ for
+$\alpha>\min\{\alpha_a,\alpha_b\}$.
+\end{proof}
+
+\section{The retrieval dynamics}\label{sec:dyn}
+
+\subsection{Deterministic facts}
+
+For $\beta\in(0,\infty)$ and $x\in\R^N$ let
+\[
+Z_x(\beta)=\sum_{\kappa=1}^Pe^{\beta\,x\cdot\xi^\kappa},\qquad
+G_\beta(x)=\frac1\beta\log Z_x(\beta),\qquad
+G^{(\mu)}_\beta(x)=\frac1\beta\log\sum_{\nu\ne\mu}e^{\beta\,x\cdot\xi^\nu} .
+\]
+Then $E(x)=\tfrac12\norm x^2-G_\lambda(x)$, $T=\nabla G_\lambda$,
+$G^{(\mu)}_\beta(\xi^\mu)=F^\mu_\beta$, and
+\begin{equation}\label{eq:Zsplit}
+Z_{\xi^\mu}(\beta)=e^{\beta\norm{\xi^\mu}^2}+e^{\beta F^\mu_\beta} .
+\end{equation}
+Let $M=\max_\kappa\norm{\xi^\kappa}$. The next lemma holds for arbitrary
+vectors $\xi^1,\dots,\xi^P$, $P\ge2$.
+
+\begin{lemma}\label{lem:det}
+Let $0<\lambda<\infty$.
+\begin{itemize}
+\item[\rm(a)] For every $\beta>0$ and every $\mu$, the functions $G_\beta$
+and $G^{(\mu)}_\beta$ are convex and $M$-Lipschitz.
+\item[\rm(b)] $E(T(x))\le E(x)-\tfrac12\norm{T(x)-x}^2$ for all $x$. For
+every $x_0$ the sequence $x_{k+1}=T(x_k)$ is bounded, and each of its limit
+points is a fixed point of $T$.
+\item[\rm(c)] For all $x$ and $\mu$,
+\begin{gather*}
+1-a_\mu(x)\le\exp\bigl(\lambda\bigl[G^{(\mu)}_\lambda(x)-x\cdot\xi^\mu\bigr]\bigr),\\
+\norm{T(x)-\xi^\mu}\le2M\bigl(1-a_\mu(x)\bigr),
+\qquad
+\norm{DT(x)}\le4\lambda M^2\bigl(1-a_\mu(x)\bigr),
+\end{gather*}
+where $DT$ is the Jacobian of $T$ and the last norm is the operator norm.
+\item[\rm(d)] The function $\beta\mapsto\log Z_x(\beta)$ is convex, and its
+derivative at $\beta=\lambda$ is $x\cdot T(x)$. Hence for
+$0<\lambda''<\lambda<\lambda'<\infty$,
+\[
+\frac{\log Z_x(\lambda)-\log Z_x(\lambda'')}{\lambda-\lambda''}
+\ \le\ x\cdot T(x)\ \le\
+\frac{\log Z_x(\lambda')-\log Z_x(\lambda)}{\lambda'-\lambda} .
+\]
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) The gradient of $G_\beta$ at $x$ is $\sum_\kappa p_\kappa\xi^\kappa$ with
+$p_\kappa\propto e^{\beta x\cdot\xi^\kappa}$, a convex combination of the
+patterns, so its norm is at most $M$. The Hessian is $\beta$ times the
+covariance matrix of $\xi^\kappa$ under $p$, which is positive semidefinite.
+The same holds for $G^{(\mu)}_\beta$.
+
+(b) By convexity, $G_\lambda(y)\ge G_\lambda(x)+T(x)\cdot(y-x)$. With
+$y=T(x)$,
+\[
+E(T(x))\le\tfrac12\norm{T(x)}^2-G_\lambda(x)-T(x)\cdot(T(x)-x)
+=E(x)-\tfrac12\norm{T(x)-x}^2 .
+\]
+Since $G_\lambda(x)\le M\norm x+(\log P)/\lambda$, $E$ is bounded below, so
+$\sum_k\norm{x_{k+1}-x_k}^2<\infty$ and $\norm{T(x_k)-x_k}\to0$. For $k\ge1$,
+$x_k$ is a convex combination of the patterns, so the sequence is bounded.
+If $x_{k_j}\to x^*$, continuity of $T$ gives $T(x^*)=x^*$.
+
+(c) First, the weight of the other patterns is
+\[
+1-a_\mu(x)=\frac{\sum_{\nu\ne\mu}e^{\lambda x\cdot\xi^\nu}}{Z_x(\lambda)}
+\le\frac{\sum_{\nu\ne\mu}e^{\lambda x\cdot\xi^\nu}}{e^{\lambda x\cdot\xi^\mu}} .
+\]
+Second, $T(x)-\xi^\mu=\sum_{\nu\ne\mu}a_\nu(x)(\xi^\nu-\xi^\mu)$ and
+$\norm{\xi^\nu-\xi^\mu}\le2M$. Third,
+$\partial a_\kappa/\partial x=\lambda a_\kappa(\xi^\kappa-T(x))$, so
+\[
+DT(x)=\lambda\sum_\kappa a_\kappa(x)\,(\xi^\kappa-T(x))(\xi^\kappa-T(x))^{\!\top},
+\]
+which is symmetric and positive semidefinite. For a unit vector $v$,
+$v^{\!\top}DT(x)v$ is $\lambda$ times the variance of $v\cdot\xi^\kappa$
+under the weights $a_\kappa$, and a variance is at most the second moment
+about any point:
+\[
+v^{\!\top}DT(x)\,v\le\lambda\sum_{\nu\ne\mu}a_\nu(x)\bigl(v\cdot(\xi^\nu-\xi^\mu)\bigr)^2
+\le4\lambda M^2\bigl(1-a_\mu(x)\bigr).
+\]
+
+(d) $\log Z_x(\beta)$ is the logarithm of a sum of exponentials of linear
+functions of $\beta$, hence convex, and its derivative is
+$\sum_\kappa(x\cdot\xi^\kappa)e^{\beta x\cdot\xi^\kappa}/Z_x(\beta)$, which
+equals $x\cdot T(x)$ at $\beta=\lambda$. The derivative of a convex function
+at a point lies between the slopes of the chords to its left and to its
+right.
+\end{proof}
+
+\begin{lemma}\label{lem:compare}
+Suppose $M\le\sqrt{SN}$ and $x\in B_\mu(\rho)$. Then for every $\kappa$ and
+every $\beta\in(0,\infty)$,
+\[
+\bigl|x\cdot\xi^\kappa-\xi^\mu\cdot\xi^\kappa\bigr|\le\rho\sqrt S\,N,
+\qquad
+\Bigl|\frac1N\log Z_x(\beta)-\frac1N\log Z_{\xi^\mu}(\beta)\Bigr|\le\beta\rho\sqrt S,
+\]
+and
+\[
+\beta\max\Bigl\{s_\mu,\frac{F^\mu_\beta}{N}\Bigr\}
+\ \le\ \frac1N\log Z_{\xi^\mu}(\beta)\ \le\
+\beta\max\Bigl\{s_\mu,\frac{F^\mu_\beta}{N}\Bigr\}+\frac{\log 2}{N} .
+\]
+\end{lemma}
+
+\begin{proof}
+The first bound is the Cauchy--Schwarz inequality. The second follows from
+Lemma~\ref{lem:det}(a), since $\log Z_x(\beta)=\beta G_\beta(x)$. The third is
+\eqref{eq:Zsplit}.
+\end{proof}
+
+\subsection{A static margin implies retrieval}
+
+\begin{proposition}\label{prop:retrieve}
+Let $\lambda\in(0,\infty]$, $\gamma>0$ and $0<\rho\le\gamma/(4\sqrt S)$.
+Suppose that $M\le\sqrt{SN}$ and that
+$\norm{\xi^\mu}^2\ge F^\mu_\lambda+\gamma N$.
+\begin{itemize}
+\item[\rm(a)] If $\lambda<\infty$, then for every $x\in B_\mu(\rho)$
+\[
+1-a_\mu(x)\le e^{-\lambda\gamma N/2},\qquad
+\norm{T(x)-\xi^\mu}\le2\sqrt{SN}\,e^{-\lambda\gamma N/2},\qquad
+\norm{DT(x)}\le4\lambda SN\,e^{-\lambda\gamma N/2}.
+\]
+If $\lambda=\infty$, then $T(x)=\xi^\mu$ for every $x\in B_\mu(\rho)$.
+\item[\rm(b)] Suppose in addition that $N$ is so large that
+$4\lambda SN\,e^{-\lambda\gamma N/2}<1$ and
+$2\sqrt S\,e^{-\lambda\gamma N/2}\le\rho$ (no condition if
+$\lambda=\infty$). Then $T$ maps $B_\mu(\rho)$ into itself and is a
+contraction on it, with the Lipschitz constant of {\rm(a)}. It has a unique
+fixed point $x^*_\mu$ in $B_\mu(\rho)$, with
+$\norm{x^*_\mu-\xi^\mu}\le2\sqrt{SN}\,e^{-\lambda\gamma N/2}$, and
+$T^k(x)\to x^*_\mu$ for every $x\in B_\mu(\rho)$.
+\item[\rm(c)] If $\nu\ne\mu$ also satisfies
+$\norm{\xi^\nu}^2\ge F^\nu_\lambda+\gamma N$, then
+$B_\mu(\rho)\cap B_\nu(\rho)=\emptyset$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(a) Let $x\in B_\mu(\rho)$ and $\lambda<\infty$. By Lemma~\ref{lem:det}(a),
+$G^{(\mu)}_\lambda(x)\le G^{(\mu)}_\lambda(\xi^\mu)+M\rho\sqrt N
+\le F^\mu_\lambda+\rho\sqrt S\,N$, and by Lemma~\ref{lem:compare},
+$x\cdot\xi^\mu\ge\norm{\xi^\mu}^2-\rho\sqrt S\,N$. Hence
+\[
+G^{(\mu)}_\lambda(x)-x\cdot\xi^\mu\le F^\mu_\lambda-\norm{\xi^\mu}^2+2\rho\sqrt S\,N
+\le-\gamma N+\frac{\gamma N}{2},
+\]
+and the three bounds follow from Lemma~\ref{lem:det}(c). If
+$\lambda=\infty$, then for every $\nu\ne\mu$, by Lemma~\ref{lem:compare} and
+$F^\mu_\infty\ge\xi^\mu\cdot\xi^\nu$,
+\[
+x\cdot\xi^\mu-x\cdot\xi^\nu\ \ge\ \norm{\xi^\mu}^2-\xi^\mu\cdot\xi^\nu-2\rho\sqrt S\,N
+\ \ge\ \gamma N-\frac{\gamma N}2>0,
+\]
+so $\mu^*(x)=\mu$.
+
+(b) By (a), $\norm{T(x)-\xi^\mu}\le\rho\sqrt N$ on $B_\mu(\rho)$. The ball is
+convex, so by the mean value inequality $T$ is Lipschitz on it with constant
+$\sup\norm{DT}<1$. The Banach fixed-point theorem gives $x^*_\mu$ and the
+convergence, and
+$\norm{x^*_\mu-\xi^\mu}=\norm{T(x^*_\mu)-\xi^\mu}$. For $\lambda=\infty$,
+$T$ is constant on the ball.
+
+(c) Since $F^\mu_\lambda\ge\xi^\mu\cdot\xi^\nu$ and
+$F^\nu_\lambda\ge\xi^\mu\cdot\xi^\nu$, adding the two margins gives
+$\norm{\xi^\mu-\xi^\nu}^2\ge2\gamma N$. Also
+$\gamma N\le\norm{\xi^\mu}^2-\xi^\mu\cdot\xi^\nu\le2SN$, so
+$2\rho\le\gamma/(2\sqrt S)\le\sqrt{\gamma/2}<\sqrt{2\gamma}$, and the two
+balls are disjoint.
+\end{proof}
+
+\subsection{Static failure implies leaving the neighbourhood}
+
+\begin{lemma}\label{lem:leave}
+Suppose $M\le\sqrt{SN}$, $c>0$ and $0<\rho\le\min\{\sqrt S,c/(4\sqrt S)\}$.
+If $x\in B_\mu(\rho)$ and $y\in\R^N$ satisfy
+$|x\cdot(y-\xi^\mu)|\ge cN$, then $\norm{y-\xi^\mu}\ge2\rho\sqrt N$. In
+particular $y\notin B_\mu(\rho)$.
+\end{lemma}
+
+\begin{proof}
+$\norm x\le\norm{\xi^\mu}+\rho\sqrt N\le2\sqrt{SN}$, so
+$cN\le\norm x\,\norm{y-\xi^\mu}\le2\sqrt{SN}\,\norm{y-\xi^\mu}$ and
+$\norm{y-\xi^\mu}\ge c\sqrt N/(2\sqrt S)\ge2\rho\sqrt N$.
+\end{proof}
+
+\begin{proposition}\label{prop:exit}
+Let $\lambda\in(0,\infty]$ and $\gamma>0$. There are a finite set
+$\Lambda\subset(0,\infty]$ containing $\lambda$, and numbers $\eta>0$,
+$\rho>0$ and $N_0$, all depending only on
+$\alpha,\lambda,\gamma,\sigma,S$, such that for $N\ge N_0$, on the event
+$\Omega_N(\Lambda,\eta)$ of Lemma~\ref{lem:uniform}, every pattern $\mu$ that
+satisfies one of the following conditions has
+$T(B_\mu(\rho))\cap B_\mu(\rho)=\emptyset$.
+\begin{itemize}
+\item[\rm(O)] $K_\mu\ge\max\{s_\mu,\ph(s_\mu)\}+\gamma$; for $\lambda=\infty$,
+$K_\mu\ge s_\mu+\gamma$ suffices.
+\item[\rm(B)] $\lambda<1$ and $\ph(s_\mu)\ge\max\{s_\mu,K_\mu\}+\gamma$.
+\item[\rm(F)] $1<\lambda<\infty$ and
+$\max\{\ph(s_\mu),K_\mu\}\ge s_\mu+\gamma$.
+\end{itemize}
+\end{proposition}
+
+In (O) the largest overlap dominates both the signal and the bulk, and the
+softmax weight sits on a competitor. In (B) and (F) the noise beats the
+signal; in (B) it is the bulk that does.
+
+\begin{proof}
+Fix $\mu$ and write $s=s_\mu$, $K=K_\mu$. On $\Omega_N(\Lambda,\eta)$ we have
+$M\le\sqrt{SN}$, $s\in[\sigma,S]$, and (N2) for every $\beta\in\Lambda$. For
+$x\in B_\mu(\rho)$ and finite $\beta$ let $\ell_x(\beta)=N^{-1}\log Z_x(\beta)$.
+By Lemma~\ref{lem:compare} and (N2), for every finite $\beta\in\Lambda$ and
+$x\in B_\mu(\rho)$,
+\begin{align}
+\ell_x(\beta)&\le\beta\max\{s,\ \ph_\beta(s)+\eta,\ K+\eta\}+\frac{\log 2}{N}+\beta\rho\sqrt S,
+\label{eq:U}\\
+\ell_x(\beta)&\ge\beta\max\{s,\ \ph_\beta(s)-\eta,\ K-\eta\}-\beta\rho\sqrt S,
+\label{eq:L}
+\end{align}
+and $|x\cdot\xi^\mu/N-s|\le\rho\sqrt S$. For $\beta_1<\beta_2$ put
+\[
+r(\beta_1,\beta_2)=\frac{(\beta_1+\beta_2)(\eta+\rho\sqrt S)+(\log 2)/N}{\beta_2-\beta_1} .
+\]
+In each case we find a constant $c>0$, depending only on
+$\alpha,\lambda,\gamma,\sigma,S$, such that
+$|x\cdot(T(x)-\xi^\mu)|\ge cN$ for all $x\in B_\mu(\rho)$, provided $\eta$
+and $\rho$ are small and $N$ is large. Lemma~\ref{lem:leave} with $y=T(x)$
+then gives the claim, once $\rho\le\min\{\sqrt S,c/(4\sqrt S)\}$.
+
+\emph{Case {\rm(O)}, $\lambda=\infty$.} Let $\nu$ attain $K$. Then
+$x\cdot T(x)=\max_\kappa x\cdot\xi^\kappa\ge x\cdot\xi^\nu\ge N(K-\rho\sqrt S)$
+and $x\cdot\xi^\mu\le N(s+\rho\sqrt S)$ by Lemma~\ref{lem:compare}, so
+$x\cdot(T(x)-\xi^\mu)\ge N(\gamma-2\rho\sqrt S)\ge\gamma N/2$ if
+$\rho\le\gamma/(4\sqrt S)$.
+
+\emph{Case {\rm(O)}, $\lambda<\infty$.} Let
+$\lambda''=\lambda-\min\{\lambda/2,\gamma\lambda^2/(8\alpha)\}$. By
+Lemma~\ref{lem:phi}(d) and $\lambda''\ge\lambda/2$,
+\[
+\ph_{\lambda''}(s)\le\ph(s)+\frac{\alpha(\lambda-\lambda'')}{\lambda\lambda''}
+\le\ph(s)+\frac{2\alpha(\lambda-\lambda'')}{\lambda^2}\le\ph(s)+\frac\gamma4\le K .
+\]
+Since also $s\le K$, \eqref{eq:U} at $\beta=\lambda''$ gives
+$\ell_x(\lambda'')\le\lambda''(K+\eta)+(\log 2)/N+\lambda''\rho\sqrt S$, and
+\eqref{eq:L} at $\beta=\lambda$ gives
+$\ell_x(\lambda)\ge\lambda(K-\eta)-\lambda\rho\sqrt S$. By
+Lemma~\ref{lem:det}(d),
+\[
+\frac{x\cdot T(x)}{N}\ \ge\ \frac{\ell_x(\lambda)-\ell_x(\lambda'')}{\lambda-\lambda''}
+\ \ge\ K-r(\lambda'',\lambda),
+\]
+while $x\cdot\xi^\mu/N\le s+\rho\sqrt S\le K-\gamma+\rho\sqrt S$. Hence
+$x\cdot(T(x)-\xi^\mu)/N\ge\gamma-\rho\sqrt S-r(\lambda'',\lambda)\ge\gamma/2$
+for $\eta,\rho$ small and $N$ large.
+
+\emph{Case {\rm(B)}.} Since $\ph(s)>s$, Lemma~\ref{lem:phi}(c) gives
+$s<s_0=2\alpha/(\lambda(2-\lambda))$. Let
+\[
+\lambda'=\lambda+\min\Bigl\{\frac{1-\lambda}{2},\
+\sqrt{\lambda(2-\lambda)}-\lambda,\ \frac{\gamma\lambda^2}{2\alpha}\Bigr\},
+\]
+which exceeds $\lambda$ because $\lambda<1$. Then
+$\lambda'^2s\le\lambda(2-\lambda)s_0=2\alpha$, so by
+Lemma~\ref{lem:phi}(e) $\lambda'\ph_{\lambda'}(s)=\alpha+\lambda'^2s/2$ and
+$\lambda\ph(s)=\alpha+\lambda^2s/2$. By Lemma~\ref{lem:phi}(d),
+$\ph_{\lambda'}(s)\ge\ph(s)-\alpha(\lambda'-\lambda)/\lambda^2
+\ge\ph(s)-\gamma/2\ge\max\{s,K\}$. So \eqref{eq:U} at $\beta=\lambda'$ and
+\eqref{eq:L} at $\beta=\lambda$ give
+\[
+\ell_x(\lambda')\le\alpha+\frac{\lambda'^2s}{2}+\lambda'\eta+\frac{\log 2}{N}+\lambda'\rho\sqrt S,
+\qquad
+\ell_x(\lambda)\ge\alpha+\frac{\lambda^2s}{2}-\lambda\eta-\lambda\rho\sqrt S .
+\]
+By Lemma~\ref{lem:det}(d) and $\lambda'\le(1+\lambda)/2$,
+\[
+\frac{x\cdot T(x)}{N}\ \le\ \frac{\ell_x(\lambda')-\ell_x(\lambda)}{\lambda'-\lambda}
+\ \le\ \frac{\lambda'+\lambda}{2}\,s+r(\lambda,\lambda')
+\ \le\ s-\frac34(1-\lambda)s+r(\lambda,\lambda') ,
+\]
+while $x\cdot\xi^\mu/N\ge s-\rho\sqrt S$. As $s\ge\sigma$,
+$x\cdot(\xi^\mu-T(x))/N\ge\tfrac34(1-\lambda)\sigma-\rho\sqrt S-r(\lambda,\lambda')
+\ge\tfrac12(1-\lambda)\sigma$ for $\eta,\rho$ small and $N$ large.
+
+\emph{Case {\rm(F)}.} Let $\lambda''=(1+\lambda)/2\in(1,\lambda)$,
+$D=\max\{\ph(s),K\}\ge s+\gamma$ and $D''=\max\{\ph_{\lambda''}(s),K\}$. By
+\eqref{eq:L} at $\lambda$, \eqref{eq:U} at $\lambda''$ and
+Lemma~\ref{lem:det}(d),
+\begin{equation}\label{eq:Fslope}
+\frac{x\cdot T(x)}{N}\ \ge\
+\frac{\lambda D-\lambda''\max\{s,D''\}}{\lambda-\lambda''}-r(\lambda'',\lambda).
+\end{equation}
+Let $c_1=\min\{\gamma/2,(\lambda''-1)\sigma\}$. We claim that
+\begin{equation}\label{eq:Fclaim}
+\lambda D-\lambda''\max\{s,D''\}\ \ge\ (\lambda-\lambda'')(s+c_1).
+\end{equation}
+Let $m=\max\{s,D''\}$. If $m<s+\gamma/2$, then
+$\lambda D-\lambda''m\ge\lambda(s+\gamma)-\lambda''(s+\gamma/2)
+\ge(\lambda-\lambda'')(s+\gamma/2)$. Suppose $m\ge s+\gamma/2$, so that
+$m=D''$. If $D''=K$, then $D\ge K$ and
+$\lambda D-\lambda''K\ge(\lambda-\lambda'')K\ge(\lambda-\lambda'')(s+\gamma/2)$.
+If $D''=\ph_{\lambda''}(s)$, then $D\ge\ph(s)$ and by
+Lemma~\ref{lem:phi}(e)
+\[
+\lambda\ph(s)-\lambda''\ph_{\lambda''}(s)\ \ge\
+(\lambda-\lambda'')\min\{\lambda''s,\sqrt{2\alpha s}\} .
+\]
+If the minimum is $\lambda''s$, it is at least $s+(\lambda''-1)\sigma$. If it
+is $\sqrt{2\alpha s}$, then $\lambda''^2s\ge2\alpha$, so
+$\ph_{\lambda''}(s)=\sqrt{2\alpha s}=m\ge s+\gamma/2$. This proves
+\eqref{eq:Fclaim}. By \eqref{eq:Fslope}, \eqref{eq:Fclaim} and
+$x\cdot\xi^\mu/N\le s+\rho\sqrt S$,
+$x\cdot(T(x)-\xi^\mu)/N\ge c_1-\rho\sqrt S-r(\lambda'',\lambda)\ge c_1/2$ for
+$\eta,\rho$ small and $N$ large.
+
+\emph{Choice of constants.} Let $\Lambda$ consist of $\lambda$ and those of
+the auxiliary values $\lambda''$, $\lambda'$ above that are defined for the
+given $\lambda$. Let $c$ be the smallest of the constants $\gamma/2$,
+$\tfrac12(1-\lambda)\sigma$ and $c_1/2$ that occur. Then choose $\eta$ and
+$\rho\le\min\{\sqrt S,c/(4\sqrt S)\}$ so small, and $N_0$ so large, that the
+error terms above are as required.
+\end{proof}
+
+\subsection{Proofs of Theorems~\ref{thm:pattern} and~\ref{thm:dyn} and of Corollary~\ref{cor:typical}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pattern}]
+Let $\Lambda$, $\eta_0$, $\rho_0$ be given by Proposition~\ref{prop:exit}
+with $\gamma/2$ in place of $\gamma$. Let $\eta=\min\{\eta_0,\gamma/2\}$ and
+$\rho=\min\{\rho_0,\gamma/(4\sqrt S)\}$, and work on $\Omega_N(\Lambda,\eta)$,
+which has probability tending to $1$ by Lemma~\ref{lem:uniform} and on which
+$M\le\sqrt{SN}$.
+
+(a) This is Proposition~\ref{prop:retrieve}(a),(b), with $c=\lambda\gamma/4$
+for $\lambda<\infty$ and any $c$ for $\lambda=\infty$: for $N$ large,
+$2\sqrt{SN}\,e^{-\lambda\gamma N/2}$ and $4\lambda SN\,e^{-\lambda\gamma N/2}$
+are at most $e^{-cN}$.
+
+(b) Suppose $F^\mu_\lambda\ge N(s_\mu+\gamma)$. By (N2),
+$\max\{\ph(s_\mu),K_\mu\}\ge s_\mu+\gamma-\eta\ge s_\mu+\gamma/2$. Under (b1)
+with $\lambda<\infty$ this is condition (F) with $\gamma/2$. Under (b1) with
+$\lambda=\infty$, $K_\mu=F^\mu_\infty/N\ge s_\mu+\gamma$, which is condition
+(O). Under (b2) the maximum is $K_\mu$, so
+$K_\mu\ge\max\{s_\mu,\ph(s_\mu)\}+\gamma/2$, which is (O) with $\gamma/2$.
+Under (b3) the maximum is $\ph(s_\mu)$, so
+$\ph(s_\mu)\ge\max\{s_\mu,K_\mu\}+\gamma/2$, which is (B) with $\gamma/2$.
+Proposition~\ref{prop:exit} applies in each case.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dyn}]
+(i) Let $\alpha<\alpha_c(\lambda)$. By Proposition~\ref{prop:lower} there is
+$\gamma>0$ such that with probability tending to $1$ every pattern has
+$\norm{\xi^\mu}^2\ge F^\mu_\lambda+\gamma N$. Theorem~\ref{thm:pattern}(a)
+gives the statements about $T$ for every $\mu$, and
+Proposition~\ref{prop:retrieve}(c) gives the disjointness.
+
+(ii) Let $\alpha>\alpha_c(\lambda)$. In each of the two cases below we find
+$\gamma>0$ such that, with probability tending to $1$, some pattern
+satisfies condition (O) or (B) of Proposition~\ref{prop:exit}. That
+proposition and Lemma~\ref{lem:uniform} then give $\rho>0$ and a pattern
+$\mu$ with $T(B_\mu(\rho))\cap B_\mu(\rho)=\emptyset$, with probability
+tending to $1$.
+
+\emph{Case A: $\lambda<1$ and $\alpha>\alpha_a(\lambda)$.}
+Proposition~\ref{prop:bulk} gives a pattern with
+$\ph(s_\mu)\ge\max\{s_\mu,K_\mu\}+\gamma$, which is (B).
+
+\emph{Case B: all other cases.} Then $\alpha>\alpha_b$, and either
+$\lambda\ge1$, or $\lambda<1$ and $\alpha\le\alpha_a(\lambda)$. We choose
+$r_0>s_0(\alpha,\lambda)$ satisfying (C1)--(C3). If $\lambda<1$, then
+$J(s_0)\ge\alpha>\alpha_b>I(\tfrac12)=J(\tfrac12)$ by
+Lemma~\ref{lem:threshold}(i), so $s_0<1/2$ because $J$ is nonincreasing, and
+we take $r_0=1/2$ (Lemma~\ref{lem:r0}(a)). If $\lambda\ge1$ and
+$\alpha<1/4$, then $s_0=2\alpha<1/2$ and again $r_0=1/2$. If $\lambda\ge1$
+and $\alpha\ge1/4>1/(2e)$, we take $r_0=2\alpha+\iota_0$ with $\iota_0$ from
+Lemma~\ref{lem:r0}(b), and $s_0=2\alpha<r_0$. Now apply
+Proposition~\ref{prop:comp} with $\delta\le\delta_0$ so small that
+$r_0-\delta>s_0$, and with $\gamma=\gamma_0$. With probability tending to
+$1$ there is a pattern $\mu$ with $s_\mu>s_0$ and $K_\mu\ge s_\mu+\gamma$. By
+Lemma~\ref{lem:phi}(c), $\ph(s_\mu)<s_\mu$, so
+$K_\mu\ge\max\{s_\mu,\ph(s_\mu)\}+\gamma$, which is (O).
+
+\emph{Consequences.} Let $\mu$ be such that
+$T(B_\mu(\rho))\cap B_\mu(\rho)=\emptyset$. A fixed point in $B_\mu(\rho)$
+would belong to both sets. If $\lambda<\infty$, every limit point of a
+sequence $x_{k+1}=T(x_k)$ is a fixed point by Lemma~\ref{lem:det}(b), so none
+lies in $B_\mu(\rho)$. If $\lambda=\infty$, the inequality
+$E(T(x))\le E(x)-\tfrac12\norm{T(x)-x}^2$ still holds, with
+$E(x)=\tfrac12\norm x^2-\max_\kappa x\cdot\xi^\kappa$ and the same proof,
+because $T(x)$ is a subgradient at $x$ of the convex function
+$\max_\kappa x\cdot\xi^\kappa$. From $k=1$ on the sequence takes values in
+the finite set of patterns and $E$ decreases strictly at every step that
+moves, so the sequence is eventually constant, and its limit is a fixed
+point.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:typical}]
+By the law of large numbers $s_1\to1$ in probability, and for every
+$\zeta>0$, by (F1) and (F3),
+$\PP(K_1>\sqrt{2\alpha s_1}+\zeta\mid s_1)\le e^{\alpha N}
+e^{-N(\sqrt{2\alpha s_1}+\zeta)^2/(2s_1)}\to0$ uniformly on $s_1\le2$. So
+with probability tending to $1$,
+\begin{equation}\label{eq:typ}
+|s_1-1|\le\delta\qquad\text{and}\qquad K_1\le\sqrt{2\alpha s_1}+\zeta\le\ph(s_1)+\zeta .
+\end{equation}
+Note that $\alpha<\alpha_1(\lambda)$ if and only if $s_0(\alpha,\lambda)<1$,
+by \eqref{eq:s0}.
+
+(i) If $\alpha<\alpha_1(\lambda)$, then $\ph(1)<1$ by
+Lemma~\ref{lem:phi}(c), and by continuity there are $\delta,\gamma>0$ with
+$\ph(s)\le s-4\gamma$ for $|s-1|\le\delta$. Take $\zeta=\gamma$. On
+$\Omega_N(\{\lambda\},\gamma)$ and \eqref{eq:typ},
+$F^1_\lambda/N\le\max\{\ph(s_1),K_1\}+\gamma\le s_1-2\gamma$, and
+Theorem~\ref{thm:pattern}(a) applies.
+
+(ii) If $\alpha>\alpha_1(\lambda)$, then $s_0>1$ and $\ph(1)>1$, so there
+are $\delta,\gamma>0$ with $1+\delta<s_0$ and $\ph(s)\ge s+4\gamma$ for
+$|s-1|\le\delta$. If $1<\lambda<\infty$, condition (F) of
+Proposition~\ref{prop:exit} holds for $\mu=1$. If $\lambda=\infty$,
+Lemma~\ref{lem:uniform} gives $K_1\ge\ph(s_1)-\gamma\ge s_1+3\gamma$ with
+probability tending to $1$, which is (O). If $\lambda<1$, then for
+$s\le1+\delta<s_0$ we have $\lambda^2s<2\alpha$ and
+$\ph(s)-\sqrt{2\alpha s}=(\sqrt{2\alpha}-\lambda\sqrt s)^2/(2\lambda)$ is
+bounded below by a positive constant; taking $\zeta$ and $\gamma$ smaller
+than half of it, \eqref{eq:typ} gives
+$\ph(s_1)\ge\max\{s_1,K_1\}+\gamma$, which is (B).
+\end{proof}
+
+\subsection{Remarks}
+
+\begin{remark}[Other descent dynamics]\label{rem:flow}
+Theorems~\ref{thm:dyn} and~\ref{thm:pattern} are stated for the update $T$,
+which is the gradient step $x\mapsto x-\eps\nabla E(x)$ with $\eps=1$. For
+$\lambda<\infty$ the conclusions carry over to every step size
+$\eps\in(0,1]$ and to the gradient flow $\dot x=-\nabla E(x)=T(x)-x$. In
+part~(i), the map $x\mapsto(1-\eps)x+\eps T(x)$ sends the convex set
+$B_\mu(\rho)$ into itself and is a contraction with constant
+$1-\eps(1-e^{-cN})$ and the same fixed point; for the flow,
+$\tfrac{d}{dt}\norm{x-\xi^\mu}^2<0$ on the boundary of $B_\mu(\rho)$ and
+$\tfrac{d}{dt}\norm{x-x^*_\mu}^2\le-2(1-e^{-cN})\norm{x-x^*_\mu}^2$ inside.
+In part~(ii), $E$ has no critical point in $B_\mu(\rho)$. Since
+$E(x-\eps\nabla E(x))\le E(x)-\eps(1-\eps/2)\norm{\nabla E(x)}^2$ by the
+convexity of $G_\lambda$, limit points of gradient descent and of the flow
+are critical points, so none lies in $B_\mu(\rho)$. The stronger property
+that the ball is left in one step is specific to $\eps=1$.
+\end{remark}
+
+\begin{remark}[What Theorem~\ref{thm:pattern}(b) leaves open]\label{rem:open}
+Suppose the bulk dominates the noise at a point $x$ with
+$\lambda^2\norm x^2<2\alpha N$. Heuristically the sum
+$\sum_\nu e^{\lambda x\cdot\xi^\nu}\xi^\nu$ is then close to its mean
+$P\,\E[e^{\lambda x\cdot\xi}\xi]=\lambda x\,Pe^{\lambda^2\norm x^2/2}$, so
+that $T(x)\approx\lambda x$. For $\lambda<1$ the update contracts towards
+the origin, which is case (B) of Proposition~\ref{prop:exit}, and for
+$\lambda>1$ it expands, which is case (F). For $\lambda=1$ it is the
+identity to leading order, the comparison of $x\cdot T(x)$ with
+$x\cdot\xi^\mu$ gives nothing, and whether a statically failing pattern has
+a fixed point nearby is decided by lower-order terms that we do not
+control. This is why Corollary~\ref{cor:typical}(ii) excludes $\lambda=1$.
+The other open case is $\lambda<1$ with $|\ph(s_\mu)-K_\mu|<\gamma$: the
+softmax weight is then shared between the bulk, which pulls $x\cdot T(x)$
+below $x\cdot\xi^\mu$, and one competitor, which pushes it above, and the
+two effects can cancel in the single direction that our argument tests.
+Neither case arises in the proof of Theorem~\ref{thm:dyn}(ii), where the
+witness is beaten either by the bulk alone or by one competitor alone.
+\end{remark}
+
+\section{Numerical illustration}\label{sec:numerics}
+
+\paragraph{Static criterion.}
+Figure~\ref{fig:sim} shows Monte Carlo estimates of $\PP(R_N)$. For each
+sample we draw $P=\lfloor e^{\alpha N}\rfloor$ Gaussian patterns and test
+\eqref{eq:crit} for every pattern. At $\lambda=\infty$ the estimates follow
+$\exp(-\E Z_N)$, with $Z_N$ as in Remark~\ref{rem:first}, which is what one
+expects if failures are rare and nearly independent; this Poisson heuristic
+is not used in the proofs. The load at which the estimate first drops to
+$1/2$ or below is $0.24$, $0.22$, $0.21$, $0.20$ for $N=16,24,32,40$ at
+$\lambda=\infty$, and $0.14$, $0.13$, $0.13$ for $N=30,45,60$ at
+$\lambda=0.3$. In both cases the transition sharpens with $N$ and moves
+toward the threshold of Theorem~\ref{thm:main}. At $\lambda=0.3$ it lies well
+below $(\log 2)/4\approx0.173$ and $\alpha_1(0.3)=0.255$, and close to
+$\alpha_a(0.3)\approx0.118$. These sizes are small, and the simulations are
+an illustration only.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_static.png}
+\caption{Monte Carlo estimates of the probability that all
+$P=\lfloor e^{\alpha N}\rfloor$ patterns satisfy \eqref{eq:crit}, with $95\%$
+Wilson intervals. Dashed vertical lines are the thresholds of
+Theorem~\ref{thm:main}. (a) $\lambda=\infty$, 300 samples per point; the
+curves are $\exp(-\E Z_N)$ with no fitted parameter. (b) $\lambda=0.3$, 200
+samples per point; lines join the estimates, and $(\log 2)/4$ is shown for
+comparison. Fixed random seed; largest $P$ is $14\,764$.}
+\label{fig:sim}
+\end{figure}
+
+\paragraph{Dynamics.}
+Figure~\ref{fig:dyn} tests the pattern-by-pattern statement of
+Theorem~\ref{thm:pattern}. Each sample consists of
+$P=\lfloor e^{\alpha N}\rfloor$ Gaussian patterns and $400$ additional probe
+patterns with prescribed squared norms $Ns$, with $s$ on a uniform grid and
+uniformly distributed directions, all stored together. The probes supply
+patterns of atypical norm at sizes where the ensemble itself contains few
+of them. For every probe we compute the static margin
+$s_\mu-F^\mu_\lambda/N$ with respect to all other stored vectors, and we
+iterate $T$ fifteen times starting at the probe; the probe counts as
+retrieved if the end point is within $0.05\sqrt N$ of it. In all six
+settings, none of the $5878$ probes with a nonpositive static margin was
+retrieved, and each of them moved by at least $0.12\sqrt N$ in the first
+step. Probes with a positive margin are retrieved once the margin exceeds a
+value that decreases with $N$: the margin that best separates retrieved from
+non-retrieved probes is $0.073$, $0.051$, $0.034$ for $N=30,50,80$ at
+$\lambda=2$, and $0.143$, $0.077$, $0.036$ for $N=40,80,150$ at
+$\lambda=0.5$.
+
+This window above zero is a finite-size effect that the theorems do not
+describe. A heuristic explanation is that, by Lemma~\ref{lem:det}(c), $T$
+contracts near $\xi^\mu$ once $1-a_\mu$ is below about $1/(\lambda N)$, that
+is, once the static margin exceeds about $\log(\lambda N)/(\lambda N)$. This
+quantity equals $0.068$, $0.046$, $0.032$ and $0.150$, $0.092$, $0.058$ in
+the six settings.
+
+The same comparison in the ensemble itself, without probes, gave the
+following for five samples at each of three settings. At $\lambda=2$,
+$N=40$, $\alpha=0.21$ ($22\,235$ patterns in total), $8$ patterns violated
+\eqref{eq:crit} and none of them was retrieved, while $80$ patterns that
+satisfy \eqref{eq:crit} were not retrieved, all with margin below $0.07$.
+At $\lambda=0.5$, $N=50$, $\alpha=0.17$ ($24\,570$ patterns) the counts were
+$8$, none, and $282$ (margins below $0.17$). At $\lambda=1$, $N=30$,
+$\alpha=0.30$ ($40\,515$ patterns) they were $1311$, none, and $5639$
+(margins below $0.17$). So at these sizes the dynamical all-pattern
+transition lies visibly below the static one, by the finite-size window
+just described, and no pattern that fails the static criterion was ever
+retrieved.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_dynamics.png}
+\caption{Fraction of probe patterns retrieved by the dynamics as a function
+of their static margin $s_\mu-F^\mu_\lambda/N$. Each sample has
+$P=\lfloor e^{\alpha N}\rfloor$ Gaussian patterns and $400$ probe patterns of
+prescribed norm; $10$ samples and $4000$ probes per curve. A probe is
+retrieved if fifteen iterations of $T$ started at the probe end within
+$0.05\sqrt N$ of it. Points are fractions in margin bins of width $0.02$ (a)
+and $0.025$ (b); bins with fewer than $20$ probes are omitted, and bars are
+$95\%$ Wilson intervals. (a) $\lambda=2$, $\alpha=0.15$, $P=90$, $1808$,
+$162\,754$. (b) $\lambda=0.5$, $\alpha=0.08$, $P=24$, $601$, $162\,754$. The
+dashed line marks zero margin. Fixed random seed.}
+\label{fig:dyn}
+\end{figure}
+
+\paragraph{Numerical constants and checks.}
+Apart from elementary inequalities between explicit constants, such as
+$1/(2e)>(\log 2)/4$, the only numerical input to the proofs is the pair of
+inequalities $\alpha_a(0.700)<\alpha_b<\alpha_a(0.701)$ that encloses
+$\lambda_x$. It was checked with ball arithmetic (Arb \cite{Arb}) at 256
+bits. As a safeguard against slips, and not as part of the proof, the
+inequalities of Lemma~\ref{lem:phi}(c)--(e), the case analysis in the proof
+of Proposition~\ref{prop:exit}, conditions (C1)--(C3) of Lemma~\ref{lem:r0}
+and the bounds of Lemma~\ref{lem:det}(c) were also tested on random parameter
+values and random samples, with no violation. The code for these checks and
+for the simulations is available from the author.
+
+\paragraph{Use of AI.}
+The proof in this note was developed with the use of AI systems. They were
+used to draft the argument, to check it in independent passes, and to run the
+numerical checks and simulations. The author has verified every step and
+takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+
+\bibitem{DZ} A.~Dembo and O.~Zeitouni, \emph{Large Deviations Techniques and
+Applications}, 2nd ed., Springer (1998).
+
+\bibitem{DHLUV} M.~Demircigil, J.~Heusel, M.~L\"owe, S.~Upgang and F.~Vermet,
+On a model of associative memory with huge storage capacity,
+\emph{J.\ Stat.\ Phys.}\ \textbf{168}, 288--299 (2017).
+
+\bibitem{Derrida} B.~Derrida, Random-energy model: an exactly solvable model
+of disordered systems, \emph{Phys.\ Rev.\ B} \textbf{24}, 2613 (1981).
+
+\bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision
+midpoint-radius interval arithmetic, \emph{IEEE Trans.\ Comput.}\
+\textbf{66}, 1281--1292 (2017).
+
+\bibitem{KH} D.~Krotov and J.~J.~Hopfield, Dense associative memory for
+pattern recognition, \emph{Advances in Neural Information Processing Systems}
+\textbf{29} (2016).
+
+\bibitem{LM} C.~Lucibello and M.~M\'ezard, Exponential capacity of dense
+associative memories, \emph{Phys.\ Rev.\ Lett.}\ \textbf{132}, 077301 (2024);
+arXiv:2304.14964.
+
+\bibitem{Ramsauer} H.~Ramsauer et al., Hopfield networks is all you need,
+\emph{International Conference on Learning Representations} (2021);
+arXiv:2008.02217.
+
+\end{thebibliography}
+
+\end{document}

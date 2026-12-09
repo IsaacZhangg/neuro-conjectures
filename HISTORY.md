@@ -1,5 +1,23 @@
 # History
 
+## 2026-12-09: Dense associative memory capacity: dynamical extension and Lean module (⬜ to 🟡)
+
+[results/dense-am-capacity/](results/dense-am-capacity/) gains the second
+version of its write-up ([note/](results/dense-am-capacity/note/README.md)),
+which extends the static threshold to the retrieval dynamics
+T(x) = Σ_μ softmax(λ x·ξ^μ)_μ ξ^μ. Below α_c(λ), every pattern has a ball of
+radius ρ√N on which T is a contraction with one fixed point, exponentially
+close to the pattern. Above α_c(λ), some pattern's ball is mapped off itself.
+New Lean module `NeuroConjectures/DenseAMDynamics.lean` proves the
+deterministic steps of the extension for any finite family of patterns
+(a margin implies the contraction and the unique fixed point, the chord
+inequalities, the leaving lemma, exit cases (O) and (B)). The threshold
+theorem and every probabilistic step are not formalized. Status Proved
+(static criterion) and rank 1 unchanged, verification ⬜ to 🟡. The frozen
+claim in CLAIM.md is unchanged and the extension is outside it. The extension
+has not been independently reviewed. This is the first folder in the
+repository with a PDF and figures.
+
 ## 2026-11-30: Uniqueness of the unstable fixed point near a pattern polytope (work in progress)
 
 New folder [results/hopfield-unstable-fixed-point/](results/hopfield-unstable-fixed-point/),

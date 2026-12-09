@@ -80,6 +80,10 @@ Fig. 8 numerics.
 - Lean: not done. No Lean toolchain here and the needed probability (Cramér
   bounds, Gaussian tails, angle densities) is thin in Mathlib, so it was not
   cheap. Constants are certified by Arb interval arithmetic instead.
+- Lean, 2026-12-09: a Lean module now proves the deterministic steps of the
+  dynamical extension (see FORMALIZATION.md). The dynamical extension was
+  not in this plan; it is in note/ and is outside the frozen claim. The
+  proof of the claim itself is still not formalized.
 - Fig. 8 comparison: not done. The brute-force check at λ = ∞ (N ≤ 40) is
   reported in check-output.json as support only.
 - The proof turned out not to need a separate shell-and-δ argument for the

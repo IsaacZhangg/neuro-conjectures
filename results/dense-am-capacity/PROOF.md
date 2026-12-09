@@ -323,3 +323,15 @@ P(R_N^{−γ}) → 0 for all γ ≤ γ0. So the all-pattern threshold under the
   α > α_b) therefore survive for small γ.
 - Section 3, laxer criterion. μ* fails by N(φ_typ(t) − t) − O(log N), a
   positive multiple of N, so every γ < φ_typ(t) − t is covered.
+
+## 6. The retrieval dynamics (not part of this proof)
+
+This file proves the static threshold of CLAIM.md and stops here. The second
+version of the write-up ([note/](note/README.md), Section 7) relates the
+static criterion to the update T(x) = Σ_μ softmax(λ x·ξ^μ)_μ ξ^μ and proves
+that the same threshold governs retrieval from a ball of radius ρ√N around
+each pattern. The statement is in the result's [README](README.md). The
+write-up has its own numbering, and it proves the static threshold with a
+margin (the remark of Section 5 above, written out in full). Its deterministic
+steps are proved in Lean ([FORMALIZATION.md](FORMALIZATION.md)). It has not
+been independently reviewed.
