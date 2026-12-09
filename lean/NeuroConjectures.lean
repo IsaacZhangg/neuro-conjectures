@@ -20,3 +20,4 @@ import NeuroConjectures.MajorityDynamics
 import NeuroConjectures.SphericalExpEnergy
 import NeuroConjectures.CTLNCompositeSkeleton
 import NeuroConjectures.SymmetricTLNStable
+import NeuroConjectures.DenseAMDynamics
