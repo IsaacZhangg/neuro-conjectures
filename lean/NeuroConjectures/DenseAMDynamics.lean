@@ -34,16 +34,18 @@ Proved here, for every finite family and with no probability:
 * Lemma 16(d): `log_partition_add_le`, `inner_update_ge_chord`,
   `inner_update_le_chord`.
 * Lemma 19: `not_near_of_inner`.
-* The deterministic content of Proposition 20: `inner_update_ge_of_bounds`,
-  `inner_update_le_of_bounds`, and from them `update_leaves_of_competitor`
-  (case (O)), `update_leaves_of_bulk` (case (B)) and, for `λ = ∞`,
-  `competitor_far_of_gap`.
+* Lemma 6(d), upper bound, and Lemma 6(c) for `λ < 1`: `phi_sub_le`,
+  `lt_of_phi_gt`, for the function `phi` of equation (8).
+* Proposition 20, cases (O) and (B), from the noise control (N2) of
+  Lemma 10 taken as a hypothesis: `update_leaves_caseO`,
+  `update_leaves_caseB`; for `λ = ∞`, `competitor_far_of_gap`. They rest on
+  `inner_update_ge_of_bounds`, `inner_update_le_of_bounds`,
+  `update_leaves_of_competitor` and `update_leaves_of_bulk`.
 * Lemma 14(a): `rate_half_lt`, `rate_half_add`, `h_half_le`, `c3_half`.
 
 Not formalized: every probabilistic statement (Lemmas 8 to 10, Propositions
-11, 13 and 15, and with them Theorems 1, 3 and 4 and Corollary 5), the
-properties of the function `φ` (Lemma 6) and the choice of the auxiliary
-interaction strengths in Proposition 20. See
+11, 13 and 15, and with them Theorems 1, 3 and 4 and Corollary 5), case (F)
+of Proposition 20 beyond its slope bound, and the rest of Lemma 6. See
 `results/dense-am-capacity/FORMALIZATION.md`.
 -/
 
@@ -57,6 +59,7 @@ variable {ι : Type*} [Fintype ι]
 
 /-! ## Moving the point (Lemma 16(a) and Lemma 17) -/
 
+omit [Fintype ι] in
 /-- `⟪x, ξ^κ⟫ − ⟪y, ξ^κ⟫ ≤ M ‖x − y‖` when `‖ξ^κ‖ ≤ M`. -/
 theorem inner_sub_inner_le (ξ : ι → E) {M : ℝ} (hM : ∀ κ, ‖ξ κ‖ ≤ M) (x y : E) (κ : ι) :
     ⟪x, ξ κ⟫ - ⟪y, ξ κ⟫ ≤ M * ‖x - y‖ := by
@@ -117,6 +120,38 @@ theorem restPartition_le_of_norm (ξ : ι → E) {lam M : ℝ} (hlam : 0 ≤ lam
   unfold restPartition
   rw [Finset.mul_sum]
   exact Finset.sum_le_sum fun κ _ => exp_inner_le ξ hlam hM x y κ
+
+/-- One term of the partial sum: `exp(β⟪x, ξ^ν⟫) ≤ Σ_{κ≠μ} exp(β⟪x, ξ^κ⟫)` for `ν ≠ μ`. -/
+theorem exp_le_restPartition (ξ : ι → E) (β : ℝ) {μ ν : ι} (hne : ν ≠ μ) (x : E) :
+    Real.exp (β * ⟪x, ξ ν⟫) ≤ restPartition ξ β μ x := by
+  have hmem : ν ∈ Finset.univ.erase μ := Finset.mem_erase.mpr ⟨hne, Finset.mem_univ ν⟩
+  unfold restPartition
+  exact Finset.single_le_sum (f := fun κ => Real.exp (β * ⟪x, ξ κ⟫))
+    (fun κ _ => (Real.exp_pos _).le) hmem
+
+/-- **Lemma 17, third bound (upper).** If the signal and the noise at the pattern are
+both at most `exp A`, then `log Z ≤ A + log 2`. -/
+theorem log_partition_le_of_le (ξ : ι → E) (β : ℝ) (μ : ι) {A : ℝ}
+    (hsig : β * ‖ξ μ‖ ^ 2 ≤ A) (hrest : restPartition ξ β μ (ξ μ) ≤ Real.exp A) :
+    Real.log (partition ξ β (ξ μ)) ≤ A + Real.log 2 := by
+  have _inst : Nonempty ι := ⟨μ⟩
+  have hs := partition_split ξ β μ (ξ μ)
+  rw [real_inner_self_eq_norm_sq] at hs
+  have h1 : Real.exp (β * ‖ξ μ‖ ^ 2) ≤ Real.exp A := Real.exp_le_exp.mpr hsig
+  have h2 : partition ξ β (ξ μ) ≤ 2 * Real.exp A := by rw [hs]; linarith
+  calc Real.log (partition ξ β (ξ μ)) ≤ Real.log (2 * Real.exp A) :=
+        Real.log_le_log (partition_pos ξ β (ξ μ)) h2
+    _ = A + Real.log 2 := by
+        rw [Real.log_mul (by norm_num) (Real.exp_pos A).ne', Real.log_exp]; ring
+
+/-- **Lemma 17, third bound (lower).** `log Z` at the pattern is at least the log of the
+noise sum. -/
+theorem log_rest_le_log_partition (ξ : ι → E) (β : ℝ) (μ : ι)
+    (hpos : 0 < restPartition ξ β μ (ξ μ)) :
+    Real.log (restPartition ξ β μ (ξ μ)) ≤ Real.log (partition ξ β (ξ μ)) := by
+  have hs := partition_split ξ β μ (ξ μ)
+  have he := Real.exp_pos (β * ⟪ξ μ, ξ μ⟫)
+  exact Real.log_le_log hpos (by rw [hs]; linarith)
 
 /-- The margin `‖ξ^μ‖² ≥ F^μ_λ + m`, with `F^μ_λ = (1/λ) log Σ_{ν≠μ} exp(λ⟪ξ^μ, ξ^ν⟫)`,
 in the exponential form used below. -/
@@ -203,12 +238,7 @@ theorem iterate_update_near (ξ : ι → E) {lam M m r : ℝ} (hlam : 0 ≤ lam)
 theorem inner_le_of_margin (ξ : ι → E) {lam m : ℝ} (hlam : 0 < lam) {μ ν : ι} (hne : ν ≠ μ)
     (hmargin : restPartition ξ lam μ (ξ μ) ≤ Real.exp (lam * (‖ξ μ‖ ^ 2 - m))) :
     ⟪ξ μ, ξ ν⟫ ≤ ‖ξ μ‖ ^ 2 - m := by
-  have hmem : ν ∈ Finset.univ.erase μ := Finset.mem_erase.mpr ⟨hne, Finset.mem_univ ν⟩
-  have hterm : Real.exp (lam * ⟪ξ μ, ξ ν⟫) ≤ restPartition ξ lam μ (ξ μ) := by
-    unfold restPartition
-    exact Finset.single_le_sum (f := fun κ => Real.exp (lam * ⟪ξ μ, ξ κ⟫))
-      (fun κ _ => (Real.exp_pos _).le) hmem
-  have h := Real.exp_le_exp.mp (hterm.trans hmargin)
+  have h := Real.exp_le_exp.mp ((exp_le_restPartition ξ lam hne (ξ μ)).trans hmargin)
   exact le_of_mul_le_mul_left h hlam
 
 /-- **Proposition 18(c).** Two patterns with margin `m` are at distance at least `√(2m)`. -/
@@ -326,7 +356,7 @@ theorem norm_update_sub_update_le (ξ : ι → E) {lam M : ℝ} (hlam : 0 ≤ la
     (hM : ∀ κ, ‖ξ κ‖ ≤ M) (μ : ι) (x y : E) :
     ‖update ξ lam x - update ξ lam y‖ ≤
       2 * M * (Real.exp (2 * (lam * (M * ‖x - y‖))) - 1) * (1 - weight ξ lam y μ) := by
-  haveI : Nonempty ι := ⟨μ⟩
+  have _inst : Nonempty ι := ⟨μ⟩
   have hM0 : 0 ≤ M := (norm_nonneg (ξ μ)).trans (hM μ)
   have hdiff : update ξ lam x - update ξ lam y =
       ∑ κ, (weight ξ lam x κ - weight ξ lam y κ) • (ξ κ - ξ μ) := by
@@ -372,7 +402,7 @@ theorem update_lipschitz_near (ξ : ι → E) {lam M m r : ℝ} (hlam : 0 ≤ la
     (hr : 6 * (M * r) ≤ m / 2) {x y : E} (hx : ‖x - ξ μ‖ ≤ r) (hy : ‖y - ξ μ‖ ≤ r) :
     ‖update ξ lam x - update ξ lam y‖ ≤
       4 * lam * M ^ 2 * Real.exp (-(lam * m / 2)) * ‖x - y‖ := by
-  haveI : Nonempty ι := ⟨μ⟩
+  have _inst : Nonempty ι := ⟨μ⟩
   have hM0 : 0 ≤ M := (norm_nonneg (ξ μ)).trans (hM μ)
   have h1 := norm_update_sub_update_le ξ hlam hM μ x y
   have h2 := one_sub_weight_le_exp ξ hlam hM μ hmargin y
@@ -460,8 +490,7 @@ theorem exists_unique_fixedPoint [CompleteSpace E] (ξ : ι → E) {lam M m r : 
     have h2 : 0 < 1 - Kr := by linarith
     have h3 : ‖z - y‖ ≤ 0 := by
       by_contra hcon
-      push_neg at hcon
-      have h4 := mul_pos h2 hcon
+      have h4 := mul_pos h2 (not_le.mp hcon)
       linarith
     have h4 : ‖z - y‖ = 0 := le_antisymm h3 (norm_nonneg _)
     exact sub_eq_zero.mp (norm_eq_zero.mp h4)
@@ -519,8 +548,8 @@ theorem argmax_of_margin (ξ : ι → E) {M m r : ℝ} (hM : ∀ κ, ‖ξ κ‖
 `‖y − p‖ > r`. -/
 theorem not_near_of_inner {p x y : E} {M c r : ℝ} (hp : ‖p‖ ≤ M) (hx : ‖x - p‖ ≤ r)
     (hinner : c ≤ |⟪x, y - p⟫|) (hc : r * (M + r) < c) : r < ‖y - p‖ := by
-  by_contra hcon
-  push_neg at hcon
+  by_contra hneg
+  have hcon : ‖y - p‖ ≤ r := not_lt.mp hneg
   have hxn : ‖x‖ ≤ M + r := by
     calc ‖x‖ = ‖p + (x - p)‖ := by congr 1; abel
       _ ≤ ‖p‖ + ‖x - p‖ := norm_add_le _ _
@@ -590,12 +619,13 @@ theorem inner_update_le_chord [Nonempty ι] (ξ : ι → E) {lam lam' : ℝ} (hl
 /-- **The lower slope bound behind cases (O) and (F) of Proposition 20.** A lower bound
 `L` on `log Z` at the pattern at strength `λ` and an upper bound `U` at a smaller strength
 `λ''` bound `⟪T(x), x⟫` from below on the ball of radius `r`. -/
-theorem inner_update_ge_of_bounds (ξ : ι → E) {lam lam'' M r L U : ℝ} (hlam'' : 0 ≤ lam'')
-    (hlt : lam'' < lam) (hM : ∀ κ, ‖ξ κ‖ ≤ M) (μ : ι) {x : E} (hx : ‖x - ξ μ‖ ≤ r)
+theorem inner_update_ge_of_bounds (ξ : ι → E) {lam lam'' M r B L U : ℝ}
+    (hlam'' : 0 ≤ lam'') (hlt : lam'' < lam) (hM : ∀ κ, ‖ξ κ‖ ≤ M) (μ : ι) {x : E}
+    (hx : ‖x - ξ μ‖ ≤ r) (hB : M * r ≤ B)
     (hL : L ≤ Real.log (partition ξ lam (ξ μ)))
     (hU : Real.log (partition ξ lam'' (ξ μ)) ≤ U) :
-    (L - U - (lam + lam'') * (M * r)) / (lam - lam'') ≤ ⟪update ξ lam x, x⟫ := by
-  haveI : Nonempty ι := ⟨μ⟩
+    (L - U - (lam + lam'') * B) / (lam - lam'') ≤ ⟪update ξ lam x, x⟫ := by
+  have _inst : Nonempty ι := ⟨μ⟩
   have hlam : 0 < lam := lt_of_le_of_lt hlam'' hlt
   have hM0 : 0 ≤ M := (norm_nonneg (ξ μ)).trans (hM μ)
   have hd : 0 < lam - lam'' := sub_pos.mpr hlt
@@ -603,19 +633,20 @@ theorem inner_update_ge_of_bounds (ξ : ι → E) {lam lam'' M r L U : ℝ} (hla
   rw [div_le_iff₀ hd] at h1
   have h2 := (abs_le.mp (abs_log_partition_sub_le ξ hlam.le hM x (ξ μ))).1
   have h3 := (abs_le.mp (abs_log_partition_sub_le ξ hlam'' hM x (ξ μ))).2
-  have h4 : M * ‖x - ξ μ‖ ≤ M * r := mul_le_mul_of_nonneg_left hx hM0
+  have h4 : M * ‖x - ξ μ‖ ≤ B := (mul_le_mul_of_nonneg_left hx hM0).trans hB
   have h5 := mul_le_mul_of_nonneg_left h4 hlam.le
   have h6 := mul_le_mul_of_nonneg_left h4 hlam''
   rw [div_le_iff₀ hd]
   linarith
 
 /-- **The upper slope bound behind case (B) of Proposition 20.** -/
-theorem inner_update_le_of_bounds (ξ : ι → E) {lam lam' M r L U : ℝ} (hlam : 0 < lam)
+theorem inner_update_le_of_bounds (ξ : ι → E) {lam lam' M r B L U : ℝ} (hlam : 0 < lam)
     (hlt : lam < lam') (hM : ∀ κ, ‖ξ κ‖ ≤ M) (μ : ι) {x : E} (hx : ‖x - ξ μ‖ ≤ r)
+    (hB : M * r ≤ B)
     (hL : L ≤ Real.log (partition ξ lam (ξ μ)))
     (hU : Real.log (partition ξ lam' (ξ μ)) ≤ U) :
-    ⟪update ξ lam x, x⟫ ≤ (U - L + (lam + lam') * (M * r)) / (lam' - lam) := by
-  haveI : Nonempty ι := ⟨μ⟩
+    ⟪update ξ lam x, x⟫ ≤ (U - L + (lam + lam') * B) / (lam' - lam) := by
+  have _inst : Nonempty ι := ⟨μ⟩
   have hlam' : 0 < lam' := hlam.trans hlt
   have hM0 : 0 ≤ M := (norm_nonneg (ξ μ)).trans (hM μ)
   have hd : 0 < lam' - lam := sub_pos.mpr hlt
@@ -623,32 +654,32 @@ theorem inner_update_le_of_bounds (ξ : ι → E) {lam lam' M r L U : ℝ} (hlam
   rw [le_div_iff₀ hd] at h1
   have h2 := (abs_le.mp (abs_log_partition_sub_le ξ hlam.le hM x (ξ μ))).1
   have h3 := (abs_le.mp (abs_log_partition_sub_le ξ hlam'.le hM x (ξ μ))).2
-  have h4 : M * ‖x - ξ μ‖ ≤ M * r := mul_le_mul_of_nonneg_left hx hM0
+  have h4 : M * ‖x - ξ μ‖ ≤ B := (mul_le_mul_of_nonneg_left hx hM0).trans hB
   have h5 := mul_le_mul_of_nonneg_left h4 hlam.le
   have h6 := mul_le_mul_of_nonneg_left h4 hlam'.le
   rw [le_div_iff₀ hd]
   linarith
 
-/-- **Proposition 20, case (O), finite `λ`.** Suppose a competitor `ν` has
-`⟪ξ^μ, ξ^ν⟫ ≥ ‖ξ^μ‖² + g`, and at a smaller strength `λ''` the partition function at
-the pattern satisfies `log Z ≤ λ''(⟪ξ^μ, ξ^ν⟫ + e) + log 2` (in the note this follows
-from Lemma 10 and Lemma 6(d)). Then `T` maps the ball of radius `r` around `ξ^μ`
-outside itself, as soon as `r(M + r)` is below the displayed constant. -/
-theorem update_leaves_of_competitor (ξ : ι → E) {lam lam'' M r e g : ℝ}
+/-- **Proposition 20, case (O), finite `λ`, in terms of the partition function.** Suppose
+a competitor `ν` has `⟪ξ^μ, ξ^ν⟫ ≥ ‖ξ^μ‖² + g`, and at a smaller strength `λ''` the
+partition function at the pattern satisfies `log Z ≤ λ''(⟪ξ^μ, ξ^ν⟫ + e) + log 2`. If
+`Mr ≤ B`, `r(M + r) ≤ D` and `D` is below the displayed constant, then `T` maps the ball
+of radius `r` around `ξ^μ` outside itself. -/
+theorem update_leaves_of_competitor (ξ : ι → E) {lam lam'' M r B D e g : ℝ}
     (hlam'' : 0 ≤ lam'') (hlt : lam'' < lam) (hM : ∀ κ, ‖ξ κ‖ ≤ M) (μ ν : ι)
     (hgap : ‖ξ μ‖ ^ 2 + g ≤ ⟪ξ μ, ξ ν⟫)
     (hU : Real.log (partition ξ lam'' (ξ μ)) ≤ lam'' * (⟪ξ μ, ξ ν⟫ + e) + Real.log 2)
-    (hc : r * (M + r) <
-      g - M * r - ((lam + lam'') * (M * r) + lam'' * e + Real.log 2) / (lam - lam''))
+    (hB : M * r ≤ B) (hD : r * (M + r) ≤ D)
+    (hc : D < g - B - ((lam + lam'') * B + lam'' * e + Real.log 2) / (lam - lam''))
     {x : E} (hx : ‖x - ξ μ‖ ≤ r) : r < ‖update ξ lam x - ξ μ‖ := by
   have hM0 : 0 ≤ M := (norm_nonneg (ξ μ)).trans (hM μ)
   have hd : 0 < lam - lam'' := sub_pos.mpr hlt
   have hL := inner_le_log_partition ξ lam (ξ μ) ν
-  have h1 := inner_update_ge_of_bounds ξ hlam'' hlt hM μ hx hL hU
+  have h1 := inner_update_ge_of_bounds ξ hlam'' hlt hM μ hx hB hL hU
   rw [div_le_iff₀ hd] at h1
   obtain ⟨Q, hQ⟩ : ∃ Q,
-      Q = ((lam + lam'') * (M * r) + lam'' * e + Real.log 2) / (lam - lam'') := ⟨_, rfl⟩
-  have hQm : Q * (lam - lam'') = (lam + lam'') * (M * r) + lam'' * e + Real.log 2 := by
+      Q = ((lam + lam'') * B + lam'' * e + Real.log 2) / (lam - lam'') := ⟨_, rfl⟩
+  have hQm : Q * (lam - lam'') = (lam + lam'') * B + lam'' * e + Real.log 2 := by
     rw [hQ]; exact div_mul_cancel₀ _ hd.ne'
   rw [← hQ] at hc
   have h3 : ⟪ξ μ, ξ ν⟫ - Q ≤ ⟪update ξ lam x, x⟫ := by
@@ -657,33 +688,33 @@ theorem update_leaves_of_competitor (ξ : ι → E) {lam lam'' M r e g : ℝ}
     exact le_of_mul_le_mul_right h hd
   have h2 := inner_sub_inner_le ξ hM x (ξ μ) μ
   rw [real_inner_self_eq_norm_sq] at h2
-  have h4 := mul_le_mul_of_nonneg_left hx hM0
-  refine not_near_of_inner (hM μ) hx ?_ hc
+  have h4 : M * ‖x - ξ μ‖ ≤ B := (mul_le_mul_of_nonneg_left hx hM0).trans hB
+  refine not_near_of_inner (hM μ) hx ?_ (lt_of_le_of_lt hD hc)
   rw [inner_sub_right, real_inner_comm (update ξ lam x) x]
   exact le_trans (by linarith) (le_abs_self _)
 
-/-- **Proposition 20, case (B).** Suppose that at the pattern
-`log Z ≥ a + λ²‖ξ^μ‖²/2 − λe` at strength `λ` and
-`log Z ≤ a + λ'²‖ξ^μ‖²/2 + λ'e + log 2` at a larger strength `λ'` (in the note `a = αN`,
-and both follow from Lemma 10 when the bulk dominates and is uncondensed). Then
+/-- **Proposition 20, case (B), in terms of the partition function.** Suppose that at the
+pattern `log Z ≥ a + λ²‖ξ^μ‖²/2 − λe` at strength `λ` and
+`log Z ≤ a + λ'²‖ξ^μ‖²/2 + λ'e + log 2` at a larger strength `λ'`. Then
 `⟪T(x), x⟫ ≤ ((λ + λ')/2)‖ξ^μ‖² + error`, and `T` maps the ball of radius `r` around
-`ξ^μ` outside itself as soon as `r(M + r)` is below the displayed constant. -/
-theorem update_leaves_of_bulk (ξ : ι → E) {lam lam' M r e a : ℝ} (hlam : 0 < lam)
+`ξ^μ` outside itself as soon as `D ≥ r(M + r)` is below the displayed constant. -/
+theorem update_leaves_of_bulk (ξ : ι → E) {lam lam' M r B D e a : ℝ} (hlam : 0 < lam)
     (hlt : lam < lam') (hM : ∀ κ, ‖ξ κ‖ ≤ M) (μ : ι)
     (hL : a + lam ^ 2 * ‖ξ μ‖ ^ 2 / 2 - lam * e ≤ Real.log (partition ξ lam (ξ μ)))
     (hU : Real.log (partition ξ lam' (ξ μ)) ≤
       a + lam' ^ 2 * ‖ξ μ‖ ^ 2 / 2 + lam' * e + Real.log 2)
-    (hc : r * (M + r) <
-      (1 - (lam + lam') / 2) * ‖ξ μ‖ ^ 2 - M * r -
-        ((lam + lam') * (e + M * r) + Real.log 2) / (lam' - lam))
+    (hB : M * r ≤ B) (hD : r * (M + r) ≤ D)
+    (hc : D <
+      (1 - (lam + lam') / 2) * ‖ξ μ‖ ^ 2 - B -
+        ((lam + lam') * (e + B) + Real.log 2) / (lam' - lam))
     {x : E} (hx : ‖x - ξ μ‖ ≤ r) : r < ‖update ξ lam x - ξ μ‖ := by
   have hM0 : 0 ≤ M := (norm_nonneg (ξ μ)).trans (hM μ)
   have hd : 0 < lam' - lam := sub_pos.mpr hlt
-  have h1 := inner_update_le_of_bounds ξ hlam hlt hM μ hx hL hU
+  have h1 := inner_update_le_of_bounds ξ hlam hlt hM μ hx hB hL hU
   rw [le_div_iff₀ hd] at h1
   obtain ⟨Q, hQ⟩ : ∃ Q,
-      Q = ((lam + lam') * (e + M * r) + Real.log 2) / (lam' - lam) := ⟨_, rfl⟩
-  have hQm : Q * (lam' - lam) = (lam + lam') * (e + M * r) + Real.log 2 := by
+      Q = ((lam + lam') * (e + B) + Real.log 2) / (lam' - lam) := ⟨_, rfl⟩
+  have hQm : Q * (lam' - lam) = (lam + lam') * (e + B) + Real.log 2 := by
     rw [hQ]; exact div_mul_cancel₀ _ hd.ne'
   rw [← hQ] at hc
   have h3 : ⟪update ξ lam x, x⟫ ≤ (lam + lam') / 2 * ‖ξ μ‖ ^ 2 + Q := by
@@ -693,10 +724,220 @@ theorem update_leaves_of_bulk (ξ : ι → E) {lam lam' M r e a : ℝ} (hlam : 0
     exact le_of_mul_le_mul_right h hd
   have h2 := inner_sub_inner_le ξ hM (ξ μ) x μ
   rw [real_inner_self_eq_norm_sq, norm_sub_rev] at h2
-  have h4 := mul_le_mul_of_nonneg_left hx hM0
-  refine not_near_of_inner (hM μ) hx ?_ hc
+  have h4 : M * ‖x - ξ μ‖ ≤ B := (mul_le_mul_of_nonneg_left hx hM0).trans hB
+  refine not_near_of_inner (hM μ) hx ?_ (lt_of_le_of_lt hD hc)
   rw [inner_sub_right, real_inner_comm (update ξ lam x) x, abs_sub_comm]
   exact le_trans (by linarith) (le_abs_self _)
+
+/-! ## The typical noise level `φ` and cases (O) and (B) of Proposition 20 -/
+
+/-- The typical noise level of the note, equation (8):
+`φ_{α,β}(s) = α/β + βs/2` if `β²s < 2α`, and `√(2αs)` otherwise. -/
+noncomputable def phi (α β s : ℝ) : ℝ :=
+  if β ^ 2 * s < 2 * α then α / β + β * s / 2 else Real.sqrt (2 * α * s)
+
+/-- **Lemma 6(d), upper bound.** For `0 < β' < β`,
+`φ_{β'}(s) − φ_β(s) ≤ α(1/β' − 1/β)`. -/
+theorem phi_sub_le {α β' β s : ℝ} (hα : 0 < α) (hs : 0 < s) (hβ' : 0 < β') (hlt : β' < β) :
+    phi α β' s - phi α β s ≤ α * (1 / β' - 1 / β) := by
+  have hβ : 0 < β := hβ'.trans hlt
+  have e : α * (1 / β' - 1 / β) = α / β' - α / β := by ring
+  have hinv : 1 / β ≤ 1 / β' := one_div_le_one_div_of_le hβ' hlt.le
+  unfold phi
+  by_cases h1 : β' ^ 2 * s < 2 * α
+  · by_cases h2 : β ^ 2 * s < 2 * α
+    · rw [if_pos h1, if_pos h2, e]
+      have h3 := mul_lt_mul_of_pos_right hlt hs
+      linarith
+    · rw [if_pos h1, if_neg h2, e]
+      have h2' : 2 * α ≤ β ^ 2 * s := not_lt.mp h2
+      have hu1 : β' * s < Real.sqrt (2 * α * s) := by
+        rw [Real.lt_sqrt (mul_pos hβ' hs).le]
+        have h3 := mul_lt_mul_of_pos_right h1 hs
+        have e2 : (β' * s) ^ 2 = β' ^ 2 * s * s := by ring
+        rw [e2]
+        exact h3
+      have hu2 : 2 * α / β ≤ Real.sqrt (2 * α * s) := by
+        apply Real.le_sqrt_of_sq_le
+        rw [div_pow, div_le_iff₀ (pow_pos hβ 2)]
+        nlinarith [mul_le_mul_of_nonneg_left h2' (mul_pos (by norm_num : (0 : ℝ) < 2) hα).le]
+      have e3 : α / β = 2 * α / β / 2 := by ring
+      linarith
+  · by_cases h2 : β ^ 2 * s < 2 * α
+    · exfalso
+      have h3 : β' ^ 2 < β ^ 2 := by
+        nlinarith [mul_pos (sub_pos.mpr hlt) (add_pos hβ hβ')]
+      have h4 := mul_lt_mul_of_pos_right h3 hs
+      linarith [not_lt.mp h1]
+    · rw [if_neg h1, if_neg h2, sub_self]
+      exact mul_nonneg hα.le (sub_nonneg.mpr hinv)
+
+/-- **Lemma 6(c), for `λ < 1`.** If `φ_λ(s) > s` then `λ(2 − λ)s < 2α`, that is,
+`s < s₀ = α/(λ(1 − λ/2))`. -/
+theorem lt_of_phi_gt {α lam s : ℝ} (hs : 0 < s) (hlam : 0 < lam) (hlam1 : lam < 1)
+    (h : s < phi α lam s) : lam * (2 - lam) * s < 2 * α := by
+  unfold phi at h
+  by_cases hc : lam ^ 2 * s < 2 * α
+  · rw [if_pos hc] at h
+    have h1 := mul_lt_mul_of_pos_left h hlam
+    have e : lam * (α / lam + lam * s / 2) = lam * (α / lam) + lam ^ 2 * s / 2 := by ring
+    have e1 : lam * (α / lam) = α := by
+      rw [mul_div_assoc']; exact mul_div_cancel_left₀ α hlam.ne'
+    rw [e, e1] at h1
+    linarith
+  · rw [if_neg hc] at h
+    exfalso
+    have hsq : s ^ 2 < 2 * α * s := (Real.lt_sqrt hs.le).mp h
+    have h1 : s < 2 * α := by nlinarith
+    have h2 : lam ^ 2 < 1 := by nlinarith [mul_pos hlam (sub_pos.mpr hlam1)]
+    have h3 : lam ^ 2 * s < 1 * s := mul_lt_mul_of_pos_right h2 hs
+    linarith [not_lt.mp hc]
+
+section Cases
+
+variable [DecidableEq ι]
+
+/-- **Proposition 20, case (O), finite `λ`.** Write `‖ξ^μ‖² = s n` and let `ν ≠ μ` have
+overlap `⟪ξ^μ, ξ^ν⟫ = K n` with `K ≥ max{s, φ_λ(s)} + γ`. Let `0 < λ'' < λ` with
+`α(1/λ'' − 1/λ) ≤ γ/4`, and assume the upper bound of the noise control (N2) at `λ''`:
+`log Σ_{κ≠μ} exp(λ''⟪ξ^μ, ξ^κ⟫) ≤ λ'' n (max{φ_{λ''}(s), K} + η)`. If `Mr ≤ bn`,
+`r(M + r) ≤ dn` and the displayed smallness condition holds, then `T` maps the ball of
+radius `r` around `ξ^μ` outside itself. -/
+theorem update_leaves_caseO (ξ : ι → E) {α lam lam'' M r n s K η γ b d : ℝ}
+    (hα : 0 < α) (hn : 0 < n) (hs0 : 0 < s) (hγ : 0 < γ) (hη : 0 ≤ η)
+    (hlam'' : 0 < lam'') (hlt : lam'' < lam)
+    (hchoice : α * (1 / lam'' - 1 / lam) ≤ γ / 4)
+    (hM : ∀ κ, ‖ξ κ‖ ≤ M) (μ ν : ι) (hne : ν ≠ μ)
+    (hs : ‖ξ μ‖ ^ 2 = s * n) (hK : ⟪ξ μ, ξ ν⟫ = K * n)
+    (hO : max s (phi α lam s) + γ ≤ K)
+    (hN2 : Real.log (restPartition ξ lam'' μ (ξ μ)) ≤
+      lam'' * n * (max (phi α lam'' s) K + η))
+    (hB : M * r ≤ b * n) (hD : r * (M + r) ≤ d * n)
+    (hsmall : d * n + b * n +
+      ((lam + lam'') * (b * n) + lam'' * (η * n) + Real.log 2) / (lam - lam'') < γ * n)
+    {x : E} (hx : ‖x - ξ μ‖ ≤ r) : r < ‖update ξ lam x - ξ μ‖ := by
+  have hsK : s + γ ≤ K := by linarith [le_max_left s (phi α lam s)]
+  have hφK : phi α lam s + γ ≤ K := by linarith [le_max_right s (phi α lam s)]
+  have hφ'' : phi α lam'' s ≤ K := by
+    have h := phi_sub_le hα hs0 hlam'' hlt
+    linarith
+  rw [max_eq_right hφ''] at hN2
+  have hpos : 0 < restPartition ξ lam'' μ (ξ μ) :=
+    lt_of_lt_of_le (Real.exp_pos _) (exp_le_restPartition ξ lam'' hne (ξ μ))
+  have hrest : restPartition ξ lam'' μ (ξ μ) ≤ Real.exp (lam'' * n * (K + η)) := by
+    calc restPartition ξ lam'' μ (ξ μ)
+        = Real.exp (Real.log (restPartition ξ lam'' μ (ξ μ))) := (Real.exp_log hpos).symm
+      _ ≤ Real.exp (lam'' * n * (K + η)) := Real.exp_le_exp.mpr hN2
+  have hsig : lam'' * ‖ξ μ‖ ^ 2 ≤ lam'' * n * (K + η) := by
+    rw [hs]
+    have h1 : s ≤ K + η := by linarith
+    have h2 := mul_le_mul_of_nonneg_left h1 (mul_pos hlam'' hn).le
+    linarith
+  have hU0 := log_partition_le_of_le ξ lam'' μ hsig hrest
+  have hU : Real.log (partition ξ lam'' (ξ μ)) ≤
+      lam'' * (⟪ξ μ, ξ ν⟫ + η * n) + Real.log 2 := by
+    rw [hK]
+    linarith
+  have hgap : ‖ξ μ‖ ^ 2 + γ * n ≤ ⟪ξ μ, ξ ν⟫ := by
+    rw [hs, hK]
+    have h1 := mul_le_mul_of_nonneg_right hsK hn.le
+    linarith
+  have hc : d * n < γ * n - b * n -
+      ((lam + lam'') * (b * n) + lam'' * (η * n) + Real.log 2) / (lam - lam'') := by
+    linarith
+  exact update_leaves_of_competitor ξ hlam''.le hlt hM μ ν hgap hU hB hD hc hx
+
+/-- **Proposition 20, case (B).** Let `λ < 1`, write `‖ξ^μ‖² = s n`, and suppose
+`φ_λ(s) ≥ max{s, K} + γ`. Let `λ < λ'` with `λ'² ≤ λ(2 − λ)` and
+`α(1/λ − 1/λ') ≤ γ/2`, and assume the noise control (N2): the lower bound at `λ` and the
+upper bound at `λ'`. If `Mr ≤ bn`, `r(M + r) ≤ dn` and the displayed smallness condition
+holds, then `T` maps the ball of radius `r` around `ξ^μ` outside itself. The pattern `ν`
+only serves to make the noise sum nonempty. -/
+theorem update_leaves_caseB (ξ : ι → E) {α lam lam' M r n s K η γ b d : ℝ}
+    (hα : 0 < α) (hn : 0 < n) (hs0 : 0 < s) (hγ : 0 < γ) (hη : 0 ≤ η)
+    (hlam : 0 < lam) (hlam1 : lam < 1) (hlt : lam < lam')
+    (hlam' : lam' ^ 2 ≤ lam * (2 - lam))
+    (hchoice : α * (1 / lam - 1 / lam') ≤ γ / 2)
+    (hM : ∀ κ, ‖ξ κ‖ ≤ M) (μ ν : ι) (hne : ν ≠ μ)
+    (hs : ‖ξ μ‖ ^ 2 = s * n)
+    (hBulk : max s K + γ ≤ phi α lam s)
+    (hN2lo : lam * n * (max (phi α lam s) K - η) ≤
+      Real.log (restPartition ξ lam μ (ξ μ)))
+    (hN2up : Real.log (restPartition ξ lam' μ (ξ μ)) ≤
+      lam' * n * (max (phi α lam' s) K + η))
+    (hB : M * r ≤ b * n) (hD : r * (M + r) ≤ d * n)
+    (hsmall : d * n + b * n +
+      ((lam + lam') * (η * n + b * n) + Real.log 2) / (lam' - lam) <
+        (1 - (lam + lam') / 2) * (s * n))
+    {x : E} (hx : ‖x - ξ μ‖ ≤ r) : r < ‖update ξ lam x - ξ μ‖ := by
+  have hlam'0 : 0 < lam' := hlam.trans hlt
+  have hsφ : s + γ ≤ phi α lam s := by linarith [le_max_left s K]
+  have hKφ : K + γ ≤ phi α lam s := by linarith [le_max_right s K]
+  have hs_lt : lam * (2 - lam) * s < 2 * α := lt_of_phi_gt hs0 hlam hlam1 (by linarith)
+  have hunc' : lam' ^ 2 * s < 2 * α :=
+    lt_of_le_of_lt (mul_le_mul_of_nonneg_right hlam' hs0.le) hs_lt
+  have hsq : lam ^ 2 ≤ lam' ^ 2 := pow_le_pow_left₀ hlam.le hlt.le 2
+  have hunc : lam ^ 2 * s < 2 * α :=
+    lt_of_le_of_lt (mul_le_mul_of_nonneg_right hsq hs0.le) hunc'
+  have hφ : phi α lam s = α / lam + lam * s / 2 := by unfold phi; rw [if_pos hunc]
+  have hφ' : phi α lam' s = α / lam' + lam' * s / 2 := by unfold phi; rw [if_pos hunc']
+  have hmono := phi_sub_le hα hs0 hlam hlt
+  have hsφ' : s ≤ phi α lam' s := by linarith
+  have hKφ' : K ≤ phi α lam' s := by linarith
+  have hKφ0 : K ≤ phi α lam s := by linarith
+  rw [max_eq_left hKφ0] at hN2lo
+  rw [max_eq_left hKφ'] at hN2up
+  have e1 : lam * (α / lam) = α := by
+    rw [mul_div_assoc']; exact mul_div_cancel_left₀ α hlam.ne'
+  have e1' : lam' * (α / lam') = α := by
+    rw [mul_div_assoc']; exact mul_div_cancel_left₀ α hlam'0.ne'
+  -- the upper bound at `λ'`
+  have hposU : 0 < restPartition ξ lam' μ (ξ μ) :=
+    lt_of_lt_of_le (Real.exp_pos _) (exp_le_restPartition ξ lam' hne (ξ μ))
+  have hrestU : restPartition ξ lam' μ (ξ μ) ≤
+      Real.exp (lam' * n * (phi α lam' s + η)) := by
+    calc restPartition ξ lam' μ (ξ μ)
+        = Real.exp (Real.log (restPartition ξ lam' μ (ξ μ))) := (Real.exp_log hposU).symm
+      _ ≤ Real.exp (lam' * n * (phi α lam' s + η)) := Real.exp_le_exp.mpr hN2up
+  have hsigU : lam' * ‖ξ μ‖ ^ 2 ≤ lam' * n * (phi α lam' s + η) := by
+    rw [hs]
+    have h1 : s ≤ phi α lam' s + η := by linarith
+    have h2 := mul_le_mul_of_nonneg_left h1 (mul_pos hlam'0 hn).le
+    linarith
+  have hU0 := log_partition_le_of_le ξ lam' μ hsigU hrestU
+  have hAU : lam' * n * (phi α lam' s + η) =
+      α * n + lam' ^ 2 * (s * n) / 2 + lam' * (η * n) := by
+    rw [hφ']
+    have h1 : lam' * n * (α / lam' + lam' * s / 2 + η) =
+        n * (lam' * (α / lam')) + lam' ^ 2 * (s * n) / 2 + lam' * (η * n) := by ring
+    rw [h1, e1']
+    ring
+  have hU : Real.log (partition ξ lam' (ξ μ)) ≤
+      α * n + lam' ^ 2 * ‖ξ μ‖ ^ 2 / 2 + lam' * (η * n) + Real.log 2 := by
+    rw [hs]
+    linarith
+  -- the lower bound at `λ`
+  have hposL : 0 < restPartition ξ lam μ (ξ μ) :=
+    lt_of_lt_of_le (Real.exp_pos _) (exp_le_restPartition ξ lam hne (ξ μ))
+  have hL0 := log_rest_le_log_partition ξ lam μ hposL
+  have hAL : lam * n * (phi α lam s - η) =
+      α * n + lam ^ 2 * (s * n) / 2 - lam * (η * n) := by
+    rw [hφ]
+    have h1 : lam * n * (α / lam + lam * s / 2 - η) =
+        n * (lam * (α / lam)) + lam ^ 2 * (s * n) / 2 - lam * (η * n) := by ring
+    rw [h1, e1]
+    ring
+  have hL : α * n + lam ^ 2 * ‖ξ μ‖ ^ 2 / 2 - lam * (η * n) ≤
+      Real.log (partition ξ lam (ξ μ)) := by
+    rw [hs]
+    linarith
+  have hc : d * n < (1 - (lam + lam') / 2) * ‖ξ μ‖ ^ 2 - b * n -
+      ((lam + lam') * (η * n + b * n) + Real.log 2) / (lam' - lam) := by
+    rw [hs]
+    linarith
+  exact update_leaves_of_bulk ξ hlam hlt hM μ hL hU hB hD hc hx
+
+end Cases
 
 /-! ## The constants of Lemma 14(a) -/
 
