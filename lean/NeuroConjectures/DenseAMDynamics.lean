@@ -68,6 +68,7 @@ theorem inner_sub_inner_le (ξ : ι → E) {M : ℝ} (hM : ∀ κ, ‖ξ κ‖ �
     _ ≤ ‖x - y‖ * M := mul_le_mul_of_nonneg_left (hM κ) (norm_nonneg _)
     _ = M * ‖x - y‖ := mul_comm _ _
 
+omit [Fintype ι] in
 theorem exp_inner_le (ξ : ι → E) {lam M : ℝ} (hlam : 0 ≤ lam) (hM : ∀ κ, ‖ξ κ‖ ≤ M)
     (x y : E) (κ : ι) :
     Real.exp (lam * ⟪x, ξ κ⟫) ≤
@@ -528,6 +529,7 @@ end Contraction
 
 /-! ## The case `λ = ∞` (Proposition 18(a)) -/
 
+omit [Fintype ι] in
 /-- If `⟪ξ^μ, ξ^ν⟫ ≤ ‖ξ^μ‖² − m` for all `ν ≠ μ` and `2Mr < m`, then for every `x`
 within `r` of `ξ^μ` the pattern `μ` is the strict maximiser of `⟪x, ξ^ν⟫`, so the
 `λ = ∞` update sends `x` to `ξ^μ`. -/
@@ -559,6 +561,7 @@ theorem not_near_of_inner {p x y : E} {M c r : ℝ} (hp : ‖p‖ ≤ M) (hx : �
     mul_le_mul hxn hcon (norm_nonneg _) ((norm_nonneg _).trans hxn)
   linarith
 
+omit [Fintype ι] in
 /-- **`λ = ∞`, case (O) of Proposition 20.** If a competitor `ν` has
 `⟪ξ^μ, ξ^ν⟫ ≥ ‖ξ^μ‖² + g`, then for `x` within `r` of `ξ^μ` every pattern `κ` whose
 overlap with `x` is at least that of `ν`, in particular the maximiser, is farther than
@@ -746,10 +749,10 @@ theorem phi_sub_le {α β' β s : ℝ} (hα : 0 < α) (hs : 0 < s) (hβ' : 0 < �
   unfold phi
   by_cases h1 : β' ^ 2 * s < 2 * α
   · by_cases h2 : β ^ 2 * s < 2 * α
-    · rw [if_pos h1, if_pos h2, e]
+    · rw [ite_eq_left h1, ite_eq_left h2, e]
       have h3 := mul_lt_mul_of_pos_right hlt hs
       linarith
-    · rw [if_pos h1, if_neg h2, e]
+    · rw [ite_eq_left h1, ite_eq_right h2, e]
       have h2' : 2 * α ≤ β ^ 2 * s := not_lt.mp h2
       have hu1 : β' * s < Real.sqrt (2 * α * s) := by
         rw [Real.lt_sqrt (mul_pos hβ' hs).le]
@@ -769,7 +772,7 @@ theorem phi_sub_le {α β' β s : ℝ} (hα : 0 < α) (hs : 0 < s) (hβ' : 0 < �
         nlinarith [mul_pos (sub_pos.mpr hlt) (add_pos hβ hβ')]
       have h4 := mul_lt_mul_of_pos_right h3 hs
       linarith [not_lt.mp h1]
-    · rw [if_neg h1, if_neg h2, sub_self]
+    · rw [ite_eq_right h1, ite_eq_right h2, sub_self]
       exact mul_nonneg hα.le (sub_nonneg.mpr hinv)
 
 /-- **Lemma 6(c), for `λ < 1`.** If `φ_λ(s) > s` then `λ(2 − λ)s < 2α`, that is,
@@ -778,14 +781,14 @@ theorem lt_of_phi_gt {α lam s : ℝ} (hs : 0 < s) (hlam : 0 < lam) (hlam1 : lam
     (h : s < phi α lam s) : lam * (2 - lam) * s < 2 * α := by
   unfold phi at h
   by_cases hc : lam ^ 2 * s < 2 * α
-  · rw [if_pos hc] at h
+  · rw [ite_eq_left hc] at h
     have h1 := mul_lt_mul_of_pos_left h hlam
     have e : lam * (α / lam + lam * s / 2) = lam * (α / lam) + lam ^ 2 * s / 2 := by ring
     have e1 : lam * (α / lam) = α := by
       rw [mul_div_assoc']; exact mul_div_cancel_left₀ α hlam.ne'
     rw [e, e1] at h1
     linarith
-  · rw [if_neg hc] at h
+  · rw [ite_eq_right hc] at h
     exfalso
     have hsq : s ^ 2 < 2 * α * s := (Real.lt_sqrt hs.le).mp h
     have h1 : s < 2 * α := by nlinarith
@@ -879,8 +882,8 @@ theorem update_leaves_caseB (ξ : ι → E) {α lam lam' M r n s K η γ b d : �
   have hsq : lam ^ 2 ≤ lam' ^ 2 := pow_le_pow_left₀ hlam.le hlt.le 2
   have hunc : lam ^ 2 * s < 2 * α :=
     lt_of_le_of_lt (mul_le_mul_of_nonneg_right hsq hs0.le) hunc'
-  have hφ : phi α lam s = α / lam + lam * s / 2 := by unfold phi; rw [if_pos hunc]
-  have hφ' : phi α lam' s = α / lam' + lam' * s / 2 := by unfold phi; rw [if_pos hunc']
+  have hφ : phi α lam s = α / lam + lam * s / 2 := by unfold phi; rw [ite_eq_left hunc]
+  have hφ' : phi α lam' s = α / lam' + lam' * s / 2 := by unfold phi; rw [ite_eq_left hunc']
   have hmono := phi_sub_le hα hs0 hlam hlt
   have hsφ' : s ≤ phi α lam' s := by linarith
   have hKφ' : K ≤ phi α lam' s := by linarith
