@@ -44,6 +44,10 @@ monotonicity step of
 `NeuroConjectures/SphericalExpEnergy.lean` proves the energy descent, the
 energy bound near the pattern, the invariant ball and the slope bound of
 [results/spherical-exp-basin/](../results/spherical-exp-basin/).
+`NeuroConjectures/DenseAMDynamics.lean` proves the deterministic steps of the
+retrieval dynamics (margin implies a contraction with a unique fixed point,
+the chord inequalities, the leaving lemma and two of the three exit cases) of
+[results/dense-am-capacity/](../results/dense-am-capacity/).
 `NeuroConjectures/Basic.lean` states no result; it only checks that the
 toolchain and Mathlib build.
 

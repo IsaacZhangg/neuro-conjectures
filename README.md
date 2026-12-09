@@ -29,7 +29,7 @@ medical advice.
 
 | Problem | Kind | Lean verification status |
 | :-- | :-- | :-: |
-| **1.** [All-pattern capacity of dense associative memory, Gaussian patterns](results/dense-am-capacity/) | Theorem | ⬜ |
+| **1.** [All-pattern capacity of dense associative memory, Gaussian patterns](results/dense-am-capacity/) | Theorem | 🟡 |
 | **2.** [Proper sources always die in threshold-linear networks (Curto–Morrison Open Question 13)](results/ctln-proper-sources/) | Theorem | ✅ |
 | **2.** [SCS random network: silent state globally stable for g < 1/√2](results/scs-global-stability/) | Theorem | ⬜ |
 | **2.** [Rigorous Hopfield energy-barrier bound, α ≥ 0.1295 for ±1 patterns](results/hopfield-rigorous-bound/) | Theorem | ⬜ |

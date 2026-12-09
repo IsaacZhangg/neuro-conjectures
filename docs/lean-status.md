@@ -11,20 +11,36 @@ prove, what they assume and where they differ from the source's statement.
 `scripts/check_catalogue.py` checks that the file exists and links Lean files
 that are present, and the Lean workflow builds them and audits their axioms.
 
-As of 2026-11-30 fourteen results have a Lean formalization: proper sources
+As of 2026-12-09 fifteen results have a Lean formalization: proper sources
 in threshold-linear networks (✅), composite CTLN skeletons (🟢), FiveFac127 is open convex (✅), strict
 saddles of the predictive coding energy (🟡), the cap process (🟡), gluing
 fixed points around directional cycles (🟡), the quadratic threshold count
 (🟡), the seven-neuron codes (🟡), feedback alignment (🟡), the
 fixed-activity Willshaw erasure threshold (🟡), long smoothed FLIP paths
 (🟡), diluted one-pattern Hopfield near-retrieval (🟡) and the spherical
-exponential memory basin boundary (🟡) and stable memories in symmetric
-threshold-linear networks (🟡). Every other result is ⬜.
+exponential memory basin boundary (🟡), stable memories in symmetric
+threshold-linear networks (🟡) and the retrieval dynamics of dense associative
+memory with Gaussian patterns (🟡). Every other result is ⬜.
 
 ## All-pattern capacity of dense associative memory, Gaussian patterns
 
-No Lean formalization. Written proof with constants certified by interval
-arithmetic in check.py (computer-assisted part).
+🟡 Partially Lean-verified, and not for the threshold theorem itself. Module
+[DenseAMDynamics](../lean/NeuroConjectures/DenseAMDynamics.lean) proves, for
+any finite family of patterns in a real inner product space, the
+deterministic steps of the dynamical extension (second version of the
+write-up, Section 7): a static margin gives a ball around the pattern that the
+update maps into itself and contracts, with a unique fixed point that every
+start in the ball converges to (Proposition 18, `norm_update_sub_le_of_margin`,
+`update_lipschitz_near`, `exists_unique_fixedPoint`, `not_both_near`); the
+chord inequalities (Lemma 16(d), `log_partition_add_le`); the leaving lemma
+(Lemma 19, `not_near_of_inner`); and exit cases (O) and (B) of Proposition 20
+(`update_leaves_caseO`, `update_leaves_caseB`), with the noise control of
+Lemma 10 as a hypothesis. The contraction is proved without derivatives on a
+ball three times smaller than the write-up's. The threshold theorem of
+CLAIM.md, every probabilistic lemma, case (F) beyond its slope bound and the
+closed form of the threshold stay in the written proof, whose constants are
+certified by interval arithmetic in check.py (computer-assisted part). Scope
+in [FORMALIZATION.md](../results/dense-am-capacity/FORMALIZATION.md).
 [Result](../results/dense-am-capacity/)
 
 ## Proper sources always die in threshold-linear networks
